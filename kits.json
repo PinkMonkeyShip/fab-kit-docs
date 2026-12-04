@@ -1,0 +1,133 @@
+{
+  "ue_versions": ["5.6", "5.7", "5.8"],
+  "min_ue_version": "5.6",
+  "capsule_spec_cm": {
+    "radius": 42.0,
+    "half_height": 96.0,
+    "max_step_height": 45.0,
+    "walkable_floor_angle_deg": 44.77
+  },
+  "kits": [
+    {
+      "slug": "05_stormcraft",
+      "kit_prefix": "StormCraft",
+      "kit_upper": "STORMCRAFT",
+      "short_prefix": "SC",
+      "wave": "1A",
+      "fab_title": "Dynamic Weather, Indoor Rain Occlusion & 1-Click Wetify Toolkit | StormCraft",
+      "primary_category": "Tools & Plugins",
+      "price_personal_usd": 34.99,
+      "price_pro_usd": 89.99,
+      "lite_sku": "StormCraft Lite: Puddle & Wetness Material Function",
+      "requires_geometry_script": false,
+      "requires_pcg": false,
+      "requires_niagara": true,
+      "multiplayer_replicated": false,
+      "features": [
+        "40 weather presets across 12 weather templates",
+        "14 lossless PNG VFX flipbooks and atlases",
+        "22 source media tracks in 48 kHz WAV format",
+        "Runtime reflection bridge for Ultra Dynamic Sky (UDS) and Ultra Dynamic Weather (UDW)",
+        "1-click Wetify editor utility"
+      ],
+      "paid_edition": "StormCraft"
+    },
+    {
+      "slug": "01_tidewatch",
+      "kit_prefix": "Tidewatch",
+      "kit_upper": "TIDEWATCH",
+      "short_prefix": "TW",
+      "wave": "1B",
+      "fab_title": "Spline Boardwalk, Pier & Dock Builder: Procedural Pilings, Rails & Coastal Outpost | Tidewatch",
+      "primary_category": "Environments",
+      "price_personal_usd": 34.99,
+      "price_pro_usd": 89.99,
+      "lite_sku": "Tidewatch Boardwalk Lite: Straight & Corner Pier Mini-Kit",
+      "requires_geometry_script": false,
+      "requires_pcg": true,
+      "requires_niagara": false,
+      "multiplayer_replicated": false,
+      "features": [
+        "20 modular boardwalk, pier and dock meshes",
+        "6 enterable coastal station buildings. SKU A includes Operations Cabin and Boathouse. SKU B adds WaterLab, Workshop, CrewQuarters and BirdHide.",
+        "9 lossless DirectX PBR sets (36 PNGs)",
+        "PCG shoreline exclusion and IMeshMerge bake"
+      ],
+      "paid_edition": "SKU A · Coastal Outpost",
+      "expansion_sku_personal_usd": 29.99,
+      "expansion_sku_pro_usd": 69.99
+    },
+    {
+      "slug": "03_atelier",
+      "kit_prefix": "Atelier",
+      "kit_upper": "ATELIER",
+      "short_prefix": "AT",
+      "wave": "3A",
+      "fab_title": "Parametric Architecture & Interior Shell Builder: Walls, Curtain Walls, Stairs & Cabinetry | Atelier",
+      "primary_category": "Tools & Plugins",
+      "price_personal_usd": 49.99,
+      "price_pro_usd": 119.99,
+      "lite_sku": "Atelier Curtain Wall Lite: Parametric Curtain Wall & Mullion Actor",
+      "requires_geometry_script": true,
+      "requires_pcg": false,
+      "requires_niagara": false,
+      "multiplayer_replicated": false,
+      "features": [
+        "5 Geometry Script parametric shell builders. WallRun includes an L/T/X miter solver, and Stair includes a Blondel checker. The other builders are CurtainWall, CabinetRun and Ceiling.",
+        "CSV and JSON room-schedule importer",
+        "7 lossless architectural PBR sets (28 PNGs)",
+        "12 clearly labeled blockout placeholder proxies and the Loft Bay showcase"
+      ],
+      "paid_edition": "Atelier"
+    },
+    {
+      "slug": "02_aethergrid",
+      "kit_prefix": "AetherGrid",
+      "kit_upper": "AETHERGRID",
+      "short_prefix": "AG",
+      "wave": "3B",
+      "fab_title": "Replicated Facility Systems Framework & Modular Sci-Fi Kit | AetherGrid",
+      "primary_category": "Environments",
+      "price_personal_usd": 59.99,
+      "price_pro_usd": 149.99,
+      "framework_sku_personal_usd": 39.99,
+      "framework_sku_pro_usd": 99.99,
+      "lite_sku": "AetherGrid Airlock Lite: Replicated Sliding Bulkhead Door Actor",
+      "requires_geometry_script": false,
+      "requires_pcg": true,
+      "requires_niagara": false,
+      "multiplayer_replicated": true,
+      "features": [
+        "Multiplayer-replicated power grid using FFastArraySerializer",
+        "Interlocked airlock doors, keypad terminal and PlayerController interactor RPCs",
+        "24 modular Nanite sci-fi meshes",
+        "16 lossless Clean and Grime PNG trim sheets",
+        "4 audio cues in 48 kHz WAV format"
+      ],
+      "paid_edition": "SKU B · Full Kit"
+    },
+    {
+      "slug": "04_sunvale",
+      "kit_prefix": "Sunvale",
+      "kit_upper": "SUNVALE",
+      "short_prefix": "SV",
+      "wave": "4",
+      "fab_title": "Low-Poly Stylized Shader Suite, Foam Water & PCG Village Builder | Sunvale",
+      "primary_category": "Environments",
+      "price_personal_usd": 39.99,
+      "price_pro_usd": 99.99,
+      "lite_sku": "Sunvale Stylized Water Lite: Stylized Shoreline Foam & Ripple Shader",
+      "requires_geometry_script": false,
+      "requires_pcg": true,
+      "requires_niagara": false,
+      "multiplayer_replicated": false,
+      "features": [
+        "29 flat-shaded village assets with 29 FBX files and 30 uncompressed GLB files, including SV_All.glb, for UE5, Unity and Godot",
+        "One 1024 × 1024 lossless PNG gradient atlas with 16 columns",
+        "UE5 ASunvalePathAndFenceBuilder and USunvaleVillagePCGSettings",
+        "3 custom HLSL shaders named ToonSoftRamp, StylizedFoamWater and WindFoliage"
+      ],
+      "paid_edition": "Sunvale"
+    }
+  ]
+}
