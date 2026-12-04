@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FoleyForge setup, technical details, and Unreal Engine compatibility from Tiercel Studio.">
+  <title>FoleyForge | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>FoleyForge</h1>
+      <p>Reactive MetaSound footsteps, physics foley, and acoustic sensing for Unreal Engine.</p>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="#contents">Contents &amp; Pricing</a></li>
+          <li><a href="#details">Technical Details</a></li>
+          <li><a href="#compatibility">Capsule &amp; Compatibility</a></li>
+          <li><a href="#lite">Free Lite</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="quickstart">
+      <h2>Quickstart</h2>
+      <ol>
+        <li>Enable FoleyForge and the <code>Metasound</code> engine plugin in Unreal Editor. Restart the editor if prompted.</li>
+        <li>Open <code>L_FF_60SecondPlayground</code> and play in the editor to try the 60-Second Interactive Playground.</li>
+        <li>Assign Physical Materials to your level surfaces and use <code>UFoleyForgeSurfaceRouter</code> for surface and moisture routing. Add <code>UFoleyForgePhysicsAudioComponent</code> to physics actors that need impact and motion audio.</li>
+        <li>Use <code>UFoleyForgeAcousticProbe</code> to check room acoustics and wall occlusion. Open the In-Editor Pre-Flight Audit to review the project setup.</li>
+      </ol>
+      <template id="mesh-preview-slot">
+        <figure class="preview">
+          <model-viewer camera-controls touch-action="pan-y" alt="FoleyForge 3D acoustic playground preview"></model-viewer>
+          <figcaption>FoleyForge 3D preview</figcaption>
+        </figure>
+      </template>
+    </section>
+
+    <section id="contents">
+      <h2>Contents &amp; Pricing</h2>
+      <p><strong>FoleyForge</strong> costs <strong>$49.99 / $129.99</strong> for Personal / Professional. <strong>FoleyForgeLite</strong> is Free ($0).</p>
+      <ul>
+        <li>64 calibrated presets across 16 Physical Materials and four moisture states: Dry, Wet, Muddy, and Snow.</li>
+        <li>Physics audio, acoustic probes, AI hearing integration, and a zero-dependency reflection bridge for StormCraft and Ultra Dynamic Sky / Ultra Dynamic Weather (UDS/UDW).</li>
+        <li>In-Editor Pre-Flight Audit (<code>UFoleyForgePreFlightAudit</code> and <code>UFoleyForgeAuditWidget</code>), the interactive playground map, and native C++ automation tests under <code>FabKits.FoleyForge.*</code>.</li>
+      </ul>
+    </section>
+
+    <section id="details">
+      <h2>Technical Details</h2>
+      <dl>
+        <dt>Plugin ID</dt><dd><code>FoleyForge</code></dd>
+        <dt>Asset prefix</dt><dd><code>FF</code></dd>
+        <dt>Required engine plugin</dt><dd><code>Metasound</code></dd>
+        <dt>Install footprint</dt><dd>&lt; 15 MB. MetaSound synthesis uses 22 deterministic 48 kHz, 16-bit mono WAV transient and friction seeds totaling 1.44 MB.</dd>
+        <dt>Multiplayer quantized triggers</dt><dd>Yes, via <code>NetMulticast</code>.</dd>
+        <dt>Surface routing</dt><dd><code>UFoleyForgeSurfaceRouter</code> maps surface and moisture to a calibrated preset.</dd>
+        <dt>Physics audio</dt><dd><code>UFoleyForgePhysicsAudioComponent</code> calibrates discrete impacts from velocity and mass and synthesizes continuous tangential scrapes, rolls, and slides.</dd>
+        <dt>Acoustics</dt><dd><code>UFoleyForgeAcousticProbe</code> uses budget-capped 3D rays to estimate enclosure volume and RT60. It provides a direct-path wall occlusion low-pass filter, two-hop portal diffraction reverb, and a 3D debug ray visualizer.</dd>
+        <dt>AI hearing</dt><dd>The built-in <code>UAISense_Hearing</code> bridge uses calibrated dB levels so occluded footsteps and scrapes dynamically reduce AI hearing detection radius.</dd>
+      </dl>
+    </section>
+
+    <section id="compatibility">
+      <h2>Capsule &amp; Compatibility</h2>
+      <p>Supports Unreal Engine 5.6, 5.7, and 5.8. The plugin descriptor specifies <code>EngineVersion: "5.8.0"</code> and <code>VersionName: "1.0.0"</code>.</p>
+      <dl>
+        <dt>Capsule radius</dt><dd>42.0 cm</dd>
+        <dt>Capsule half-height</dt><dd>96.0 cm</dd>
+        <dt>Maximum step height</dt><dd>45.0 cm</dd>
+        <dt>Walkable floor angle</dt><dd>44.77°</dd>
+      </dl>
+    </section>
+
+    <aside id="lite" aria-labelledby="lite-heading">
+      <h2 id="lite-heading">FoleyForge Lite: 4-Surface MetaSound Footstep Starter</h2>
+      <p><strong>Free ($0).</strong> <code>FoleyForgeLite</code> uses the <code>FFL</code> prefix. Attach <code>UFoleyForgeLiteFootstepComponent</code> to your character and use <code>MS_FFL_Footstep</code> for Dry footsteps on <code>Concrete</code>, <code>WoodHardwood</code>, <code>MetalSolid</code>, and <code>Grass</code>.</p>
+    </aside>
+
+    <section id="changelog">
+      <h2>Changelog</h2>
+      <h3>1.0.0</h3>
+      <p>Initial release with surface and moisture routing, physics foley, acoustic probes, AI hearing, the Pre-Flight Audit, and the playground map.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <dl>
+        <dt>Do I need a weather plugin?</dt>
+        <dd>Weather integration is optional. The reflection bridge supports StormCraft and UDS/UDW without a hard plugin dependency.</dd>
+        <dt>Why does AI hear the same crate at different distances?</dt>
+        <dd>When a wall or closed door occludes a scrape, the calibrated hearing bridge reduces the distance at which AI can detect it.</dd>
+        <dt>Where can I try the features together?</dt>
+        <dd>Open <code>L_FF_60SecondPlayground</code> in Unreal Editor.</dd>
+      </dl>
+    </section>
+  </main>
+  <footer class="shell">
+    <p>If FoleyForge is part of your project, consider leaving a review on Fab.</p>
+    <p>Tiercel Studio support: <code>support@tiercel.com.au</code></p>
+  </footer>
+</body>
+</html>

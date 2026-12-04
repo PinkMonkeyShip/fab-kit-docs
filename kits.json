@@ -1,5 +1,9 @@
 {
-  "ue_versions": ["5.6", "5.7", "5.8"],
+  "ue_versions": [
+    "5.6",
+    "5.7",
+    "5.8"
+  ],
   "min_ue_version": "5.6",
   "capsule_spec_cm": {
     "radius": 42.0,
@@ -128,6 +132,103 @@
         "3 custom HLSL shaders named ToonSoftRamp, StylizedFoamWater and WindFoliage"
       ],
       "paid_edition": "Sunvale"
+    },
+    {
+      "slug": "06_netvault",
+      "kit_prefix": "NetVault",
+      "kit_upper": "NETVAULT",
+      "short_prefix": "NV",
+      "wave": "2",
+      "fab_title": "Client-Predicted Inventory, Trading & Save Framework | NetVault",
+      "primary_category": "Tools & Plugins",
+      "price_personal_usd": 79.99,
+      "price_pro_usd": 249.99,
+      "lite_sku": "NetVault Lite: Replicated Interaction Component",
+      "requires_geometry_script": false,
+      "requires_pcg": false,
+      "requires_niagara": false,
+      "requires_metasound": false,
+      "multiplayer_replicated": true,
+      "features": [
+        "150ms client-side prediction and server rollback",
+        "Inventory fragments, atomic ledger, trading, vendors and seeded loot",
+        "Versioned SHA-256 async saves and GAS integration",
+        "Gamepad and mouse CommonUI grid"
+      ],
+      "paid_edition": "NetVault",
+      "launch_price_usd": 59.99
+    },
+    {
+      "slug": "07_foleyforge",
+      "kit_prefix": "FoleyForge",
+      "kit_upper": "FOLEYFORGE",
+      "short_prefix": "FF",
+      "wave": "2",
+      "fab_title": "Procedural Physics Foley, Acoustics & MetaSound | FoleyForge",
+      "primary_category": "Tools & Plugins",
+      "price_personal_usd": 49.99,
+      "price_pro_usd": 129.99,
+      "lite_sku": "FoleyForge Lite: 4-Surface MetaSound Footstep Starter",
+      "requires_geometry_script": false,
+      "requires_pcg": false,
+      "requires_niagara": false,
+      "requires_metasound": true,
+      "multiplayer_replicated": true,
+      "features": [
+        "Procedural impacts and continuous scrape, roll and slide",
+        "16 physical materials and 4 moisture states with weather bridge",
+        "Acoustic enclosure, diffraction and early reflections",
+        "AI hearing stealth bridge"
+      ],
+      "paid_edition": "FoleyForge"
+    },
+    {
+      "slug": "08_juicecraft",
+      "kit_prefix": "JuiceCraft",
+      "kit_upper": "JUICECRAFT",
+      "short_prefix": "JC",
+      "wave": "2",
+      "fab_title": "Feedback Stacks, Tweening & Game Feel Toolkit | JuiceCraft",
+      "primary_category": "Tools & Plugins",
+      "price_personal_usd": 49.99,
+      "price_pro_usd": 149.99,
+      "lite_sku": "JuiceCraft Lite: Core Tween & Spring Camera Shake Starter",
+      "requires_geometry_script": false,
+      "requires_pcg": false,
+      "requires_niagara": true,
+      "requires_metasound": true,
+      "multiplayer_replicated": true,
+      "features": [
+        "25+ composable feedback modules and multiplayer multicast",
+        "In-editor live preview",
+        "Pooled C++ tween and second-order spring engine",
+        "FoleyForge and CelCraft bridges"
+      ],
+      "paid_edition": "JuiceCraft"
+    },
+    {
+      "slug": "09_celcraft",
+      "kit_prefix": "CelCraft",
+      "kit_upper": "CELCRAFT",
+      "short_prefix": "CC",
+      "wave": "2",
+      "fab_title": "Multi-Style Toon Shaders, Outlines & Stylization | CelCraft",
+      "primary_category": "Tools & Plugins",
+      "price_personal_usd": 49.99,
+      "price_pro_usd": 129.99,
+      "lite_sku": "CelCraft Lite: TSR-Safe Outline & 2-Band Toon",
+      "requires_geometry_script": false,
+      "requires_pcg": false,
+      "requires_niagara": true,
+      "requires_metasound": false,
+      "multiplayer_replicated": false,
+      "features": [
+        "Lumen, Nanite and TSR/DLSS anti-flicker outlines",
+        "Per-actor CustomStencil multi-style masking",
+        "24 presets across 6 styles and biome blending",
+        "Stylized hair, skin, foliage, water and Niagara VFX"
+      ],
+      "paid_edition": "CelCraft"
     }
   ]
 }

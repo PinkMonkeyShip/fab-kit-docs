@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JuiceCraft feedback stacks, actor-local hitstop, spring tweening and live editor preview for Unreal Engine.">
+  <title>JuiceCraft | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>JuiceCraft</h1>
+      <p>Feedback Stacks, Tweening &amp; Game Feel Toolkit</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Install the package that matches your Unreal Engine version. Enable JuiceCraft, Niagara and MetaSound in <strong>Edit → Plugins</strong> and restart the editor.</li>
+          <li>Show plugin content in the Content Browser and open the 60s Playground Map. Try a combat hit, a landing and a UI animation.</li>
+          <li>Create a feedback preset and select its modules. Click <strong>Live Preview</strong> for supported modules, then run <strong>Pre-Flight Audit</strong> before packaging.</li>
+        </ol>
+        <template id="mesh-preview-slot">
+          <figure class="preview">
+            <model-viewer camera-controls touch-action="pan-y" alt="JuiceCraft 3D asset preview"></model-viewer>
+            <figcaption>JuiceCraft 3D preview</figcaption>
+          </figure>
+        </template>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>27 composable feedback modules and 24 feedback presets</li>
+          <li>32 easing curves and six second-order spring profiles</li>
+          <li>Actor-local hitstop and distance-aware multiplayer cosmetics</li>
+          <li>Optional FoleyForge and CelCraft reflection bridges</li>
+          <li>In-editor preview, Pre-Flight Audit and the 60s Playground Map</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">JuiceCraft</th><td>$49.99</td><td>$149.99</td></tr>
+            <tr><th scope="row">JuiceCraftLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Tools &amp; Plugins</td></tr>
+            <tr><th scope="row">Plugin and asset prefixes</th><td><code>JuiceCraft</code> and <code>JC</code></td></tr>
+            <tr><th scope="row">Tween runtime</th><td><code>UJuiceTweenSubsystem</code> with zero-alloc tweening within its prewarmed pool</td></tr>
+            <tr><th scope="row">Multiplayer</th><td>Server-triggered <code>NetMulticast</code> with distance relevancy for cosmetic feedback</td></tr>
+            <tr><th scope="row">C++ automation</th><td><code>FabKits.JuiceCraft.*</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="compatibility">
+        <h2>Compatibility</h2>
+        <p>Unreal Engine 5.6–5.8. The default package target is 5.8.0.</p>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>JuiceCraft Lite: Core Tween &amp; Spring Camera Shake Starter</strong></p>
+        <p>Enable the standalone <code>JuiceCraftLite</code> plugin and restart. Add the JCL Spring Camera Shake component, assign your camera and call <strong>Punch</strong>. The four starter presets supply values for hit shake, jump FOV, UI pop and recoil.</p>
+      </aside>
+      <section id="changelog">
+        <h2>Changelog</h2>
+        <p>Release notes will appear here when a version is published.</p>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Do I need to enter Play In Editor to preview a preset?</summary><p>Live Preview runs supported feedback modules directly in the editor viewport. Use the Playground Map in PIE to check effects triggered by actual gameplay.</p></details>
+        <details><summary>How do I reach Tiercel Studio?</summary><p>Email <code>support@tiercel.com.au</code>. Include your Unreal Engine version, plugin edition and steps to reproduce the issue.</p></details>
+      </section>
+      <footer class="review"><p>If you have used JuiceCraft, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    </div>
+  </main>
+</body>
+</html>
