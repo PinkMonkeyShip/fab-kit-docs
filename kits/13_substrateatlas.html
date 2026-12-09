@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read-only Substrate material migration audit, parent/function dependency graph, profile comparison and dry-run manifest reporter.">
+  <title>Substrate Atlas | Material Migration Audit | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>SubstrateAtlas</h1>
+      <p>Substrate Atlas | Material Migration Audit</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Install SubstrateAtlas for a compatible Unreal Engine version.</li>
+          <li>Enable SubstrateAtlas, DataValidation in <strong>Edit → Plugins</strong> and restart the editor when prompted.</li>
+          <li>Open the Substrate Atlas Review tab, configure scan roots in Project Settings and run an audit to review shared-function fan-out and migration blockers.</li>
+        </ol>
+        <template id="mesh-preview-slot">
+          <figure class="preview">
+            <model-viewer camera-controls touch-action="pan-y" alt="SubstrateAtlas 3D asset preview"></model-viewer>
+            <figcaption>SubstrateAtlas 3D preview</figcaption>
+          </figure>
+        </template>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>Read-only material, instance, layer and shared-function dependency graph audit</li>
+          <li>Side-by-side target profile comparison with config-backed review exceptions</li>
+          <li>Async Slate review explorer with direct asset navigation and DataValidation integration</li>
+          <li>Atomic JSON and CSV dry-run migration manifest commandlet</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SubstrateAtlas</th><td>$49.99</td><td>$129.99</td></tr>
+            <tr><th scope="row">SubstrateAtlasLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Tools &amp; Plugins</td></tr>
+            <tr><th scope="row">Plugin prefix</th><td><code>SubstrateAtlas</code></td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>SA</code></td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>DataValidation</td></tr>
+            <tr><th scope="row">Multiplayer replication</th><td>No</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="compatibility">
+        <h2>Capsule and compatibility</h2>
+        <p>Design targets from the kit registry.</p>
+        <table>
+          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
+            <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
+            <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
+            <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>
+            <tr><th scope="row">Walkable floor angle</th><td>44.77°</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>Substrate Atlas Lite: Single-Material Preflight Inspector</strong></p>
+        <p>Call USubstrateAtlasLiteLibrary in Blueprint on a single material or material instance to inspect parent identity and observable project flags.</p>
+      </aside>
+      <section id="changelog">
+        <h2>Changelog</h2>
+        <p>Release notes will appear here when a version is published.</p>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can several Tiercel Studio kits share one project?</summary><p>Each kit uses its own plugin and asset prefixes. Use the edition of each kit that matches the host project's engine version.</p></details>
+        <details><summary>Which engine plugin is required?</summary><p>Enable the DataValidation engine plugin for the Paid edition. SubstrateAtlasLite has zero engine plugin dependencies.</p></details>
+      </section>
+      <footer class="review"><p>If you have used SubstrateAtlas, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    </div>
+  </main>
+</body>
+</html>

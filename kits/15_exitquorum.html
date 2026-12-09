@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Server-authoritative co-op extraction readiness zones, configurable quorum and interruption policies, and single terminal match resolution.">
+  <title>ExitQuorum | Co-op Extraction Readiness | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>ExitQuorum</h1>
+      <p>ExitQuorum | Co-op Extraction Readiness</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Install ExitQuorum for a compatible Unreal Engine version.</li>
+          <li>Enable ExitQuorum in <strong>Edit → Plugins</strong> and restart the editor when prompted.</li>
+          <li>Add UExitQuorumComponent to GameState, place AExitQuorumVolume actors in the level, wire a roster provider and test in multiplayer PIE.</li>
+        </ol>
+        <template id="mesh-preview-slot">
+          <figure class="preview">
+            <model-viewer camera-controls touch-action="pan-y" alt="ExitQuorum 3D asset preview"></model-viewer>
+            <figcaption>ExitQuorum 3D preview</figcaption>
+          </figure>
+        </template>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>Server-authoritative extraction zones with replicated deadlines and FastArray roster state</li>
+          <li>Configurable unanimous, majority and fixed-count quorum, grace-timer and contest policies</li>
+          <li>Multi-zone single terminal resolution and late-joiner/disconnect convergence</li>
+          <li>Editor details, policy preview, map collision validation and multiplayer automation suite</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ExitQuorum</th><td>$59.99</td><td>$149.99</td></tr>
+            <tr><th scope="row">ExitQuorumLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Gameplay Features</td></tr>
+            <tr><th scope="row">Plugin prefix</th><td><code>ExitQuorum</code></td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>EQ</code></td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>None</td></tr>
+            <tr><th scope="row">Multiplayer replication</th><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="compatibility">
+        <h2>Capsule and compatibility</h2>
+        <p>Design targets from the kit registry.</p>
+        <table>
+          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
+            <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
+            <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
+            <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>
+            <tr><th scope="row">Walkable floor angle</th><td>44.77°</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>ExitQuorum Lite: Standalone Solo Extraction Zone</strong></p>
+        <p>Place AExitQuorumLiteZone in a level, configure the solo countdown in Details and bind its completion callback or query UExitQuorumLiteLibrary.</p>
+      </aside>
+      <section id="changelog">
+        <h2>Changelog</h2>
+        <p>Release notes will appear here when a version is published.</p>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can several Tiercel Studio kits share one project?</summary><p>Each kit uses its own plugin and asset prefixes. Use the edition of each kit that matches the host project's engine version.</p></details>
+        <details><summary>Is multiplayer supported in Lite?</summary><p>No. ExitQuorumLite is standalone/local only; upgrade to ExitQuorum for server-authoritative replicated rosters, deadlines, contests and multi-zone resolution.</p></details>
+      </section>
+      <footer class="review"><p>If you have used ExitQuorum, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    </div>
+  </main>
+</body>
+</html>
