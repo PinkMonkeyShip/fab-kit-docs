@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Five modular C++20 plugins for Unreal Engine 5.8 Action-RPG development: VanguardCombat, LoreWeave, CommonFlow, RelayGate and LocaleBridge.">
+  <title>Tiercel Action-RPG C++ Stack: Combat, Narrative, UI, Lobby &amp; Localization | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>Tiercel Action-RPG C++ Stack</h1>
+      <p>Combat, Narrative, UI, Lobby &amp; Localization — Five Modular C++20 Plugins for Unreal Engine 5.8</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Included plugins &amp; pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Install the plugins you want from the bundle into an Unreal Engine 5.8 Win64 C++ project.</li>
+          <li>Enable <strong>GameplayAbilities</strong>, <strong>CommonUI</strong>, <strong>EnhancedInput</strong>, <strong>OnlineSubsystem</strong>, <strong>OnlineSubsystemUtils</strong> and <strong>EditorScriptingUtilities</strong> as needed in <strong>Edit → Plugins</strong>.</li>
+          <li>Attach <a href="16_vanguardcombat.html">VanguardCombat</a>, <a href="17_loreweave.html">LoreWeave</a>, <a href="23_commonflow.html">CommonFlow</a>, <a href="20_relaygate.html">RelayGate</a> and <a href="24_localebridge.html">LocaleBridge</a> independently — no forced monolithic character hierarchy.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Included plugins and pricing</h2>
+        <ul>
+          <li><a href="16_vanguardcombat.html"><strong>VanguardCombat</strong></a> — Native GAS combat components, substep socket hitboxes, FastArray hit confirmation, lock-on and parry/riposte windows.</li>
+          <li><a href="17_loreweave.html"><strong>LoreWeave</strong></a> — Branching dialogue &amp; multi-act quest graphs, CSV/JSON StringTable sync and co-op replicated party voting.</li>
+          <li><a href="23_commonflow.html"><strong>CommonFlow</strong></a> — Focus-safe CommonUI modal/stack router, ScrollBox gamepad guard, settings registry and EnhancedInput rebinding.</li>
+          <li><a href="20_relaygate.html"><strong>RelayGate</strong></a> — Steam, EOS and Null-LAN OnlineSubsystem sessions, ping-filtered server browser and SeamlessTravel roster stash.</li>
+          <li><a href="24_localebridge.html"><strong>LocaleBridge</strong></a> — Zero-restart live culture switching, UTF-8 CSV/JSON/PO sync, RTL layout rules and kinetic RichText glyph animations.</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Product</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">VanguardCombat</th><td>$89.99</td><td>$249.99</td></tr>
+            <tr><th scope="row">LoreWeave</th><td>$79.99</td><td>$219.99</td></tr>
+            <tr><th scope="row">RelayGate</th><td>$49.99</td><td>$139.99</td></tr>
+            <tr><th scope="row">CommonFlow</th><td>$39.99</td><td>$109.99</td></tr>
+            <tr><th scope="row">LocaleBridge</th><td>$29.99</td><td>$79.99</td></tr>
+            <tr><th scope="row">Individual Combined Total</th><td>$289.95</td><td>$799.95</td></tr>
+            <tr><th scope="row"><strong>Bundle Price (Save ~34.5% / ~37.5%)</strong></th><td><strong>$189.99</strong></td><td><strong>$499.99</strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Game Mechanics</td></tr>
+            <tr><th scope="row">Language &amp; architecture</th><td>Pure C++20 ActorComponents, DataAssets &amp; Subsystems (exposed to Blueprints)</td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>GameplayAbilities, CommonUI, EnhancedInput, OnlineSubsystem, OnlineSubsystemUtils, EditorScriptingUtilities</td></tr>
+            <tr><th scope="row">Multiplayer replication</th><td>Yes (FastArray hit confirmation, party dialogue voting, OnlineSubsystem sessions)</td></tr>
+            <tr><th scope="row">Support</th><td>support@tiercel.com.au</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="compatibility">
+        <h2>Compatibility</h2>
+        <table>
+          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64 BuildPlugin &amp; headless automation)</td></tr>
+            <tr><th scope="row">Free evaluation tiers</th><td>Lite versions available on Fab for standalone evaluation</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <p><strong>Do I have to adopt all five plugins at once?</strong> No. Each plugin is standalone C++20 and integrates cleanly into an existing project incrementally.</p>
+        <p><strong>Example Project:</strong> None (code-only plugin bundle; see individual kit quickstarts and the Tiercel Playable Win64 Showcase Demo).</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
