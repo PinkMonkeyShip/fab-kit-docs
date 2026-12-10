@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Procedural Substrate Slab and Legacy PBR smart-material library with edge-wear/rust/weld masks, triplanar sampling and 4K texture baker.">
+  <title>Procedural Substrate &amp; Smart-Material Library + 4K Baker | SubstrateForge | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>SubstrateForge</h1>
+      <p>Procedural Substrate &amp; Smart-Material Library + 4K Baker | SubstrateForge</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Install SubstrateForge for a compatible Unreal Engine version.</li>
+          <li>Enable SubstrateForge, EditorScriptingUtilities in <strong>Edit → Plugins</strong> and restart the editor when prompted.</li>
+          <li>Open the SubstrateForge Preset Browser tab from Tools, preview any of 44 presets on dynamic instances and bake 1K-4K BaseColor/ORM/Normal maps.</li>
+        </ol>
+        <template id="mesh-preview-slot">
+          <figure class="preview">
+            <model-viewer camera-controls touch-action="pan-y" alt="SubstrateForge 3D asset preview"></model-viewer>
+            <figcaption>SubstrateForge 3D preview</figcaption>
+          </figure>
+        </template>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>44 deterministic procedural Substrate Slab and Legacy PBR material presets across 6 surface families</li>
+          <li>Smart edge-wear, weld seam, rust oxidation, scratch, dust and chipped-paint procedural masks</li>
+          <li>C++ RenderTarget and UTexture2D baker up to 4K for sRGB BaseColor, ORM Masks and DirectX Normal maps</li>
+          <li>Live Slate preset browser NomadTab and custom .ush triplanar wear shader library</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SubstrateForge</th><td>$44.99</td><td>$119.99</td></tr>
+            <tr><th scope="row">SubstrateForgeLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Engine Tools</td></tr>
+            <tr><th scope="row">Plugin prefix</th><td><code>SubstrateForge</code></td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>SF</code></td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>EditorScriptingUtilities</td></tr>
+            <tr><th scope="row">Multiplayer replication</th><td>No</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="compatibility">
+        <h2>Capsule and compatibility</h2>
+        <p>Design targets from the kit registry.</p>
+        <table>
+          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
+            <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
+            <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
+            <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>
+            <tr><th scope="row">Walkable floor angle</th><td>44.77°</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>SubstrateForge Lite: 6 Procedural Substrate Metal &amp; Wear Starters</strong></p>
+        <p>Call USubstrateForgeLiteLibrary in Blueprint to apply the six starter procedural steel, aluminum, painted metal, oak, concrete and ceramic presets.</p>
+      </aside>
+      <section id="changelog">
+        <h2>Changelog</h2>
+        <p>Release notes will appear here when a version is published.</p>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can several Tiercel Studio kits share one project?</summary><p>Each kit uses its own plugin and asset prefixes. Use the edition of each kit that matches the host project's engine version.</p></details>
+        <details><summary>Which engine plugins are required?</summary><p>Enable EditorScriptingUtilities for SubstrateForge (Paid). SubstrateForgeLite has zero engine plugin dependencies.</p></details>
+      </section>
+      <footer class="review"><p>If you have used SubstrateForge, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    </div>
+  </main>
+</body>
+</html>

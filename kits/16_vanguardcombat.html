@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Modular GAS action combat, lock-on targeter, substep socket hitboxes, parry/riposte windows and server-authoritative hit confirmation.">
+  <title>Modular GAS Action Combat, Lock-On &amp; Replicated Hitbox Framework | VanguardCombat | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>VanguardCombat</h1>
+      <p>Modular GAS Action Combat, Lock-On &amp; Replicated Hitbox Framework | VanguardCombat</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Install VanguardCombat for a compatible Unreal Engine version.</li>
+          <li>Enable VanguardCombat, GameplayAbilities in <strong>Edit → Plugins</strong> and restart the editor when prompted.</li>
+          <li>Attach UVCCombatStateComponent, UVCHitboxTraceComponent and UVCLockOnTargetComponent to your character, enable GameplayAbilities and assign a combo DataAsset.</li>
+        </ol>
+        <template id="mesh-preview-slot">
+          <figure class="preview">
+            <model-viewer camera-controls touch-action="pan-y" alt="VanguardCombat 3D asset preview"></model-viewer>
+            <figcaption>VanguardCombat 3D preview</figcaption>
+          </figure>
+        </template>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>Decoupled GAS C++ ActorComponents drop onto any Character or Pawn without forcing class hierarchy rewrites</li>
+          <li>Substep socket capsule hitbox tracing with FastArray server-authoritative hit confirmation and lag rewind</li>
+          <li>Parry, riposte, dodge i-frame, poise break and multi-target lock-on switching windows driven by GameplayTags</li>
+          <li>Editor hitbox-sweep visualizer NomadTab and automated combat replication verification suite</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">VanguardCombat</th><td>$89.99</td><td>$249.99</td></tr>
+            <tr><th scope="row">VanguardCombatLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Gameplay Features</td></tr>
+            <tr><th scope="row">Plugin prefix</th><td><code>VanguardCombat</code></td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>VC</code></td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>GameplayAbilities</td></tr>
+            <tr><th scope="row">Multiplayer replication</th><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="compatibility">
+        <h2>Capsule and compatibility</h2>
+        <p>Design targets from the kit registry.</p>
+        <table>
+          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
+            <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
+            <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
+            <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>
+            <tr><th scope="row">Walkable floor angle</th><td>44.77°</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>VanguardCombat Lite: Solo Lock-On Targeter &amp; Substep Hitbox Component</strong></p>
+        <p>Attach UVCLockOnLiteComponent and UVCHitboxLiteComponent to a single-player pawn and trigger a basic combo DataAsset.</p>
+      </aside>
+      <section id="changelog">
+        <h2>Changelog</h2>
+        <p>Release notes will appear here when a version is published.</p>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can several Tiercel Studio kits share one project?</summary><p>Each kit uses its own plugin and asset prefixes. Use the edition of each kit that matches the host project's engine version.</p></details>
+        <details><summary>Which engine plugin is required?</summary><p>Enable GameplayAbilities for VanguardCombat (Paid). GameplayTags and GameplayTasks are built-in Engine modules. VanguardCombatLite has zero engine plugin dependencies.</p></details>
+      </section>
+      <footer class="review"><p>If you have used VanguardCombat, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    </div>
+  </main>
+</body>
+</html>
