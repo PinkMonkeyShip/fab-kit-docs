@@ -16,6 +16,7 @@
       <p>Geometry Script Mesh Normalization, Auto-XAtlas UV2, Collision & Audit Export (UE 5.9 Editor)</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#api">C++ API overview</a>
@@ -29,6 +30,29 @@
         <ol>
           <li>Copy <code>ProtoClean</code> (or <code>ProtoCleanLite</code>) into <code>Plugins/</code> in your UE 5.9 project, enable <strong>GeometryScripting</strong> and <strong>GeometryProcessing</strong> (Full edition), and rebuild.</li><li>Configure target bounds, pivot alignment, Nanite triangle threshold, LOD count, and collision method in <code>UProtoCleanSettings</code>.</li><li>Run <code>UProtoCleanPipelineLibrary::AnalyzeMesh</code>, <code>ProductionizeStaticMesh</code>, and <code>UProtoCleanSubsystem::ExportAudit</code> to JSON/CSV.</li>
         </ol>
+      </section>
+      
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <ol><li>Copy <code>ProtoClean</code> (or <code>ProtoCleanLite</code>) into your UE 5.9.0 project's <code>Plugins/</code> folder and build Win64 Editor modules.</li><li>For Full <strong>ProtoClean</strong>, open <strong>Edit &rarr; Plugins</strong> and enable <strong>Geometry Script</strong> (<code>GeometryScripting</code> Beta) and <strong>Geometry Processing</strong> (<code>GeometryProcessing</code>), then restart the editor. (Lite has zero external Engine plugin dependencies.)</li><li>Open <strong>Edit &rarr; Project Settings &rarr; Plugins &rarr; ProtoClean</strong> (<code>UProtoCleanSettings</code>) to set <code>MaxBoundingExtentCm</code>, <code>Pivot</code> alignment, <code>NaniteTriangleThreshold</code>, <code>LODCount</code>, and <code>Collision</code> mode.</li><li>In Editor Utility Blueprints / Python, run <code>UProtoCleanPipelineLibrary::AnalyzeMesh</code> to inspect blockout StaticMeshes, <code>ProductionizeStaticMesh</code> to normalize scale/pivot, generate XAtlas UV2 and collision, and call <code>UProtoCleanSubsystem::ExportAudit</code> to save JSON and CSV reports.</li></ol>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>FProtoCleanMeshAudit</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;ProtoClean&quot;) FVector ExtentCm = FVector::ZeroVector</code></td></tr>
+          <tr><td><code>FProtoCleanMeshAudit</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;ProtoClean&quot;) int32 Triangles = 0</code></td></tr>
+          <tr><td><code>FProtoCleanMeshAudit</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;ProtoClean&quot;) int32 Vertices = 0</code></td></tr>
+          <tr><td><code>FProtoCleanMeshAudit</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;ProtoClean&quot;) int32 UVChannels = 0</code></td></tr>
+          <tr><td><code>FProtoCleanMeshAudit</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;ProtoClean&quot;) bool NaniteEligible = false</code></td></tr>
+          <tr><td><code>FProtoCleanMeshAudit</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;ProtoClean&quot;) float ScaleFactor = 1.f</code></td></tr>
+          <tr><td><code>FProtoCleanMeshAudit</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;ProtoClean&quot;) FVector PivotOffset = FVector::ZeroVector</code></td></tr>
+          <tr><td><code>FProtoCleanMeshAudit</code></td><td><code>}</code></td></tr>
+          <tr><td><code>UProtoCleanSettings</code></td><td><code>UPROPERTY(EditAnywhere, Config, Category=&quot;ProtoClean&quot;, meta=(ClampMin=&quot;0.01&quot;)) float MaxBoundingExtentCm = 100.f</code></td></tr>
+          <tr><td><code>UProtoCleanSettings</code></td><td><code>UPROPERTY(EditAnywhere, Config, Category=&quot;ProtoClean&quot;, meta=(ClampMin=&quot;0&quot;)) int32 NaniteTriangleThreshold = 50000</code></td></tr>
+          <tr><td><code>UProtoCleanSettings</code></td><td><code>UPROPERTY(EditAnywhere, Config, Category=&quot;ProtoClean&quot;, meta=(ClampMin=&quot;0.01&quot;)) float TargetTexelDensity = 10.f</code></td></tr>
+          <tr><td><code>UProtoCleanSettings</code></td><td><code>UPROPERTY(EditAnywhere, Config, Category=&quot;ProtoClean&quot;, meta=(ClampMin=&quot;1&quot;, ClampMax=&quot;4&quot;)) int32 LODCount = 1</code></td></tr>
+          <tr><td><code>UProtoCleanSettings</code></td><td><code>UPROPERTY(EditAnywhere, Config, Category=&quot;ProtoClean&quot;) EProtoCleanCollision Collision = EProtoCleanCollision::Box</code></td></tr>
+          <tr><td><code>UProtoCleanSettings</code></td><td><code>}</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

@@ -16,6 +16,7 @@
       <p>Beaufort Spatial Wind Subsystem, Spline Tunnels, Occlusion Volumes & MPC/CVar Bridge (UE 5.9)</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#api">C++ API overview</a>
@@ -29,6 +30,39 @@
         <ol>
           <li>Copy <code>GaleForce</code> (or <code>GaleForceLite</code>) into <code>Plugins/</code> in your UE 5.9 project and rebuild.</li><li>Query wind velocity anywhere at runtime via <code>UGaleForceWindSubsystem::SampleWindAtLocation</code>.</li><li>Add <code>AGaleForceWindTunnelSpline</code>, <code>UGaleForceImpulseComponent</code>, and <code>AGaleForceOcclusionVolume</code> actors to shape directional gusts and sheltered interiors.</li>
         </ol>
+      </section>
+      
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <ol><li>Copy <code>GaleForce</code> (or <code>GaleForceLite</code>) into your UE 5.9.0 project's <code>Plugins/</code> folder and compile for Win64 (zero extra Engine plugins required).</li><li>In Blueprint or C++, access the world subsystem <strong>UGaleForceWindSubsystem</strong>, call <code>ApplyBeaufortPreset</code> (0&ndash;12), configure <code>GustZones</code>, or assign a <code>WindCollection</code> Material Parameter Collection (with vector parameter <code>WindDirection</code> and scalar parameter <code>WindSpeed</code>).</li><li>Place <code>AGaleForceWindTunnelSpline</code> actors along canyons or corridors, add <code>UGaleForceImpulseComponent</code> to blast sources (call <code>Trigger()</code>), and place <code>AGaleForceOcclusionVolume</code> around sheltered interiors.</li><li>Query unified world wind at any point at runtime with <code>UGaleForceWindSubsystem::SampleWindAtLocation</code>.</li></ol>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>GaleForceImpulseComponent</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float Strength=1000.f</code></td></tr>
+          <tr><td><code>GaleForceImpulseComponent</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) bool Downwash=false</code></td></tr>
+          <tr><td><code>GaleForceImpulseComponent</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float Duration=1.f</code></td></tr>
+          <tr><td><code>GaleForceImpulseComponent</code></td><td><code>UFUNCTION(BlueprintCallable, Category=&quot;Wind&quot;) void Trigger()</code></td></tr>
+          <tr><td><code>GaleForceOcclusionVolume</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;, meta=(ClampMin=&quot;0&quot;, ClampMax=&quot;1&quot;)) float Shelter = 0.8f</code></td></tr>
+          <tr><td><code>GaleForceOcclusionVolume</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float Transition = 100.f</code></td></tr>
+          <tr><td><code>GaleForceOcclusionVolume</code></td><td><code>UFUNCTION(BlueprintPure, Category=&quot;Wind&quot;) float Attenuation(FVector Location) const</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) FVector Direction=FVector::ForwardVector</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float Speed=100.f</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float Frequency=0.2f</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float FalloffRadius=500.f</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>}</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) TObjectPtr&lt;UMaterialParameterCollection&gt; WindCollection</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float GustAmplitude=0.f</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float GustFrequency=0.2f</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) TArray&lt;FGaleForceGustZone&gt; GustZones</code></td></tr>
+          <tr><td><code>FGaleForceGustZone</code></td><td><code>UFUNCTION(BlueprintPure, Category=&quot;Wind&quot;) static float BeaufortSpeed(EGaleForceBeaufort Preset)</code></td></tr>
+          <tr><td><code>GaleForceWindTunnelSpline</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float Radius = 500.f</code></td></tr>
+          <tr><td><code>GaleForceWindTunnelSpline</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;) float Speed = 500.f</code></td></tr>
+          <tr><td><code>GaleForceWindTunnelSpline</code></td><td><code>UFUNCTION(BlueprintPure, Category=&quot;Wind&quot;) FVector Sample(FVector Location) const</code></td></tr>
+          <tr><td><code>UGaleForceLiteWindComponent</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;, meta=(ClampMin=&quot;0&quot;)) float Speed = 100.0f</code></td></tr>
+          <tr><td><code>UGaleForceLiteWindComponent</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;, meta=(ClampMin=&quot;0&quot;)) float GustAmplitude = 20.0f</code></td></tr>
+          <tr><td><code>UGaleForceLiteWindComponent</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;Wind&quot;, meta=(ClampMin=&quot;0&quot;)) float GustFrequency = 0.2f</code></td></tr>
+          <tr><td><code>UGaleForceLiteWindComponent</code></td><td><code>UFUNCTION(BlueprintPure, Category=&quot;Wind&quot;) FVector SampleWind(float TimeSeconds) const</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

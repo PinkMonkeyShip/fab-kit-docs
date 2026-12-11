@@ -16,6 +16,7 @@
       <p>ExitQuorum | Co-op Extraction Readiness</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,87 @@
             <figcaption>ExitQuorum 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install an edition</h3>
+        <p>Put the edition's plugin directory in your project's Plugins directory, enable it in Unreal Editor and rebuild the project if prompted. The source targets Unreal Engine 5.6–5.8 on Win64. Build against the engine minor you intend to ship. The canonical plugin descriptors declare 5.8.0.</p>
+        <h3>ExitQuorum</h3>
+        <h4>Connect the exit to your match</h4>
+        <ol>
+        <li>Add a <strong>UExitQuorumComponent</strong> to the GameState class used by your GameMode. For a Blueprint GameState, add the component in the editor and select that GameState in the GameMode defaults. Verify that the test level uses the intended GameMode in World Settings.</li>
+        <li>Place an <strong>AExitQuorumVolume</strong> in the map. Give it a unique <strong>ZoneId</strong>, size it to cover the area where the squad must stand and verify the volume and pawn collision responses generate overlap events. Author a second candidate exit if the map needs an alternate route.</li>
+        <li>Create a <strong>UExitQuorumPolicy</strong> data asset and assign it to the component's <strong>DefaultPolicy</strong> or the volume's <strong>PolicyOverride</strong>. Use <strong>Unanimous</strong> for the entire eligible roster, <strong>Majority</strong> for more than half and <strong>FixedCount</strong> for an explicit minimum. Set <strong>CountdownSeconds</strong>, <strong>InterruptPolicy</strong> and <strong>GracePeriodSeconds</strong>. With <strong>PauseWithGrace</strong>, the timer pauses as soon as players fall below quorum and can resume if they return within the grace period. Set <strong>bHaltWhenContested</strong> and <strong>bReevaluateOnDisconnect</strong> to match your rules. Review project defaults in <strong>UExitQuorumSettings</strong>.</li>
+        <li>Install the roster provider and call <strong>StartMatch</strong> on the server with a unique match ID when the round begins. Check the return value before treating the exit as active.</li>
+        <li>Initialise the HUD with <strong>GetSnapshot</strong> and <strong>GetTerminalResult</strong> when the widget opens. Bind <strong>OnPhaseChanged</strong> to refresh the phase and <strong>OnSnapshotChanged</strong> to refresh readiness counts, the deadline and the snapshot revision even while the phase stays <strong>Counting</strong>. Display <strong>GetRemainingSeconds</strong> while counting. The component computes it using the authoritative deadline and GameState's synchronized server time.</li>
+        <li>Consume <strong>FExitQuorumResult</strong> in the provider's <strong>OnExtractionResolved</strong> callback. The world subsystem coordinates candidate zones so that the match has one terminal resolution. The result includes extracted and excluded player IDs and the winning zone ID.</li>
+        </ol>
+        <h4>Supply your project's roster and interlocks</h4>
+        <p>Implement <strong>IExitQuorumRosterProvider</strong> on the GameState or GameMode, or pass an implementing object to the component via <strong>SetRosterProvider</strong> on the server. In <strong>GetEligibleExtractionRoster</strong>, return the eligible APlayerState objects from GameState's current PlayerArray. For a two-player smoke test, return both active participants. For your game, filter out spectators and any eliminated players your rules exclude. The component builds the <strong>FExitQuorumRosterEntry</strong> records and rechecks eligibility at resolution.</p>
+        <p>Return false from <strong>CanZoneActivate</strong> while an interlock such as a locked exit blocks the zone. Report a contest during an active attempt through <strong>IsExtractionZoneContested</strong>. Use <strong>RefreshQuorum</strong> after a host-owned input changes if you need immediate evaluation. Keep those queries free of side effects. In <strong>OnExtractionResolved</strong>, check <strong>bSucceeded</strong> before granting rewards and make persistence and travel commits idempotent by match ID.</p>
+        <h4>Validate the map and test in PIE</h4>
+        <p>Select the volume in the editor and look under <strong>Exit Quorum</strong> in Details to review the effective policy. Click <strong>Validate Map</strong> to run <strong>UExitQuorumMapValidator</strong>. Review the results for missing roster hooks, duplicate zone IDs, collision setup and policy assignment. Use <strong>Open Diagnostics</strong> to inspect live readiness during PIE.</p>
+        <p>| Exercise | Expected result |</p>
+        <p>| --- | --- |</p>
+        <p>| Two-player PIE as Listen Server | Both windows display the current phase and countdown. With Unanimous selected, the timer begins after both eligible players enter the same exit. |</p>
+        <p>| Split the party during the countdown | With PauseWithGrace selected, step out and return before grace expires to resume. Repeat and stay out past grace expiry to verify a fresh countdown on return. Compare both HUDs. |</p>
+        <p>| Change contest or eligibility | Toggle a project interlock or disconnect a player while counting. Check the next phase and roster against the policy. |</p>
+        <p>| Join during a countdown or after completion | The new HUD initializes from the current authoritative snapshot. Verify the server emits no additional terminal result when the client joins. |</p>
+        <p>| Try two candidate zones | Arrange for both zones to qualify close together. Confirm the host consumes a single result for the match. |</p>
+        <p>Repeat network checks in PIE with <strong>Play As Client</strong> to exercise a dedicated server. Run the <strong>Tiercel.ExitQuorum</strong> automation group and repeat the scenarios in packaged listen and dedicated sessions with conventional replication and with Iris configured in the host project.</p>
+        <h3>ExitQuorumLite</h3>
+        <ol>
+        <li>Open a standalone test level with one controllable participant. Place an <strong>AExitQuorumLiteZone</strong>, and size it around the exit. In Details, set <strong>CountdownSeconds</strong> and keep <strong>bResetOnExit</strong> enabled. Confirm the participant's pawn generates overlap events with the volume.</li>
+        <li>Pass the placed zone reference to your HUD widget. From <strong>UExitQuorumLiteLibrary</strong>, call <strong>GetLocalZoneStatus</strong> when the widget opens and <strong>GetLocalCountdownRemaining</strong> when the timer display updates. The zone's <strong>OnLocalCountdownUpdated</strong> and <strong>OnLocalZoneReset</strong> events can drive those updates.</li>
+        <li>Bind a Blueprint event to the zone's <strong>OnLocalExtractionCompleted</strong> callback and use it to show a confirmation or advance your local game flow.</li>
+        <li>Play in Standalone. Enter the volume, leave before expiry and confirm the HUD reflects the reset. Enter again and stay through the full countdown to confirm the callback fires.</li>
+        </ol>
+        <p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/15_exitquorum.html">Documentation</a> · <a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UExitQuorumComponent</code></td><td><code>TObjectPtr&lt;UExitQuorumPolicy&gt; DefaultPolicy</code></td></tr>
+          <tr><td><code>UExitQuorumComponent</code></td><td><code>FOnExitQuorumResolved OnResolved</code></td></tr>
+          <tr><td><code>UExitQuorumComponent</code></td><td><code>FOnExitQuorumPhaseChanged OnPhaseChanged</code></td></tr>
+          <tr><td><code>UExitQuorumComponent</code></td><td><code>FOnExitQuorumPhaseChanged OnSnapshotChanged</code></td></tr>
+          <tr><td><code>FEvaluation</code></td><td><code>FExitQuorumSnapshot Snapshot</code></td></tr>
+          <tr><td><code>FEvaluation</code></td><td><code>FExitQuorumResult TerminalResult</code></td></tr>
+          <tr><td><code>FEvaluation</code></td><td><code>FExitQuorumReplicatedRosterArray ReplicatedRoster</code></td></tr>
+          <tr><td><code>FEvaluation</code></td><td><code>TObjectPtr&lt;UObject&gt; RosterProvider</code></td></tr>
+          <tr><td><code>FEvaluation</code></td><td><code>TObjectPtr&lt;UExitQuorumPolicy&gt; SettingsPolicy</code></td></tr>
+          <tr><td><code>UExitQuorumPolicy</code></td><td><code>EExitQuorumQuorumRule QuorumRule = EExitQuorumQuorumRule::Unanimous</code></td></tr>
+          <tr><td><code>UExitQuorumPolicy</code></td><td><code>int32 FixedRequiredCount = 1</code></td></tr>
+          <tr><td><code>UExitQuorumPolicy</code></td><td><code>float CountdownSeconds = 10.0f</code></td></tr>
+          <tr><td><code>UExitQuorumPolicy</code></td><td><code>float GracePeriodSeconds = 3.0f</code></td></tr>
+          <tr><td><code>UExitQuorumPolicy</code></td><td><code>EExitQuorumInterruptPolicy InterruptPolicy = EExitQuorumInterruptPolicy::PauseWithGrace</code></td></tr>
+          <tr><td><code>UExitQuorumPolicy</code></td><td><code>bool bHaltWhenContested = true</code></td></tr>
+          <tr><td><code>UExitQuorumPolicy</code></td><td><code>bool bReevaluateOnDisconnect = true</code></td></tr>
+          <tr><td><code>UExitQuorumPolicy</code></td><td><code>bool bAllowZeroEligibleCompletion = false</code></td></tr>
+          <tr><td><code>UExitQuorumSettings</code></td><td><code>float DefaultCountdownSeconds = 10.0f</code></td></tr>
+          <tr><td><code>UExitQuorumSettings</code></td><td><code>float DefaultGracePeriodSeconds = 3.0f</code></td></tr>
+          <tr><td><code>UExitQuorumSettings</code></td><td><code>EExitQuorumQuorumRule DefaultQuorumRule = EExitQuorumQuorumRule::Unanimous</code></td></tr>
+          <tr><td><code>UExitQuorumSettings</code></td><td><code>bool bWarnOnMissingRosterProvider = true</code></td></tr>
+          <tr><td><code>UExitQuorumSettings</code></td><td><code>bool bAutoRegisterVolumes = true</code></td></tr>
+          <tr><td><code>UExitQuorumSettings</code></td><td><code>bool bValidateSingleTerminalResolution = true</code></td></tr>
+          <tr><td><code>FExitQuorumRosterEntry</code></td><td><code>FString PlayerId</code></td></tr>
+          <tr><td><code>FExitQuorumRosterEntry</code></td><td><code>TWeakObjectPtr&lt;APlayerState&gt; PlayerState</code></td></tr>
+          <tr><td><code>FExitQuorumRosterEntry</code></td><td><code>FString PlayerName</code></td></tr>
+          <tr><td><code>FExitQuorumRosterEntry</code></td><td><code>bool bEligible = false</code></td></tr>
+          <tr><td><code>FExitQuorumRosterEntry</code></td><td><code>bool bInZone = false</code></td></tr>
+          <tr><td><code>FExitQuorumRosterEntry</code></td><td><code>FName ActiveZoneId</code></td></tr>
+          <tr><td><code>FExitQuorumRosterEntry</code></td><td><code>bool bExtractedAtResolution = false</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>FName MatchId</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>EExitQuorumPhase Phase = EExitQuorumPhase::Idle</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>int64 Revision = 0</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>FName ActiveZoneId</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>double AuthoritativeDeadlineServerTime = 0.0</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>float CountdownDuration = 0.0f</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>double RemainingSecondsAtPause = 0.0</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>double GraceDeadlineServerTime = 0.0</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>int32 EligibleCount = 0</code></td></tr>
+          <tr><td><code>FExitQuorumSnapshot</code></td><td><code>int32 ReadyCount = 0</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

@@ -16,6 +16,7 @@
       <p>Gaussian Splat PLY Parser, Budget Subsystem, Crop Volumes & Geometry Script Proxy Baker (UE 5.9)</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#api">C++ API overview</a>
@@ -29,6 +30,41 @@
         <ol>
           <li>Copy <code>SplatCraft</code> (or <code>SplatCraftLite</code>) into <code>Plugins/</code> in your UE 5.9 project, enable <strong>GeometryScripting</strong> and <strong>GeometryProcessing</strong> (Full edition), and rebuild.</li><li>Parse ASCII or binary little-endian <code>.ply</code> clouds via <code>USplatCraftPlyParser::ParsePlyFile</code>.</li><li>Place <code>ASplatCraftProxyVolume</code>, <code>ASplatCraftTourCamera</code>, or <code>ASplatCraftCollisionBaker</code> and monitor VRAM budgets via <code>USplatCraftBudgetSubsystem</code>.</li>
         </ol>
+      </section>
+      
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <ol><li>Copy <code>SplatCraft</code> (or <code>SplatCraftLite</code>) into your UE 5.9.0 project's <code>Plugins/</code> folder and compile for Win64.</li><li>For Full <strong>SplatCraft</strong>, open <strong>Edit &rarr; Plugins</strong>, enable <strong>Geometry Script</strong> (<code>GeometryScripting</code> Beta) and <strong>Geometry Processing</strong> (<code>GeometryProcessing</code>), plus <strong>SplatCraft</strong>, and restart the editor. (Lite requires zero extra Engine plugins.)</li><li>Call <code>USplatCraftPlyParser::ParsePlyFile</code> with a path to an ASCII or binary little-endian <code>.ply</code> cloud and check bounds in <code>FGaussianSplatCloudSummary</code>.</li><li>Place <code>ASplatCraftProxyVolume</code> (choose <code>Box</code>, <code>Sphere</code>, or <code>Capsule</code>), <code>ASplatCraftTourCamera</code>, or <code>ASplatCraftCollisionBaker</code> in your level, monitor memory via <code>USplatCraftBudgetSubsystem</code>, and invoke <code>BakeProxyAsset</code> to build collision proxies.</li></ol>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>USplatCraftBudgetSubsystem</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Budget&quot;) float BudgetMB = 256</code></td></tr>
+          <tr><td><code>USplatCraftBudgetSubsystem</code></td><td><code>UFUNCTION(BlueprintPure, Category=&quot;SplatCraft|Budget&quot;) static float EstimateMemoryMB(int32 Count, int32 BytesPerSplat)</code></td></tr>
+          <tr><td><code>FGaussianSplatPoint</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;SplatCraft|PLY&quot;) FVector DC = FVector::ZeroVector</code></td></tr>
+          <tr><td><code>FGaussianSplatPoint</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;SplatCraft|PLY&quot;) FVector Scale = FVector::ZeroVector</code></td></tr>
+          <tr><td><code>FGaussianSplatPoint</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;SplatCraft|PLY&quot;) float Opacity = 0.0f</code></td></tr>
+          <tr><td><code>FGaussianSplatPoint</code></td><td><code>}</code></td></tr>
+          <tr><td><code>FGaussianSplatCloudSummary</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;SplatCraft|PLY&quot;) FVector BoundsMin = FVector::ZeroVector</code></td></tr>
+          <tr><td><code>FGaussianSplatCloudSummary</code></td><td><code>UPROPERTY(BlueprintReadOnly, Category=&quot;SplatCraft|PLY&quot;) FVector BoundsMax = FVector::ZeroVector</code></td></tr>
+          <tr><td><code>FGaussianSplatCloudSummary</code></td><td><code>}</code></td></tr>
+          <tr><td><code>ASplatCraftProxyVolume</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Crop&quot;) FVector Extent = FVector(100)</code></td></tr>
+          <tr><td><code>ASplatCraftProxyVolume</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Crop&quot;) bool bInvert = false</code></td></tr>
+          <tr><td><code>ASplatCraftProxyVolume</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Crop&quot;, meta=(ClampMin=&quot;0&quot;)) float Feather = 0</code></td></tr>
+          <tr><td><code>ASplatCraftProxyVolume</code></td><td><code>UFUNCTION(BlueprintPure, Category=&quot;SplatCraft|Crop&quot;) bool ContainsPoint(FVector Point) const</code></td></tr>
+          <tr><td><code>USplatCraftRelightComponent</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Relight&quot;) float Exposure = 0</code></td></tr>
+          <tr><td><code>USplatCraftRelightComponent</code></td><td><code>UFUNCTION(BlueprintCallable, Category=&quot;SplatCraft|Relight&quot;) void ApplyTint(UMaterialInstanceDynamic* Material) const</code></td></tr>
+          <tr><td><code>ASplatCraftTourCamera</code></td><td><code>UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category=&quot;SplatCraft|Tour&quot;) TObjectPtr&lt;UCameraComponent&gt; Camera</code></td></tr>
+          <tr><td><code>ASplatCraftTourCamera</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Tour&quot;) float Speed = 100</code></td></tr>
+          <tr><td><code>ASplatCraftTourCamera</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Tour&quot;) TObjectPtr&lt;AActor&gt; LookAtTarget</code></td></tr>
+          <tr><td><code>ASplatCraftTourCamera</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Tour&quot;) float LookSmoothing = 4</code></td></tr>
+          <tr><td><code>ASplatCraftCollisionBaker</code></td><td><code>UPROPERTY(EditAnywhere, BlueprintReadWrite, Category=&quot;SplatCraft|Collision&quot;, meta=(ClampMin=&quot;1&quot;)) float BucketSize = 100.f</code></td></tr>
+          <tr><td><code>ASplatCraftCollisionBaker</code></td><td><code>UFUNCTION(BlueprintCallable, Category=&quot;SplatCraft|Collision&quot;) UDynamicMesh* BakeProxy()</code></td></tr>
+          <tr><td><code>USplatCraftLiteBudgetComponent</code></td><td><code>int32 SplatCount = 0</code></td></tr>
+          <tr><td><code>USplatCraftLiteBudgetComponent</code></td><td><code>int32 BytesPerSplat = 64</code></td></tr>
+          <tr><td><code>USplatCraftLiteBudgetComponent</code></td><td><code>float BudgetMB = 256.0f</code></td></tr>
+          <tr><td><code>ASplatCraftLiteCropVolume</code></td><td><code>FVector HalfExtent = FVector(100.0)</code></td></tr>
+          <tr><td><code>ASplatCraftLiteCropVolume</code></td><td><code>bool bInvert = false</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

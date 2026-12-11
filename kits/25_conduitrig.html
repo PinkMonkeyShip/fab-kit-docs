@@ -16,6 +16,7 @@
       <p>Geometry-Script Spline Cable, Pipe, Conduit &amp; Clamp Generator | ConduitRig</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,114 @@
             <figcaption>ConduitRig 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install and Enable</h3>
+        <ol>
+        <li>Copy either <strong>Plugins/ConduitRig</strong> (Paid) or <strong>Plugins/ConduitRigLite</strong> (Free Lite) into your Unreal Engine 5.6–5.8 Win64 project's <code>Plugins</code> folder. Do not enable both editions in the same project if you only need one.</li>
+        <li>Open <strong>Edit -&gt; Plugins</strong>:</li>
+        </ol>
+        <ul>
+        <li>For <strong>ConduitRig (Paid)</strong>: enable <strong>ConduitRig</strong>, <strong>GeometryScripting</strong> (Beta), and <strong>GeometryProcessing</strong>.</li>
+        <li>For <strong>ConduitRigLite (Free)</strong>: enable <strong>ConduitRigLite</strong> and <strong>GeometryScripting</strong> (Beta). Lite does <strong>not</strong> require <strong>GeometryProcessing</strong> and has no Editor-only dependencies.</li>
+        </ul>
+        <ol>
+        <li>Restart Unreal Editor and allow the project to compile the plugin modules if building from source.</li>
+        </ol>
+        <p>---</p>
+        <h3>Paid ConduitRig Workflow</h3>
+        <h4>1. Place and Configure <code>AConduitRigActor</code></h4>
+        <p>Drag <strong>ConduitRigActor</strong> (<code>AConduitRigActor</code>) into your level or let the Surface-Draw Editor Mode spawn one for you. Choose a <strong>RunMode</strong> in the Details panel:</p>
+        <ul>
+        <li><strong>CatenaryCable</strong>: Single-strand cable with analytical per-span catenary sag between spline control points.</li>
+        <li><strong>VerletCollisionCable</strong>: Deterministic multi-iteration Verlet gravity solver with world-static collision projection (<code>CollisionOffsetCm</code>, <code>VerletIterations</code>, <code>VerletGravity</code>).</li>
+        <li><strong>TwistedBraid</strong>: Sweeps <code>StrandCount</code> conductors along parallel-transport Bishop frames using <code>TwistTurnsPerMeter</code> and <code>BraidWeaveDepth</code>.</li>
+        <li><strong>FlatRibbonHarness</strong>: Places <code>StrandCount</code> conductors side-by-side at <code>RibbonSpacingCm</code>, optionally adding lacing strap collars at <code>RibbonStrapIntervalCm</code>.</li>
+        <li><strong>RigidPipeRun</strong>: Evaluates spline corners and inserts beveled 90-degree and 45-degree elbows (<code>ElbowBendRadiusCm</code>, <code>ElbowAngleToleranceDeg</code>), periodic flanges (<code>FlangeIntervalCm</code>), and inline valve markers (<code>ValveNormalizedPositions</code>).</li>
+        </ul>
+        <h4>2. Surface-Draw Viewport Mode &amp; Nomad Tab</h4>
+        <ol>
+        <li>Open <strong>Tools -&gt; ConduitRig Surface &amp; Pipe Tool</strong> to dock the <strong>ConduitRig</strong> Nomad tab.</li>
+        <li>Click <strong>Toggle Surface Draw Mode</strong> to activate <code>UConduitEditorMode</code>.</li>
+        <li>Left-click directly on walls, floors, ceilings, or props in the level viewport. Each click performs a visibility line trace and appends a spline point offset by <code>SurfaceOffsetCm</code> along the surface normal.</li>
+        <li>Click <strong>Start New Spline Run</strong> when you want the next viewport click to spawn a fresh <code>AConduitRigActor</code>.</li>
+        </ol>
+        <h4>3. HISM Clamps, Flanges &amp; Valves (<code>UConduitClampInstancer</code>)</h4>
+        <p>Assign <code>ClampMesh</code>, <code>FlangeMesh</code>, or <code>ValveMesh</code> on the actor's <strong>ClampInstancer</strong> component:</p>
+        <ul>
+        <li><code>ClampSpacingCm</code> and <code>StartEndMarginCm</code> space clamps evenly along the solved curve.</li>
+        <li>Enable <code>bSnapClampsToSurface</code> to raycast each clamp onto nearby world geometry and align it to the hit normal.</li>
+        <li>Rebuilds clear and repopulate all HISM components idempotently with zero duplicate instances.</li>
+        </ul>
+        <h4>4. Bake to StaticMesh / Nanite</h4>
+        <ul>
+        <li><strong>Editor Asset Bake</strong>: Set <code>BakeAssetPath</code> (for example <code>/Game/ConduitRig/Baked/SM_PipeRun_01</code>), toggle <code>bEnableNaniteOnBake</code> and <code>bGenerateLightmapUVsOnBake</code>, and click <strong>BakeToNewStaticMeshAsset</strong> (or <strong>Bake StaticMesh / Nanite</strong> in the Nomad tab). This invokes <code>UConduitGeometryBuilder::BakeDynamicMeshToNewAsset</code> via <code>GeometryScripting</code> to generate XAtlas lightmap UVs, convex-hull collision, and Nanite settings.</li>
+        <li><strong>Runtime / Existing Mesh Bake</strong>: Call <code>AConduitRigActor::BakeToStaticMesh(TargetStaticMesh)</code> or <code>UConduitGeometryBuilder::BakeDynamicMeshToStaticMesh(...)</code> to populate an existing <code>UStaticMesh</code>.</li>
+        </ul>
+        <h4>5. Running Automation Tests</h4>
+        <p>In Unreal Editor or <code>UnrealEditor-Cmd.exe</code>, run the <code>Tiercel.ConduitRig</code> filter to execute all five native tests:</p>
+        <ul>
+        <li><code>Tiercel.ConduitRig.CatenaryAndVerletCollisionSag</code></li>
+        <li><code>Tiercel.ConduitRig.TwistedBraidAndRibbonHarness</code></li>
+        <li><code>Tiercel.ConduitRig.RigidPipeElbowsFlangesAndValves</code></li>
+        <li><code>Tiercel.ConduitRig.ClampInstancerIdempotency</code></li>
+        <li><code>Tiercel.ConduitRig.StaticMeshBakeAndNaniteMetadata</code></li>
+        </ul>
+        <p>---</p>
+        <h3>Free ConduitRigLite Workflow</h3>
+        <ol>
+        <li>Place <strong>ConduitRigLiteActor</strong> (<code>AConduitRigLiteActor</code>) in your level and edit <code>CableSpline</code> points.</li>
+        <li>Adjust <code>CableRadius</code>, <code>SampleSteps</code>, <code>RadialSides</code>, and <code>CatenarySagFactor</code> for smooth single-strand sag.</li>
+        <li>Toggle <code>bGenerateEndCaps</code> and tune <code>EndCapRadiusScale</code> / <code>EndCapLengthCm</code> to add connector collars on material slot 1.</li>
+        <li>Call <strong>RebuildCable</strong> in the Details panel or Blueprint, or call <strong>BakeCableToStaticMesh(TargetStaticMesh)</strong> to copy the generated mesh into a <code>UStaticMesh</code>.</li>
+        </ol>
+        <p><a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>TObjectPtr&lt;UStaticMesh&gt; ClampMesh = nullptr</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>TObjectPtr&lt;UStaticMesh&gt; FlangeMesh = nullptr</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>TObjectPtr&lt;UStaticMesh&gt; ValveMesh = nullptr</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>double ClampSpacingCm = 150.0</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>double StartEndMarginCm = 25.0</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>EConduitClampOrientation ClampOrientation = EConduitClampOrientation::AlignToSurfaceNormal</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>bool bSnapClampsToSurface = true</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>double SurfaceSnapTraceDistanceCm = 35.0</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>FVector InstanceScale = FVector::OneVector</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>TObjectPtr&lt;UHierarchicalInstancedStaticMeshComponent&gt; ClampHISM = nullptr</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>TObjectPtr&lt;UHierarchicalInstancedStaticMeshComponent&gt; FlangeHISM = nullptr</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>TObjectPtr&lt;UHierarchicalInstancedStaticMeshComponent&gt; ValveHISM = nullptr</code></td></tr>
+          <tr><td><code>UConduitClampInstancer</code></td><td><code>TArray&lt;FConduitClampPlacement&gt; CachedPlacements</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TObjectPtr&lt;USceneComponent&gt; ConduitRoot = nullptr</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TObjectPtr&lt;USplineComponent&gt; ConduitSpline = nullptr</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TObjectPtr&lt;UDynamicMeshComponent&gt; ConduitMesh = nullptr</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TObjectPtr&lt;UConduitClampInstancer&gt; ClampInstancer = nullptr</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>EConduitRunMode RunMode = EConduitRunMode::CatenaryCable</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>FConduitBuildSettings BuildSettings</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>bool bAutoRebuildOnConstruction = true</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TObjectPtr&lt;UMaterialInterface&gt; PrimaryMaterial = nullptr</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TObjectPtr&lt;UMaterialInterface&gt; FittingMaterial = nullptr</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TObjectPtr&lt;UMaterialInterface&gt; HardwareMaterial = nullptr</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>bool bEnableNaniteOnBake = true</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>bool bGenerateLightmapUVsOnBake = true</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>FString BakeAssetPath = TEXT(&quot;/Game/ConduitRig/Baked/SM_ConduitRig&quot;)</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TArray&lt;FConduitSamplePoint&gt; LastSamples</code></td></tr>
+          <tr><td><code>AConduitRigActor</code></td><td><code>TArray&lt;FConduitPipeFittingMarker&gt; LastFittingMarkers</code></td></tr>
+          <tr><td><code>FConduitSamplePoint</code></td><td><code>FVector Position = FVector::ZeroVector</code></td></tr>
+          <tr><td><code>FConduitSamplePoint</code></td><td><code>FVector Tangent = FVector::ForwardVector</code></td></tr>
+          <tr><td><code>FConduitSamplePoint</code></td><td><code>FVector Normal = FVector::UpVector</code></td></tr>
+          <tr><td><code>FConduitSamplePoint</code></td><td><code>double DistanceAlongSpline = 0.0</code></td></tr>
+          <tr><td><code>FConduitSamplePoint</code></td><td><code>double SagOffset = 0.0</code></td></tr>
+          <tr><td><code>FConduitSamplePoint</code></td><td><code>bool bCollisionHit = false</code></td></tr>
+          <tr><td><code>FConduitPipeFittingMarker</code></td><td><code>EConduitFittingKind Kind = EConduitFittingKind::Elbow90</code></td></tr>
+          <tr><td><code>FConduitPipeFittingMarker</code></td><td><code>FTransform Transform = FTransform::Identity</code></td></tr>
+          <tr><td><code>FConduitPipeFittingMarker</code></td><td><code>double BendAngleDegrees = 0.0</code></td></tr>
+          <tr><td><code>FConduitPipeFittingMarker</code></td><td><code>double Radius = 6.0</code></td></tr>
+          <tr><td><code>FConduitPipeFittingMarker</code></td><td><code>double DistanceAlongSpline = 0.0</code></td></tr>
+          <tr><td><code>FConduitClampPlacement</code></td><td><code>EConduitFittingKind Kind = EConduitFittingKind::Clamp</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +182,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

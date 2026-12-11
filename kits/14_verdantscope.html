@@ -16,6 +16,7 @@
       <p>VerdantScope | Foliage Instance Budget Auditor</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,114 @@
             <figcaption>VerdantScope 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <p>VerdantScope audits existing foliage and instanced static meshes. Use the full edition to find where placement changed, attribute groups to a source, and enforce a budget. Use Lite to count loaded instances in a single authored region.</p>
+        <h3>Install and enable</h3>
+        <ol>
+        <li>Install the edition into the host project's Plugins folder or through your Unreal Engine installation workflow.</li>
+        <li>Enable <strong>VerdantScope</strong> or <strong>VerdantScope Lite</strong> in the Plugins browser and restart the editor.</li>
+        <li>Use Win64 builds for your engine minor. The source targets UE 5.6–5.8. Both descriptors declare EngineVersion 5.8.0, so use the build for your engine minor when installing a compiled package.</li>
+        </ol>
+        <p>Both editions have zero required engine or external plugin dependencies. Lite can run independently. The full edition's heatmap, partition scan and commandlet use the editor module.</p>
+        <h3>Full edition</h3>
+        <h4>Set up the region and budget</h4>
+        <ol>
+        <li>Place an <code>AVerdantScopeAuditBounds</code> volume over the area you want to measure. Size the volume to contain the instances you intend to count. Keep its scope and bounds consistent across audits you plan to compare.</li>
+        <li>Open the project's VerdantScope settings (<code>UVerdantScopeSettings</code>). Configure scan scope, budget presets, and exclusions. Set a region-wide instance cap, mesh-specific caps, or density limits per measured area as appropriate. Check the reported area and units before adopting a density threshold.</li>
+        <li>Enroll the ISM/HISM components you want the full audit to include. Add the configured enrollment tag, which defaults to <code>VerdantScope.Enrolled</code>. The audit also reads supported instanced foliage. If foliage appears through both collection paths, the subsystem counts the component once. Configure exclusions for proxies or other project groups you want outside the budget.</li>
+        <li>Open the VerdantScope Slate heatmap tab and audit the region. Check coverage first, then select high-pressure cells or regions to inspect the mesh groups and budget findings.</li>
+        </ol>
+        <p>The per-world <code>UVerdantScopeWorldSubsystem</code> owns the snapshot job lifecycle. In C++, get the subsystem for your world, call <code>MakeRequest</code> with your audit bounds, and call <code>StartScan</code> on the game thread. The subsystem permits one outstanding asynchronous scan per world. Use <code>PollScan</code> on the game thread to get the completed result, or call <code>CancelScan</code> to stop the pending job. Use <code>ScanSynchronously</code> when the caller needs the result immediately and can wait for the scan.</p>
+        <p>Each <code>FVerdantScopeSnapshot</code> records the scope and coverage alongside <code>FVerdantScopeInstanceGroup</code> entries. <code>FVerdantScopeBudget</code>, <code>FVerdantScopeBudgetFinding</code> and <code>FVerdantScopeHeatmapCell</code> represent configured limits, findings and the cells used to visualize pressure.</p>
+        <h4>Attribute generated instances</h4>
+        <p>Use actor or component tags to attach a project-owned source identifier to PCG-derived ISM/HISM. The default tag prefix is <code>PCG.</code>, so <code>PCG.CreekUnderstory</code> identifies a group with the default settings. For custom producers, implement <code>IVerdantScopeSource</code> (reflected as <code>UVerdantScopeSource</code>) and return the source ID, tag and exclusion flag through <code>GetVerdantScopeSourceInfo</code>. Keep identifiers stable between placement passes if you want to compare the same source over time. The plugin reads attribution from the project and has zero PCG plugin dependencies.</p>
+        <p>Verify attribution in the heatmap drill-down by checking a tagged or interface-backed group and an unmarked group. Treat Unknown provenance (<code>EVerdantScopeProvenance</code>) as its own bucket. If a group lands there unexpectedly, check which actor or component carries the identifier, then rerun the audit.</p>
+        <h4>Read coverage and scan World Partition cells</h4>
+        <p>Start with a loaded scan to see what the editor can currently inspect. Read the <code>EVerdantScopeCoverageState</code> alongside the totals. An unloaded or failed cell leaves a gap in the measured scope. A count within the limit only describes the measured coverage.</p>
+        <p>For broader coverage, use the editor's explicit selected-cell scan (<code>FVerdantScopePartitionScan</code>). Select the cells intersecting your audit region, run the scan and inspect which cells loaded successfully. Address failed cells before using the result as a complete baseline. The scan releases the handles it acquired when cancelled. In runtime integrations, audit the world content already loaded by the game.</p>
+        <h4>Export a baseline and compare placement passes</h4>
+        <ol>
+        <li>Save a reference snapshot from the accepted placement pass. Record the map, region bounds, scan scope and coverage.</li>
+        <li>Repeat the scan after editing foliage or changing generation. Keep the metric schema, scope, bounds and coverage compatible so streaming changes cannot appear as placement deltas.</li>
+        <li>Open the baseline comparison. Inspect <code>FVerdantScopeBaselineDelta</code> alongside the current budget findings. For example, a rise from 18,400 to 23,120 adds 4,720 measured instances. With a cap of 22,000, the current pass is 1,120 over budget.</li>
+        <li>Export the current snapshot for review. If the comparison reports incompatibility, align the inputs or establish a new baseline for the new scope. In C++, use <code>CompareSnapshots</code> for the delta and <code>ExportSnapshotToJson</code> or <code>ExportSnapshotToCsv</code> for snapshot data. Use <code>ImportSnapshotFromJson</code> to read a saved snapshot back.</li>
+        </ol>
+        <p>Instance counts and density measure placement pressure. The draw-call estimate uses LOD 0 mesh sections where available. WPO usage, Nanite metadata, dynamic-shadow flags and configured cull distances help identify mesh groups to investigate for rendering costs such as shadow-cache pressure. Use Unreal Insights for CPU and GPU frame timing under representative gameplay and streaming conditions.</p>
+        <h4>Run a budget gate in CI</h4>
+        <p>Run <code>UVerdantScopeAuditCommandlet</code> with the command-line editor for the same engine minor as the installed Win64 build. In Project Settings, set <strong>Default Audit Region</strong> to the region name on your audit volume, or configure <strong>Default Scan Bounds</strong>. Add the budget preset you want to enforce. The commandlet measures the loaded coverage available when it opens the map.</p>
+        <p>First run without <code>-Baseline</code> on an accepted revision and save the <code>-OutJson</code> snapshot as your baseline. Use the same map, region and cell size when you run the comparison.</p>
+        <pre><code>
+        &amp; &quot;C:\UE\Engine\Binaries\Win64\UnrealEditor-Cmd.exe&quot; &quot;D:\Project\Project.uproject&quot; `
+          -run=VerdantScopeAudit -unattended -nop4 -Map=/Game/Maps/CreekValley `
+          -BudgetPreset=FoliageCI -CellSize=2000 -FailOnIncompleteCoverage `
+          &#x27;-Baseline=D:\Audit\baseline.json&#x27; &#x27;-OutJson=D:\Audit\current.json&#x27; &#x27;-OutCsv=D:\Audit\current.csv&#x27;
+        exit $LASTEXITCODE
+        </code></pre>
+        <p><code>-Map</code> accepts a map asset path or a .umap file. <code>-BudgetPreset</code> selects a named preset and overrides the scan's scope budget. <code>-CellSize</code> is an optional heatmap cell size in centimeters, with a minimum of 100. <code>-OutJson</code> and <code>-OutCsv</code> write the current snapshot. With <code>-Baseline</code>, the log reports the delta or the reason the snapshots are incompatible.</p>
+        <p>| Exit code | Meaning |</p>
+        <p>| --- | --- |</p>
+        <p>| 0 | The audit completed without a budget breach. Enable <code>-FailOnIncompleteCoverage</code> to require complete coverage. |</p>
+        <p>| 1 | One or more budgets were breached. |</p>
+        <p>| 2 | Invalid inputs, map or report I/O failure, incompatible baseline, cancellation, or incomplete coverage when <code>-FailOnIncompleteCoverage</code> is set. |</p>
+        <p>Publish the log and snapshots as CI artifacts. Commission the gate with a known passing revision and a deliberately over-budget revision to verify both outcomes.</p>
+        <h3>Free Lite edition</h3>
+        <ol>
+        <li>Add an <code>AVerdantScopeLiteProbe</code> to the level. Select its <strong>Region Bounds</strong> box component and edit its extent around one region. An instance counts when its origin falls inside the box.</li>
+        <li>Load the part of the level you want to inspect. Connect the probe to <strong>Query Probe Region</strong> from <code>UVerdantScopeLiteLibrary</code> in Blueprint and carry the <code>FVerdantScopeLiteProbeResult</code> into your widget or log. For an axis-aligned region supplied by Blueprint, use <strong>Inspect Bounds for Foliage Instances</strong> with a center and half extent.</li>
+        <li>Read the region total and the <code>FVerdantScopeLiteMeshCount</code> entries. Each mesh range spans the smallest and largest positive configured end cull distances in centimeters. Show the <code>EVerdantScopeLiteCoverage</code> status with the counts. <strong>Format Coverage Status Text</strong> supplies the label and flags an empty result. <strong>Loaded Only</strong> means the query examines currently loaded foliage, ISM and HISM within the query bounds.</li>
+        <li>Query again after placing an instance or changing what the world streams in. Keep the bounds and loaded state consistent when checking a placement change.</li>
+        </ol>
+        <p>Lite skips hidden actors and hidden components by default. Enable <strong>Include Hidden Components</strong> (<code>bIncludeHiddenComponents</code>) on <code>AVerdantScopeLiteProbe</code> to count their instances within the bounds. The direct bounds query (<code>UVerdantScopeLiteLibrary::InspectBoundsForFoliageInstances</code>) always skips hidden actors and hidden components.</p>
+        <p>Lite performs zero World Partition cell loading and provides zero PCG source attribution. It is a standalone code-only runtime plugin, so any display widget is authored in your project.</p>
+        <h3>Support</h3>
+        <p>When reporting an audit issue, include your engine version, edition, scan scope, coverage status and a minimal reproduction. For commandlet issues, include the invocation with private project paths removed, the exit status and the corresponding log. <a href="mailto:support@tiercel.com.au">Tiercel Studio support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>AVerdantScopeAuditBounds</code></td><td><code>FName RegionName</code></td></tr>
+          <tr><td><code>AVerdantScopeAuditBounds</code></td><td><code>bool bOverrideBudget = false</code></td></tr>
+          <tr><td><code>AVerdantScopeAuditBounds</code></td><td><code>FVerdantScopeBudget RegionBudget</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>FName DefaultAuditRegion</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>bool bUseDefaultScanBounds = false</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>FVector DefaultScanCenter = FVector::ZeroVector</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>FVector DefaultScanExtent = FVector(5000.0, 5000.0, 10000.0)</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>double GridCellSize = 2000</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>bool bIncludeUnenrolledISMs = false</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>FVerdantScopeBudget DefaultBudget</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TMap&lt;FName, FVerdantScopeBudget&gt; BudgetPresets</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TMap&lt;FSoftObjectPath, FVerdantScopeBudget&gt; MeshBudgetOverrides</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TMap&lt;FName, FVerdantScopeBudget&gt; TagBudgetOverrides</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TArray&lt;FString&gt; PCGTagPrefixes</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TArray&lt;FName&gt; EnrolledTags</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TArray&lt;FName&gt; CrowdProxyTags</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TArray&lt;FString&gt; CrowdProxyClassPatterns</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TArray&lt;FName&gt; CallerExclusionTags</code></td></tr>
+          <tr><td><code>UVerdantScopeSettings</code></td><td><code>TArray&lt;FString&gt; CallerExclusionClassPatterns</code></td></tr>
+          <tr><td><code>FVerdantScopeBudget</code></td><td><code>int64 MaxInstances = -1</code></td></tr>
+          <tr><td><code>FVerdantScopeBudget</code></td><td><code>double MaxDensityPer100SqM = -1</code></td></tr>
+          <tr><td><code>FVerdantScopeBudget</code></td><td><code>int64 MaxEstimatedDrawCalls = -1</code></td></tr>
+          <tr><td><code>FVerdantScopeBudget</code></td><td><code>int64 MaxWPOInstances = -1</code></td></tr>
+          <tr><td><code>FVerdantScopeBudget</code></td><td><code>int64 MaxDynamicShadowInstances = -1</code></td></tr>
+          <tr><td><code>FVerdantScopeBudget</code></td><td><code>int32 MinCullEndDistance = 0</code></td></tr>
+          <tr><td><code>FVerdantScopeBudget</code></td><td><code>int64 MaxOverdrawRiskInstances = -1</code></td></tr>
+          <tr><td><code>FVerdantScopeBudget</code></td><td><code>FString NaniteUsageNote</code></td></tr>
+          <tr><td><code>AVerdantScopeLiteProbe</code></td><td><code>UBoxComponent* RegionBounds = nullptr</code></td></tr>
+          <tr><td><code>AVerdantScopeLiteProbe</code></td><td><code>int32 InstanceBudget = 5000</code></td></tr>
+          <tr><td><code>AVerdantScopeLiteProbe</code></td><td><code>bool bIncludeHiddenComponents = false</code></td></tr>
+          <tr><td><code>AVerdantScopeLiteProbe</code></td><td><code>TArray&lt;FName&gt; ExcludedComponentTags</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteMeshCount</code></td><td><code>TSoftObjectPtr&lt;UStaticMesh&gt; Mesh</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteMeshCount</code></td><td><code>FString MeshName</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteMeshCount</code></td><td><code>int32 InstanceCount = 0</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteMeshCount</code></td><td><code>int32 ComponentCount = 0</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteMeshCount</code></td><td><code>int32 MinEndCullDistance = 0</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteMeshCount</code></td><td><code>int32 MaxEndCullDistance = 0</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteMeshCount</code></td><td><code>bool bHasUnculledComponents = false</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteProbeResult</code></td><td><code>EVerdantScopeLiteCoverage Coverage = EVerdantScopeLiteCoverage::Empty</code></td></tr>
+          <tr><td><code>FVerdantScopeLiteProbeResult</code></td><td><code>FString CoverageLabel = TEXT(&quot;Loaded Only (No Partition Scan)&quot;)</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

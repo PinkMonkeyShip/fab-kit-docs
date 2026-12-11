@@ -16,6 +16,7 @@
       <p>Procedural Substrate &amp; Smart-Material Library + 4K Baker | SubstrateForge</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,103 @@
             <figcaption>SubstrateForge 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install and enable</h3>
+        <ol>
+        <li>Use a Win64 Unreal Engine 5.6, 5.7, or 5.8 project. Place the chosen edition under the project's <strong>Plugins</strong> directory so the descriptor sits one level below it, for example <strong>Plugins/SubstrateForge/SubstrateForge.uplugin</strong>.</li>
+        <li>For Paid <strong>SubstrateForge</strong>, open <strong>Edit → Plugins</strong> and ensure <strong>SubstrateForge</strong> and Unreal Engine's <strong>EditorScriptingUtilities</strong> plugin (Editor-only) are enabled.</li>
+        <li>For standalone free <strong>SubstrateForgeLite</strong>, enable <strong>SubstrateForge Lite</strong> only. SubstrateForgeLite has zero enabled engine plugin dependencies and runs independently of Paid SubstrateForge.</li>
+        <li>Restart Unreal Editor and allow the project to compile the plugin modules if installing from source.</li>
+        </ol>
+        <h3>Browse and apply procedural presets (Paid)</h3>
+        <ol>
+        <li>Open <strong>Tools → SubstrateForge Preset Browser</strong> (<strong>SSubstrateForgePresetBrowser</strong>) to view all 44 procedural recipes across Metal, PaintedMetal, Wood, Masonry, Ceramic, and Polymer categories.</li>
+        <li>Create a <strong>USubstrateForgePresetAsset</strong> Data Asset in the Content Browser if you want project-customized recipes. Call <strong>PopulateDefaultCatalog</strong> to initialize all 44 deterministic recipes, or query recipes at runtime with <strong>USubstrateForgeLibrary::BuildDefaultRecipes</strong>.</li>
+        <li>Adjust the six Smart-Mask sliders (<strong>Weld Seams</strong>, <strong>Rust Oxidation</strong>, <strong>Micro Scratches</strong>, <strong>Settled Dust</strong>, <strong>Chipped Paint</strong>, <strong>Edge Wear</strong>) and click <strong>Apply to Selected Actors</strong> to bind parameters onto selected mesh components' <strong>UMaterialInstanceDynamic</strong> slots.</li>
+        <li><strong>USubstrateForgeLibrary::ApplyRecipeToMID</strong> inspects <strong>r.Substrate</strong> automatically when <strong>RequestedPath</strong> is set to <strong>AutoDetect</strong>, binding Substrate Slab F0/Anisotropy/ClearCoat parameters when Substrate is active or Legacy PBR equivalents otherwise.</li>
+        </ol>
+        <h3>Bake 1K, 2K, or 4K ORM and DirectX Normal maps (Paid)</h3>
+        <ol>
+        <li>In <strong>SSubstrateForgePresetBrowser</strong>, click <strong>Bake 1K ORM/N</strong>, <strong>Bake 2K ORM/N</strong>, or <strong>Bake 4K ORM/N</strong>, or call <strong>USubstrateForgeBakeSubsystem::BakeRecipeToTextures</strong> from Editor Blueprint or C++.</li>
+        <li>The baker synthesizes seamlessly tileable toroidal noise buffers and writes:</li>
+        </ol>
+        <ul>
+        <li><strong>BaseColor</strong> (<code>_BC</code>, sRGB, <code>TC_Default</code>)</li>
+        <li><strong>ORM</strong> (<code>_ORM</code>, Linear, <code>TC_Masks</code>: R = Ambient Occlusion, G = Roughness, B = Metallic)</li>
+        <li><strong>DirectX Normal</strong> (<code>_N</code>, Linear, <code>TC_Normalmap</code>, Unreal <code>-Y</code> green tangent convention)</li>
+        </ul>
+        <ol>
+        <li>Set <strong>bUseRenderTargetPreview</strong> to also populate transient <strong>UTextureRenderTarget2D</strong> previews (<code>_RT_BC</code>, <code>_RT_ORM</code>, <code>_RT_N</code>).</li>
+        </ol>
+        <h3>Shader includes</h3>
+        <p>Paid <strong>SubstrateForge</strong> mounts <code>/Plugin/SubstrateForge</code> (via <code>Config/FilterPlugin.ini</code> <code>/Shaders/...</code>) with:</p>
+        <ul>
+        <li><code>/Plugin/SubstrateForge/Private/SF_ProceduralWear.ush</code></li>
+        <li><code>/Plugin/SubstrateForge/Private/SF_TriplanarMasks.ush</code></li>
+        </ul>
+        <p>Lite <strong>SubstrateForgeLite</strong> mounts <code>/Plugin/SubstrateForgeLite</code> (via <code>Config/FilterPlugin.ini</code> <code>/Shaders/...</code>) with:</p>
+        <ul>
+        <li><code>/Plugin/SubstrateForgeLite/Private/SF_Lite_TriplanarWear.ush</code></li>
+        </ul>
+        <h3>Use SubstrateForgeLite in Blueprint or C++</h3>
+        <ol>
+        <li>Call <strong>USubstrateForgeLiteLibrary::GetStarterPresetConfig</strong> or <strong>GetAllStarterPresets</strong> to retrieve any of the six starter presets (<strong>Steel</strong>, <strong>BrushedAluminum</strong>, <strong>PaintedMetal</strong>, <strong>Oak</strong>, <strong>Concrete</strong>, <strong>Ceramic</strong>).</li>
+        <li>Call <strong>ApplyStarterPresetToMID</strong> on any <strong>UMaterialInstanceDynamic</strong> with optional <strong>EdgeWearOverride</strong> and <strong>TriplanarScaleOverride</strong> values.</li>
+        <li>Call <strong>EvaluateStarterTriplanarWear</strong> for deterministic CPU-side triplanar base color and roughness evaluation.</li>
+        </ol>
+        <h3>Run native automation tests (Paid)</h3>
+        <p>Run the five tests in <strong>SubstrateForgeTests</strong> from Session Frontend or the command line:</p>
+        <p>~~~bat</p>
+        <p>UnrealEditor-Cmd.exe "YourProject.uproject" -ExecCmds="Automation RunTests Tiercel.SubstrateForge;Quit" -unattended -NullRHI</p>
+        <p>~~~</p>
+        <p><a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>USubstrateForgePresetAsset</code></td><td><code>TArray&lt;FSubstrateForgeMaterialRecipe&gt; Recipes</code></td></tr>
+          <tr><td><code>USubstrateForgePresetAsset</code></td><td><code>FSubstrateForgeTriplanarDescriptor TriplanarDescriptor</code></td></tr>
+          <tr><td><code>USubstrateForgePresetAsset</code></td><td><code>ESubstrateForgeRenderPath DefaultRenderPath = ESubstrateForgeRenderPath::AutoDetect</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float WeldSeamIntensity = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float WeldSeamScale = 2.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float RustOxidationAmount = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float ScratchDensity = 0.15f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float DustAccumulation = 0.05f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float ChippedPaintAmount = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float EdgeWearStrength = 0.25f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float CurvatureContrast = 1.6f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>bool bEnableTriplanarProjection = true</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float TriplanarBlendSharpness = 4.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskParams</code></td><td><code>float WorldTileScale = 1.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskOutput</code></td><td><code>float WeldSeam = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskOutput</code></td><td><code>float RustOxidation = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskOutput</code></td><td><code>float MicroScratches = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskOutput</code></td><td><code>float SettledDust = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskOutput</code></td><td><code>float ChippedPaint = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeSmartMaskOutput</code></td><td><code>float EdgeWear = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeTriplanarDescriptor</code></td><td><code>bool bUseWorldAlignedNormals = true</code></td></tr>
+          <tr><td><code>FSubstrateForgeTriplanarDescriptor</code></td><td><code>float GlobalTileScale = 1.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeTriplanarDescriptor</code></td><td><code>float BlendSharpness = 4.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeTriplanarDescriptor</code></td><td><code>float CurvatureBias = 0.5f</code></td></tr>
+          <tr><td><code>FSubstrateForgeTriplanarDescriptor</code></td><td><code>float EdgeWearFalloff = 1.5f</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>FName PresetId = NAME_None</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>FText DisplayName</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>ESubstrateForgeSurfaceCategory SurfaceCategory = ESubstrateForgeSurfaceCategory::Metal</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>FLinearColor BaseColor = FLinearColor(0.32f, 0.34f, 0.36f, 1.0f)</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>FLinearColor SecondaryColor = FLinearColor(0.18f, 0.16f, 0.14f, 1.0f)</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>float RoughnessMin = 0.22f</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>float RoughnessMax = 0.65f</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>float Metallic = 1.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>FLinearColor SpecularF0 = FLinearColor(0.56f, 0.57f, 0.58f, 1.0f)</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>float Anisotropy = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>float ClearCoatWeight = 0.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>float ClearCoatRoughness = 0.08f</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>FLinearColor SubsurfaceTint = FLinearColor(0.0f, 0.0f, 0.0f, 1.0f)</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>float MicroNoiseFrequency = 12.0f</code></td></tr>
+          <tr><td><code>FSubstrateForgeMaterialRecipe</code></td><td><code>int32 DeterministicSeed = 101</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +171,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

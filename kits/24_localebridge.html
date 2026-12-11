@@ -16,6 +16,7 @@
       <p>Runtime Localization, CSV/Sheets Sync &amp; Glyph Text Animator | LocaleBridge</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,124 @@
             <figcaption>LocaleBridge 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install and Enable</h3>
+        <ol>
+        <li>Place the chosen edition under your Win64 Unreal Engine project's <strong>Plugins</strong> folder:</li>
+        </ol>
+        <ul>
+        <li>Paid edition: <code>Plugins/LocaleBridge/LocaleBridge.uplugin</code></li>
+        <li>Free Lite edition: <code>Plugins/LocaleBridgeLite/LocaleBridgeLite.uplugin</code></li>
+        </ul>
+        <ol>
+        <li>In <strong>Edit → Plugins</strong>:</li>
+        </ol>
+        <ul>
+        <li>For Paid <strong>LocaleBridge</strong>, enable <strong>LocaleBridge</strong> and ensure Unreal Engine's <strong>EditorScriptingUtilities</strong> plugin is enabled.</li>
+        <li>For <strong>LocaleBridge Lite</strong>, enable <strong>LocaleBridge Lite</strong>. Lite has zero external plugin dependencies.</li>
+        </ul>
+        <ol>
+        <li>Restart Unreal Editor and rebuild if prompted.</li>
+        </ol>
+        <h3>Configure Paid LocaleBridge</h3>
+        <p>Open <strong>Edit → Project Settings → Plugins → LocaleBridge</strong> (<strong>ULocaleBridgeSettings</strong>) to configure:</p>
+        <ul>
+        <li><strong>Default Culture Code</strong> and <strong>Fallback Culture Code</strong></li>
+        <li><strong>Locale Profiles</strong> (<strong>FLocaleProfile</strong>): register each supported culture code (such as <code>en</code>, <code>ja</code>, <code>ar-SA</code>), display name, <strong>bIsRightToLeft</strong> flag, <strong>FallbackFontAsset</strong>, <strong>FontScaleMultiplier</strong>, and <strong>LineHeightMultiplier</strong>.</li>
+        <li><strong>Default Typewriter Chars Per Second</strong> and <strong>Default Sync Directory</strong>.</li>
+        </ul>
+        <h3>Runtime Culture Switching &amp; StringTable Loading (Paid)</h3>
+        <p>Use <strong>ULocaleBridgeSubsystem</strong> (<code>GEngine-&gt;GetEngineSubsystem&lt;ULocaleBridgeSubsystem&gt;()</code>, or <strong>Get LocaleBridgeSubsystem</strong> in Blueprint):</p>
+        <ul>
+        <li><code>SwitchCulture(CultureCode)</code> switches <code>FInternationalization</code> immediately without restarting, resolves the matching <code>FLocaleProfile</code> (including RTL state and fallback font), and broadcasts <code>OnCultureChanged</code>.</li>
+        <li><code>LoadStringTableFromCsvString</code>, <code>LoadStringTableFromCsvFile</code>, and <code>LoadStringTableFromJsonString</code> register or hot-swap keys into <code>FStringTableRegistry</code> at runtime so <code>FText::FromStringTable(TableId, Key)</code> updates immediately.</li>
+        </ul>
+        <h3>Kinetic RichText &amp; Voice-Line Cues (Paid)</h3>
+        <p>Add <strong>ULocaleRichTextBlock</strong> to any UMG widget. It automatically attaches <strong>ULocaleGlyphAnimatorDecorator</strong> and supports these inline tags:</p>
+        <ul>
+        <li><code>&lt;wave amp="6" freq="4"&gt;text&lt;/wave&gt;</code>: sinusoidal per-glyph vertical wave.</li>
+        <li><code>&lt;shake amp="3" freq="24"&gt;text&lt;/shake&gt;</code>: deterministic per-glyph jitter.</li>
+        <li><code>&lt;rainbow speed="1.2"&gt;text&lt;/rainbow&gt;</code>: cyclic per-glyph HSV rainbow tint.</li>
+        <li><code>&lt;type speed="28"&gt;text&lt;/type&gt;</code>: overrides typewriter reveal speed in characters per second.</li>
+        <li><code>&lt;cue id="sfx_gasp"/&gt;</code>: fires <code>OnVoiceCueTriggered("sfx_gasp")</code> once when typewriter reveal reaches that glyph index.</li>
+        </ul>
+        <p>Call <code>AdvanceAnimation(DeltaSeconds)</code> in widget tick (or <code>SkipTypewriter()</code> to reveal immediately). When <strong>bRespectRTLFlowDirection</strong> is enabled, <code>ULocaleRichTextBlock</code> aligns text flow direction automatically with <code>ULocaleBridgeSubsystem::IsCurrentCultureRTL()</code>.</p>
+        <h3>UTF-8 CSV, JSON &amp; PO Sync + Editor Spreadsheet Tab (Paid)</h3>
+        <ul>
+        <li><strong>ULocaleStringTableSyncTool</strong> exposes RFC-4180 UTF-8 CSV, JSON, and GNU Gettext PO parsers, serializers, <code>ComputeDiff</code>, and <code>ComputeCoverage</code>.</li>
+        <li>Open <strong>Tools → LocaleBridge StringTables</strong> to import CSV/JSON/PO files, inspect live coverage percentages, toggle <strong>Missing Only</strong>, edit translations inline, push changes directly to the runtime StringTable, or export updated localization drops.</li>
+        </ul>
+        <h3>Headless Missing-Translation Audit Commandlet (Paid)</h3>
+        <p>Run <strong>ULocaleBridgeAuditCommandlet</strong> in CI to verify translation coverage and fail builds on missing keys:</p>
+        <p>~~~bat</p>
+        <p>UnrealEditor-Cmd.exe "D:\Projects\MyGame\MyGame.uproject" -run=LocaleBridgeAudit -unattended ^</p>
+        <p>-Input="Content/Localization/Tables/Dialogue_ja.csv" -Culture=ja -MinCoverage=100 -FailOnMissing ^</p>
+        <p>-Report="Saved/LocaleBridge/AuditReport.json"</p>
+        <p>~~~</p>
+        <p>| Flag | Effect |</p>
+        <p>| --- | --- |</p>
+        <p>| <code>-Input=</code> | Path to a UTF-8 <code>.csv</code>, <code>.json</code>, or <code>.po</code> file. |</p>
+        <p>| <code>-Format=</code> | Optional override (<code>csv</code>, <code>json</code>, or <code>po</code>). Auto-detected from extension if omitted. |</p>
+        <p>| <code>-Culture=</code> | Target culture code evaluated for coverage. |</p>
+        <p>| <code>-MinCoverage=</code> | Minimum required translated percentage (<code>0</code> to <code>100</code>, default <code>100</code>). |</p>
+        <p>| <code>-FailOnMissing</code> | Fails the gate if any key has an empty translation. |</p>
+        <p>| <code>-Report=</code> | Atomic JSON report output path. |</p>
+        <p>Exit codes: <code>0</code> = passed coverage gate, <code>1</code> = missing translations or below <code>-MinCoverage</code>, <code>2</code> = invalid arguments or unreadable input.</p>
+        <h3>Standalone Free LocaleBridgeLite</h3>
+        <ol>
+        <li>Retrieve <strong>ULocaleBridgeLiteSubsystem</strong> in Blueprint or C++.</li>
+        <li>Call <code>LoadCsvStringTable</code> or <code>LoadCsvStringTableFromFile</code> with a UTF-8 CSV table (<code>Key,Source,ja</code>) to register entries into <code>FStringTableRegistry</code>.</li>
+        <li>Call <code>SwitchCulture(CultureCode)</code> to change the active <code>FInternationalization</code> culture at runtime without restarting.</li>
+        <li>Place <strong>ULocaleLiteRichTextBlock</strong> in UMG, call <code>SetTypewriterText</code> or <code>SetLocalizedCsvText</code>, and drive reveal with <code>AdvanceTypewriter(DeltaSeconds)</code> or <code>SkipTypewriter()</code>.</li>
+        </ol>
+        <p><a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>ULocaleBridgeSettings</code></td><td><code>FString DefaultCultureCode = TEXT(&quot;en&quot;)</code></td></tr>
+          <tr><td><code>ULocaleBridgeSettings</code></td><td><code>FString FallbackCultureCode = TEXT(&quot;en&quot;)</code></td></tr>
+          <tr><td><code>ULocaleBridgeSettings</code></td><td><code>bool bAutoApplyProfileOnCultureChange = true</code></td></tr>
+          <tr><td><code>ULocaleBridgeSettings</code></td><td><code>FString DefaultSyncDirectory = TEXT(&quot;Content/Localization/Tables&quot;)</code></td></tr>
+          <tr><td><code>ULocaleBridgeSettings</code></td><td><code>float DefaultTypewriterCharsPerSecond = 36.0f</code></td></tr>
+          <tr><td><code>ULocaleBridgeSettings</code></td><td><code>TArray&lt;FLocaleProfile&gt; LocaleProfiles</code></td></tr>
+          <tr><td><code>ULocaleBridgeSubsystem</code></td><td><code>FOnLocaleBridgeCultureChanged OnCultureChanged</code></td></tr>
+          <tr><td><code>ULocaleBridgeSubsystem</code></td><td><code>FOnLocaleBridgeTableLoaded OnStringTableLoaded</code></td></tr>
+          <tr><td><code>FLocaleProfile</code></td><td><code>FString CultureCode = TEXT(&quot;en&quot;)</code></td></tr>
+          <tr><td><code>FLocaleProfile</code></td><td><code>FText DisplayName</code></td></tr>
+          <tr><td><code>FLocaleProfile</code></td><td><code>bool bIsRightToLeft = false</code></td></tr>
+          <tr><td><code>FLocaleProfile</code></td><td><code>FSoftObjectPath FallbackFontAsset</code></td></tr>
+          <tr><td><code>FLocaleProfile</code></td><td><code>float FontScaleMultiplier = 1.0f</code></td></tr>
+          <tr><td><code>FLocaleProfile</code></td><td><code>float LineHeightMultiplier = 1.0f</code></td></tr>
+          <tr><td><code>FLocaleStringEntry</code></td><td><code>FString Namespace = TEXT(&quot;Game&quot;)</code></td></tr>
+          <tr><td><code>FLocaleStringEntry</code></td><td><code>FString Key</code></td></tr>
+          <tr><td><code>FLocaleStringEntry</code></td><td><code>FString SourceText</code></td></tr>
+          <tr><td><code>FLocaleStringEntry</code></td><td><code>FString TranslatedText</code></td></tr>
+          <tr><td><code>FLocaleStringEntry</code></td><td><code>FString ContextComment</code></td></tr>
+          <tr><td><code>FLocaleSyncDiffEntry</code></td><td><code>FString Namespace</code></td></tr>
+          <tr><td><code>FLocaleSyncDiffEntry</code></td><td><code>FString Key</code></td></tr>
+          <tr><td><code>FLocaleSyncDiffEntry</code></td><td><code>FString CultureCode</code></td></tr>
+          <tr><td><code>FLocaleSyncDiffEntry</code></td><td><code>ELocaleSyncChangeKind ChangeKind = ELocaleSyncChangeKind::Unchanged</code></td></tr>
+          <tr><td><code>FLocaleSyncDiffEntry</code></td><td><code>FString ExistingText</code></td></tr>
+          <tr><td><code>FLocaleSyncDiffEntry</code></td><td><code>FString IncomingText</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>FName TableId = NAME_None</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>FString CultureCode</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>ELocaleSyncFormat Format = ELocaleSyncFormat::Csv</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>int32 AddedCount = 0</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>int32 UpdatedCount = 0</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>int32 RemovedCount = 0</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>int32 MissingCount = 0</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>int32 TotalKeys = 0</code></td></tr>
+          <tr><td><code>FLocaleSyncReport</code></td><td><code>TArray&lt;FLocaleSyncDiffEntry&gt; Diffs</code></td></tr>
+          <tr><td><code>FLocaleCoverageStats</code></td><td><code>FString CultureCode</code></td></tr>
+          <tr><td><code>FLocaleCoverageStats</code></td><td><code>int32 TotalKeys = 0</code></td></tr>
+          <tr><td><code>FLocaleCoverageStats</code></td><td><code>int32 TranslatedKeys = 0</code></td></tr>
+          <tr><td><code>FLocaleCoverageStats</code></td><td><code>int32 MissingKeys = 0</code></td></tr>
+          <tr><td><code>FLocaleCoverageStats</code></td><td><code>float CoveragePercent = 100.0f</code></td></tr>
+          <tr><td><code>FLocaleCoverageStats</code></td><td><code>TArray&lt;FString&gt; MissingKeyList</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +192,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

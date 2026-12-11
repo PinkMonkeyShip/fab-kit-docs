@@ -16,6 +16,7 @@
       <p>C++ Branching Dialogue, Quest Graph &amp; StringTable Narrative Suite | LoreWeave</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,90 @@
             <figcaption>LoreWeave 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install an edition</h3>
+        <p>Copy either <code>LoreWeave</code> (Paid) or <code>LoreWeaveLite</code> (Free) into your project's <code>Plugins/</code> directory, enable it in Unreal Editor, and rebuild when prompted. The C++20 source targets Unreal Engine 5.6–5.8 on Win64; canonical plugin descriptors declare <code>5.8.0</code>.</p>
+        <ul>
+        <li><strong>Paid LoreWeave</strong> requires the <strong>CommonUI</strong> engine plugin enabled in your project (<code>LoreWeave.uplugin</code> declares it as an enabled dependency); the built-in GameplayTags engine module is linked automatically.</li>
+        <li><strong>Free LoreWeaveLite</strong> uses standard <strong>UMG</strong> Runtime only and has <strong>zero enabled plugin dependencies</strong> (<code>Plugins: []</code>).</li>
+        </ul>
+        <h3>Paid LoreWeave</h3>
+        <h4>1. Author dialogue and quest assets</h4>
+        <ol>
+        <li>Create a <strong>ULWDialogueAsset</strong> data asset. Set <code>DialogueId</code>, <code>EntryNodeId</code>, <code>StringTableId</code>, and <code>DefaultVotePolicy</code> (<code>HostDecides</code>, <code>MajorityVote</code>, or <code>UnanimousVote</code>).</li>
+        <li>Populate <code>Nodes</code> with <code>Line</code>, <code>Choice</code>, <code>Branch</code>, <code>QuestAction</code>, <code>Bark</code>, or <code>End</code> entries. On <code>Choice</code> nodes, add <code>FLWDialogueChoice</code> items with optional <code>RequiredTags</code> and <code>BlockedByTags</code> (<code>FGameplayTagContainer</code>).</li>
+        <li>Create a <strong>ULWQuestGraphAsset</strong> data asset. Define <code>QuestId</code>, <code>EntryStageId</code>, <code>RequiredStartTags</code>, <code>CompletionRewardTags</code>, and multi-stage <code>FLWQuestStage</code> records with <code>FLWQuestObjective</code> counts.</li>
+        <li>Open <strong>Tools → LoreWeave Graph Inspector</strong> (<code>ETabRole::NomadTab</code>) to inspect node flow via <code>ULWGraphSchema</code> / <code>FLWGraphSchema</code> and run <strong>Validate Graph</strong> (<code>ULWGraphValidator</code> + <code>IsDataValid</code>).</li>
+        </ol>
+        <h4>2. Sync StringTables and CSV/JSON round-trip</h4>
+        <ol>
+        <li>Call <code>ULWLocalizationLibrary::SyncDialogueToStringTable(DialogueAsset)</code> (or click <strong>Sync StringTable</strong> in the NomadTab) to register lines and choice prompts into <code>FStringTableRegistry</code>.</li>
+        <li>Export localization sheets with <code>ExportDialogueToCSV</code> or <code>ExportDialogueToJSON</code>, edit text externally, and re-import with <code>ImportDialogueFromCSV</code> or <code>ImportDialogueFromJSON</code>.</li>
+        </ol>
+        <h4>3. Replicate co-op party dialogue &amp; quests</h4>
+        <ol>
+        <li>Attach <strong>ULWDialogueComponent</strong> to a replicated actor (such as <code>AGameStateBase</code> or a shared quest/dialogue coordinator).</li>
+        <li>Register quest assets on the server with <code>ULWQuestSubsystem::RegisterQuestAsset</code> and bind the dialogue component (<code>BindDialogueComponent</code> runs automatically on authority <code>BeginPlay</code>).</li>
+        <li>Call <code>StartDialogue(Asset, LeaderPlayerId, PartyPlayerIds)</code> on the server. Party members submit votes via <code>SubmitPartyVote(PlayerId, ChoiceId)</code>. Vote rosters (<code>FLWPartyVoteArray</code>) and quest progress (<code>FLWQuestProgressArray</code>) replicate via <code>FFastArraySerializer</code>.</li>
+        <li>Subclass <strong>ULWCommonDialogueWidget</strong> (<code>UCommonActivatableWidget</code>) in UMG/CommonUI and call <code>BindDialogueComponent(Component, LocalPlayerId)</code> to receive <code>BP_OnDialogueNodeUpdated</code>, <code>BP_OnChoicesUpdated</code>, <code>BP_OnPartyVoteUpdated</code>, and <code>BP_OnDialogueClosed</code>.</li>
+        </ol>
+        <h4>4. Run native automation</h4>
+        <p>In Unreal Editor's Session Frontend or via command line, run the <code>Tiercel.LoreWeave</code> automation filter (<code>Tiercel.LoreWeave.DialogueBranchingAndTagGating</code>, <code>Tiercel.LoreWeave.QuestGraphAndObjectiveProgression</code>, <code>Tiercel.LoreWeave.StringTableAndCsvJsonRoundTrip</code>, <code>Tiercel.LoreWeave.ReplicatedPartyVoteAndQuestFastArray</code>, and <code>Tiercel.LoreWeave.EditorGraphSchemaAndValidation</code>).</p>
+        <h3>Free LoreWeaveLite</h3>
+        <ol>
+        <li>Add <strong>ULWLiteDialogueComponent</strong> to any single-player NPC or actor.</li>
+        <li>In Details, populate <code>DialogueNodes</code> with linear lines (<code>bHasTwoBranches = false</code>, <code>NextNodeIndex</code>) and optional two-branch choice nodes (<code>bHasTwoBranches = true</code>, <code>BranchA</code>, <code>BranchB</code>).</li>
+        <li>Create a UMG widget inheriting <strong>ULWLiteDialogueWidget</strong> (or bind its optional <code>SpeakerTextBlock</code>, <code>LineTextBlock</code>, <code>AdvanceButton</code>, <code>BranchAButton</code>, <code>BranchBButton</code>, <code>BranchALabel</code>, <code>BranchBLabel</code> widgets) and call <code>BindDialogueComponent(Component)</code>.</li>
+        <li>Call <code>StartDialogue()</code>, <code>AdvanceLine()</code>, and <code>SelectBranch(0 or 1)</code> in Blueprint or via the UMG buttons, and handle <code>OnLiteLineChanged</code> / <code>OnLiteDialogueFinished</code> for your solo game flow.</li>
+        </ol>
+        <p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/17_loreweave.html">Documentation</a> · <a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>ULWCommonDialogueWidget</code></td><td><code>TWeakObjectPtr&lt;ULWDialogueComponent&gt; BoundComponent</code></td></tr>
+          <tr><td><code>ULWDialogueAsset</code></td><td><code>FName DialogueId</code></td></tr>
+          <tr><td><code>ULWDialogueAsset</code></td><td><code>FName EntryNodeId</code></td></tr>
+          <tr><td><code>ULWDialogueAsset</code></td><td><code>FName StringTableId</code></td></tr>
+          <tr><td><code>ULWDialogueAsset</code></td><td><code>ELWVotePolicy DefaultVotePolicy = ELWVotePolicy::MajorityVote</code></td></tr>
+          <tr><td><code>ULWDialogueAsset</code></td><td><code>bool bAutoSyncStringTableOnLoad = true</code></td></tr>
+          <tr><td><code>ULWDialogueAsset</code></td><td><code>TArray&lt;FLWDialogueNode&gt; Nodes</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>TObjectPtr&lt;ULWDialogueAsset&gt; DefaultDialogue</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>float VoteTimeoutSeconds = 15.0f</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FOnLWDialogueNodeChanged OnDialogueNodeChanged</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FOnLWPartyVotesUpdated OnPartyVotesUpdated</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FOnLWQuestProgressUpdated OnQuestProgressUpdated</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FOnLWDialogueEnded OnDialogueEnded</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FOnLWBarkTriggered OnBarkTriggered</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FOnLWSequencerCueTriggered OnSequencerCueTriggered</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FLWPartyDialogueState PartyState</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FLWPartyVoteArray ReplicatedVotes</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FLWQuestProgressArray ReplicatedQuests</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>TObjectPtr&lt;ULWDialogueAsset&gt; ActiveDialogue</code></td></tr>
+          <tr><td><code>ULWDialogueComponent</code></td><td><code>FGameplayTagContainer SharedContextTags</code></td></tr>
+          <tr><td><code>ULWQuestGraphAsset</code></td><td><code>FName QuestId</code></td></tr>
+          <tr><td><code>ULWQuestGraphAsset</code></td><td><code>FText QuestTitle</code></td></tr>
+          <tr><td><code>ULWQuestGraphAsset</code></td><td><code>FName EntryStageId</code></td></tr>
+          <tr><td><code>ULWQuestGraphAsset</code></td><td><code>FGameplayTagContainer RequiredStartTags</code></td></tr>
+          <tr><td><code>ULWQuestGraphAsset</code></td><td><code>FGameplayTagContainer CompletionRewardTags</code></td></tr>
+          <tr><td><code>ULWQuestGraphAsset</code></td><td><code>TArray&lt;FLWQuestStage&gt; Stages</code></td></tr>
+          <tr><td><code>ULWQuestSubsystem</code></td><td><code>FOnLWQuestStateChanged OnQuestStateChanged</code></td></tr>
+          <tr><td><code>ULWQuestSubsystem</code></td><td><code>TMap&lt;FName, TObjectPtr&lt;ULWQuestGraphAsset&gt;&gt; RegisteredQuests</code></td></tr>
+          <tr><td><code>ULWQuestSubsystem</code></td><td><code>TWeakObjectPtr&lt;ULWDialogueComponent&gt; BoundDialogueComponent</code></td></tr>
+          <tr><td><code>ULWSettings</code></td><td><code>ELWVotePolicy DefaultVotePolicy = ELWVotePolicy::MajorityVote</code></td></tr>
+          <tr><td><code>ULWSettings</code></td><td><code>float DefaultVoteTimeoutSeconds = 15.0f</code></td></tr>
+          <tr><td><code>ULWSettings</code></td><td><code>bool bLeaderBreaksVoteTies = true</code></td></tr>
+          <tr><td><code>ULWSettings</code></td><td><code>FName DefaultStringTableId = TEXT(&quot;ST_LoreWeave&quot;)</code></td></tr>
+          <tr><td><code>ULWSettings</code></td><td><code>bool bAutoSyncStringTableOnLoad = true</code></td></tr>
+          <tr><td><code>FLWDialogueChoice</code></td><td><code>FName ChoiceId</code></td></tr>
+          <tr><td><code>FLWDialogueChoice</code></td><td><code>FText PromptText</code></td></tr>
+          <tr><td><code>FLWDialogueChoice</code></td><td><code>FName TargetNodeId</code></td></tr>
+          <tr><td><code>FLWDialogueChoice</code></td><td><code>FGameplayTagContainer RequiredTags</code></td></tr>
+          <tr><td><code>FLWDialogueChoice</code></td><td><code>FGameplayTagContainer BlockedByTags</code></td></tr>
+          <tr><td><code>FLWDialogueChoice</code></td><td><code>FName ConditionFlag</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +158,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

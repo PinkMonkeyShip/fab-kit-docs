@@ -16,6 +16,7 @@
       <p>Browser JS Bridge, Portal Dispatch, Storage & Bundle Budget Auditor (UE 5.9 C++ Code Plugin)</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#api">C++ API overview</a>
@@ -29,6 +30,21 @@
         <ol>
           <li>Copy <code>WebForge</code> (or <code>WebForgeLite</code>) into your UE 5.9 project's <code>Plugins/</code> folder and rebuild.</li><li>Enable the plugin in <strong>Edit &rarr; Plugins</strong> and configure <code>UWebForgeSettings</code> in Project Settings.</li><li>Access <code>UWebForgeBridgeSubsystem</code> via your GameInstance to parse query params, bridge JSON messages, and audit bundle sizes with <code>UWebForgeBundleAuditor</code>.</li>
         </ol>
+      </section>
+      
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <ol><li>Copy <code>WebForge</code> (or <code>WebForgeLite</code>) into your UE 5.9.0 project's <code>Plugins/</code> folder, regenerate project files, and build for Win64.</li><li>Open <strong>Edit &rarr; Plugins</strong>, verify <strong>WebForge</strong> is enabled (zero extra Engine plugins required), and restart Unreal Editor.</li><li>Open <strong>Edit &rarr; Project Settings &rarr; Plugins &rarr; WebForge</strong> (<code>UWebForgeSettings</code>) to set <code>TargetBudgetMB</code>, <code>CompressionMode</code> (<code>Gzip</code>/<code>Brotli</code>/<code>None</code>), and <code>DefaultPortal</code>.</li><li>In any Blueprint or C++ class with a World/GameInstance context, call <strong>Get Game Instance &rarr; Get Subsystem (UWebForgeBridgeSubsystem)</strong>. Bind <strong>OnMessage</strong> and test <code>QueryParameter</code>, <code>SetStorage</code>/<code>GetStorage</code>, <code>SendPortalMessage</code>, and <code>AuditContent</code> during Win64 PIE.</li></ol>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UWebForgeBridgeSubsystem</code></td><td><code>UFUNCTION(BlueprintPure, Category=&quot;WebForge&quot;) static FString QueryParameter(const FString&amp; Url, const FString&amp; Key)</code></td></tr>
+          <tr><td><code>UWebForgeSettings</code></td><td><code>UPROPERTY(EditAnywhere, Config, Category=&quot;Bundle&quot;) EWebForgeCompression Compression = EWebForgeCompression::Brotli</code></td></tr>
+          <tr><td><code>UWebForgeSettings</code></td><td><code>UPROPERTY(EditAnywhere, Config, Category=&quot;Portal&quot;) EWebForgePortal Portal = EWebForgePortal::None</code></td></tr>
+          <tr><td><code>UWebForgeSettings</code></td><td><code>UPROPERTY(EditAnywhere, Config, Category=&quot;Canvas&quot;) float AspectRatio = 1.777778f</code></td></tr>
+          <tr><td><code>UWebForgeSettings</code></td><td><code>}</code></td></tr>
+          <tr><td><code>UWebForgeLiteUrlSubsystem</code></td><td><code>FWebForgeLiteEvent OnJsonEvent</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

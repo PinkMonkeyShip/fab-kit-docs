@@ -16,6 +16,7 @@
       <p>Modular GAS Action Combat, Lock-On &amp; Replicated Hitbox Framework | VanguardCombat</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,89 @@
             <figcaption>VanguardCombat 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install an edition</h3>
+        <p>Copy the edition's plugin directory (<code>VanguardCombat</code> or <code>VanguardCombatLite</code>) into your project's <code>Plugins/</code> folder, enable it in Unreal Editor, and rebuild when prompted. The C++20 source targets Unreal Engine 5.6–5.8 on Win64, with canonical descriptors set to <code>5.8.0</code>.</p>
+        <h3>VanguardCombat (Paid)</h3>
+        <h4>Required engine plugins</h4>
+        <p>Paid <code>VanguardCombat</code> depends on the built-in Unreal Engine plugin declared in <code>VanguardCombat.uplugin</code> (the <code>GameplayTags</code> and <code>GameplayTasks</code> engine modules ship with the engine and are linked through <code>VanguardCombat.Build.cs</code>):</p>
+        <ul>
+        <li><code>GameplayAbilities</code></li>
+        </ul>
+        <p>Ensure it is enabled in your project and that your character or player state owns an initialized <code>UAbilitySystemComponent</code> with <code>UVCAttributeSet_Combat</code> registered.</p>
+        <h4>Attach components and configure movesets</h4>
+        <ol>
+        <li>Add <code>UVCCombatStateComponent</code>, <code>UVCHitboxTraceComponent</code>, and <code>UVCLockOnTargetComponent</code> to your combatant Actor or Character.</li>
+        <li>Grant <code>UVCAbility_MeleeCombo</code> to the actor's <code>UAbilitySystemComponent</code> and assign a <code>UVCMoveSetDataAsset</code> containing your <code>FVCComboStepDefinition</code> rows (startup/active/recovery timings, stamina cost, base/poise/guard damage, and cancel window threshold).</li>
+        <li>Place <code>UVCAnimNotifyState_HitWindow</code> on your attack montages to drive <code>UVCHitboxTraceComponent::BeginHitWindow</code>, <code>StepTraceFromSockets</code>, and <code>EndHitWindow</code> automatically.</li>
+        <li>For defensive mechanics, call <code>OpenDefensiveWindow</code> with <code>EVCDefensiveWindow::DodgeIFrame</code>, <code>GuardActive</code>, or <code>ParryWindow</code>. Incoming hits checked through <code>SubmitHitConfirm</code> / <code>ValidateAndConfirmHit</code> evaluate lag-rewound target pose history against <code>MaxLagRewindSeconds</code> and <code>LagRewindToleranceCm</code>, handle i-frames/parry/guard-break, and replicate <code>FVCReplicatedHitEvent</code> entries via <code>FVCReplicatedHitArray</code> (<code>FFastArraySerializer</code>).</li>
+        <li>Use <code>SpawnBallisticProjectile</code> / <code>StepProjectiles</code> for swept projectile ballistics and <code>RequestAggroToken</code> / <code>ReleaseAggroToken</code> for priority-capped AI engagement slots.</li>
+        </ol>
+        <h4>Slate Hitbox Visualizer &amp; Automation Tests</h4>
+        <p>Open <strong>Vanguard Combat Hitbox Visualizer</strong> (<code>VanguardCombatHitboxVisualizer</code> Nomad tab) from the Editor tab manager to inspect live <code>UVCHitboxTraceComponent</code> buffered substeps, hit detection counts, and lag-rewind tolerances.</p>
+        <p>Run the five native automation tests in Session Frontend or headless automation under the <code>Tiercel.VanguardCombat</code> group:</p>
+        <ul>
+        <li><code>Tiercel.VanguardCombat.SubstepHitboxAndDeduplication</code></li>
+        <li><code>Tiercel.VanguardCombat.ReplicatedHitConfirmAndLagRewind</code></li>
+        <li><code>Tiercel.VanguardCombat.ParryRiposteIFramesAndPoise</code></li>
+        <li><code>Tiercel.VanguardCombat.LockOnSwitchingProjectilesAndAggroTokens</code></li>
+        <li><code>Tiercel.VanguardCombat.GASMeleeComboAndAttributes</code></li>
+        </ul>
+        <h3>VanguardCombatLite (Free)</h3>
+        <p><code>VanguardCombatLite</code> has <strong>zero enabled plugin dependencies</strong> (no <code>GameplayAbilities</code>, <code>GameplayTags</code>, or <code>GameplayTasks</code> required) and targets solo/local workflows:</p>
+        <ol>
+        <li>Attach <code>UVCLockOnLiteComponent</code> and <code>UVCHitboxLiteComponent</code> to your Character or Pawn.</li>
+        <li>Create or reference a <code>UVCComboLiteDataAsset</code> (populated by default with three sample <code>SKM_Manny</code> steps) and read step parameters via <code>UVanguardCombatLiteLibrary::GetMannyComboStep</code>.</li>
+        <li>Call <code>AcquireBestTarget</code> / <code>ClearTarget</code> on <code>UVCLockOnLiteComponent</code>, and drive swings with <code>BeginLiteSweep</code>, <code>StepLiteSweep</code> (or <code>StepLiteSweepExplicit</code>), and <code>EndLiteSweep</code>, binding Blueprint responses to <code>OnLiteHitDetected</code>.</li>
+        </ol>
+        <p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/16_vanguardcombat.html">Documentation</a> · <a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UVCAbility_MeleeCombo</code></td><td><code>TObjectPtr&lt;UVCMoveSetDataAsset&gt; MoveSetAsset</code></td></tr>
+          <tr><td><code>UVCAbility_MeleeCombo</code></td><td><code>FGameplayTag CancelWindowTag</code></td></tr>
+          <tr><td><code>UVCAnimNotifyState_HitWindow</code></td><td><code>FName StartSocketOverride = NAME_None</code></td></tr>
+          <tr><td><code>UVCAnimNotifyState_HitWindow</code></td><td><code>FName EndSocketOverride = NAME_None</code></td></tr>
+          <tr><td><code>UVCAnimNotifyState_HitWindow</code></td><td><code>float OverrideTraceRadius = 0.0f</code></td></tr>
+          <tr><td><code>UVCAnimNotifyState_HitWindow</code></td><td><code>FGameplayTag WindowTag</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData Health</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData MaxHealth</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData Stamina</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData MaxStamina</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData Poise</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData MaxPoise</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData Guard</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData MaxGuard</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData IncomingDamage</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData IncomingPoiseDamage</code></td></tr>
+          <tr><td><code>UVCAttributeSet_Combat</code></td><td><code>FGameplayAttributeData IncomingGuardDamage</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>int32 MaxAggroTokens = 2</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>float MaxLagRewindSeconds = 0.25f</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>float LagRewindToleranceCm = 45.0f</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>float DefaultRiposteWindowSeconds = 1.40f</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>FVCOnCombatPhaseChanged OnCombatPhaseChanged</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>FVCOnHitConfirmedEvent OnHitConfirmed</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>EVCCombatPhase ReplicatedPhase = EVCCombatPhase::Idle</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>EVCDefensiveWindow ReplicatedDefensiveWindow = EVCDefensiveWindow::None</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>FVCReplicatedHitArray ReplicatedHitHistory</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>TWeakObjectPtr&lt;UVCAttributeSet_Combat&gt; CachedAttributeSet</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>TArray&lt;FVCActiveProjectile&gt; ActiveProjectiles</code></td></tr>
+          <tr><td><code>UVCCombatStateComponent</code></td><td><code>TArray&lt;FVCAggroTokenRecord&gt; ActiveAggroTokens</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>FName StartSocketName = TEXT(&quot;weapon_base&quot;)</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>FName EndSocketName = TEXT(&quot;weapon_tip&quot;)</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>float TraceRadius = 18.0f</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>float SubstepLengthCm = 15.0f</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>int32 MinSubsteps = 1</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>int32 MaxSubsteps = 16</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>TEnumAsByte&lt;ECollisionChannel&gt; TraceChannel = ECC_Pawn</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>float PoseHistoryRetentionSeconds = 0.50f</code></td></tr>
+          <tr><td><code>UVCHitboxTraceComponent</code></td><td><code>FVCOnHitboxSweepHit OnHitboxSweepHit</code></td></tr>
+          <tr><td><code>UVCLockOnTargetComponent</code></td><td><code>float MaxLockOnRange = 2200.0f</code></td></tr>
+          <tr><td><code>UVCLockOnTargetComponent</code></td><td><code>float SearchConeHalfAngleDegrees = 55.0f</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +157,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

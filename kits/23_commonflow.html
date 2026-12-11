@@ -16,6 +16,7 @@
       <p>Focus-Safe CommonUI Menu, Settings &amp; Input-Stack Toolkit | CommonFlow</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,103 @@
             <figcaption>CommonFlow 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install and enable</h3>
+        <ol>
+        <li>Use a Win64 Unreal Engine project (5.6–5.8; descriptors target <code>5.8.0</code>). Place the chosen edition under your project's <code>Plugins/</code> directory so the descriptor sits one level below it (<code>Plugins/CommonFlow/CommonFlow.uplugin</code> or <code>Plugins/CommonFlowLite/CommonFlowLite.uplugin</code>).</li>
+        <li>For <strong>Paid CommonFlow</strong>, open <strong>Edit → Plugins</strong> and ensure <strong>CommonFlow</strong>, <strong>CommonUI</strong>, and <strong>EnhancedInput</strong> are all enabled.</li>
+        <li>For standalone <strong>CommonFlowLite</strong>, enable <strong>CommonFlowLite</strong> and <strong>CommonUI</strong> only. Lite does not require EnhancedInput and runs independently of Paid CommonFlow.</li>
+        <li>Restart Unreal Editor and compile when prompted.</li>
+        </ol>
+        <h3>Configure project settings (Paid CommonFlow)</h3>
+        <p>Open <strong>Edit → Project Settings → Plugins → CommonFlow</strong> (<code>UCommonFlowSettings</code>):</p>
+        <ul>
+        <li><strong>Default Style Preset</strong>: Selects the initial procedural palette (<code>SciFi</code>, <code>Fantasy</code>, <code>Minimal</code>, or <code>Tactile</code>).</li>
+        <li><strong>Default Scroll Box Guard</strong>: Sets the analog stick deadzone (<code>0.0–0.95</code>), scroll speed in Slate units/sec, auto-scroll padding, and boundary clamping.</li>
+        <li><strong>Auto Swap Glyphs On Input Change</strong>: Enables automatic KBM/gamepad glyph resolution via <code>UCommonInputSubsystem</code>.</li>
+        <li><strong>Max Stack Depth</strong>: Caps nested activatable pages (<code>1–64</code>, default <code>16</code>).</li>
+        </ul>
+        <h3>Build focus-safe menus with Paid CommonFlow</h3>
+        <ol>
+        <li>Reparent your menu widgets to <code>UCommonFlowActivatablePage</code> (or <code>UCommonFlowModalConfirmPage</code>, <code>UCommonFlowCreditsPage</code>, <code>UCommonFlowSplashPage</code>, <code>UCommonFlowSaveSlotPage</code>).</li>
+        <li>Assign <code>InitialFocusWidget</code> and set <code>DesiredFlowInputMode</code> (<code>GameOnly</code>, <code>MenuOnly</code>, or <code>GameAndMenu</code>).</li>
+        <li>Push and pop pages through <code>UCommonFlowRouterSubsystem</code>:</li>
+        </ol>
+        <ul>
+        <li><code>PushPage(Page, PageTag)</code> captures the outgoing top page's currently focused widget, activates the new page, applies <code>FUIInputConfig</code>, and focuses the new page's resolved target.</li>
+        <li><code>PopPage()</code> deactivates the top page, restores the revealed page's saved focus widget (falling back to <code>InitialFocusWidget</code> or the first focusable descendant if collapsed/disabled), and updates <code>FUIInputConfig</code>.</li>
+        </ul>
+        <ol>
+        <li>For gamepad-safe scrolling, keep <code>bAutoScrollFocusedDescendants = true</code> on the page and optionally call <code>RegisterScrollBoxGuard</code> on any <code>UScrollBox</code>.</li>
+        </ol>
+        <h3>Settings, presets, and EnhancedInput rebinding (Paid CommonFlow)</h3>
+        <p>Use <code>UCommonFlowSettingsRegistry</code> (a <code>UGameInstanceSubsystem</code>):</p>
+        <ul>
+        <li><strong>Graphics &amp; Scalability</strong>: <code>CaptureFromGameUserSettings()</code>, <code>ApplyGraphicsSettings(...)</code>, <code>RevertPendingGraphicsSettings()</code>, and <code>ConfirmGraphicsSettings()</code> synchronize resolution, window mode, VSync, frame rate limit, and scalability tiers with <code>UGameUserSettings</code>.</li>
+        <li><strong>Audio &amp; Accessibility</strong>: <code>ApplyAudioSettings(...)</code> clamps volume channels (<code>0.0–1.0</code>); <code>ApplyAccessibilitySettings(...)</code> clamps text scale (<code>0.75–2.0</code>) and drives Slate's color-vision deficiency filter (<code>Normal</code>, <code>Deuteranope</code>, <code>Protanope</code>, <code>Tritanope</code>).</li>
+        <li><strong>Procedural Style Themes</strong>: Call <code>SetActiveStylePreset(...)</code> and <code>GetActiveStylePalette()</code> to retrieve color, border, corner radius, and focus glow tokens for <code>SciFi</code>, <code>Fantasy</code>, <code>Minimal</code>, or <code>Tactile</code>.</li>
+        <li><strong>Key Rebinding &amp; Glyphs</strong>: Register defaults with <code>RegisterDefaultBinding</code>, rebind safely with <code>RebindKey</code> (which blocks duplicate keys on the same device slot and forwards valid mappings to <code>UEnhancedInputUserSettings</code>), and query <code>ResolveGlyphForAction</code> using the active <code>ECommonInputType</code>.</li>
+        </ul>
+        <h3>Live focus debugger and Editor audit (Paid CommonFlow)</h3>
+        <ul>
+        <li>Add <code>UCommonFlowFocusDebuggerWidget</code> to your viewport and call <code>RefreshDiagnostics(Router)</code> (or let <code>NativeTick</code> auto-refresh) to view stack depth, active input mode, focused widget path, and focus safety warnings.</li>
+        <li>Open <strong>Tools → CommonFlow Audit</strong> in Unreal Editor (<code>SCommonFlowAuditTab</code>) to scan a mounted Content folder for <code>UCommonFlowActivatablePage</code> Blueprints missing initial focus targets or auto-scroll configuration.</li>
+        <li>Run the four <code>Tiercel.CommonFlow.*</code> tests in <strong>Session Frontend → Automation</strong> (<code>CommonFlowTests</code>).</li>
+        </ul>
+        <h3>Use standalone CommonFlowLite</h3>
+        <ol>
+        <li>Subclass <code>UCommonFlowLitePausePage</code> and <code>UCommonFlowLiteModalConfirmPage</code>, assigning <code>SetInitialFocusWidget</code> or <code>SetActionButtons</code>.</li>
+        <li>Push and pop pages via <code>UCommonFlowLiteRouterSubsystem::PushActivatableWidget</code> and <code>PopActivatableWidget</code>. The router preserves the outgoing page's focused widget, restores it on pop, and switches <code>FUIInputConfig</code> between <code>GameOnly</code>, <code>MenuOnly</code>, and <code>GameAndMenu</code>.</li>
+        <li>Add <code>UCommonFlowLiteFocusDebuggerWidget</code> and call <code>RefreshOverlay(Router)</code> to inspect stack depth, active mode, and the focusable widget hierarchy during play.</li>
+        </ol>
+        <p><a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>FName PageId = NAME_None</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>ECommonFlowPageCategory PageCategory = ECommonFlowPageCategory::Menu</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>ECommonFlowInputMode DesiredFlowInputMode = ECommonFlowInputMode::MenuOnly</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>bool bFlushInputOnActivate = false</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>bool bHideCursorDuringViewportCapture = false</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>bool bRememberLastFocusedWidget = true</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>bool bAutoScrollFocusedDescendants = true</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>FCommonFlowScrollBoxGuardConfig ScrollBoxGuard</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>FCommonFlowStylePalette ActiveStylePalette</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>TWeakObjectPtr&lt;UWidget&gt; InitialFocusWidget</code></td></tr>
+          <tr><td><code>UCommonFlowActivatablePage</code></td><td><code>TWeakObjectPtr&lt;UWidget&gt; LastFocusedWidget</code></td></tr>
+          <tr><td><code>UCommonFlowFocusDebuggerWidget</code></td><td><code>bool bOverlayVisible = true</code></td></tr>
+          <tr><td><code>UCommonFlowFocusDebuggerWidget</code></td><td><code>float RefreshIntervalSeconds = 0.2f</code></td></tr>
+          <tr><td><code>UCommonFlowFocusDebuggerWidget</code></td><td><code>TArray&lt;FCommonFlowFocusNodeInfo&gt; CachedNodes</code></td></tr>
+          <tr><td><code>UCommonFlowFocusDebuggerWidget</code></td><td><code>TArray&lt;FString&gt; CachedWarnings</code></td></tr>
+          <tr><td><code>UCommonFlowRouterSubsystem</code></td><td><code>FCommonFlowStackChangedSignature OnStackChanged</code></td></tr>
+          <tr><td><code>UCommonFlowRouterSubsystem</code></td><td><code>FCommonFlowInputDeviceChangedSignature OnInputDeviceChanged</code></td></tr>
+          <tr><td><code>FRegisteredScrollGuard</code></td><td><code>TArray&lt;FCommonFlowStackEntry&gt; PageStack</code></td></tr>
+          <tr><td><code>UCommonFlowSettings</code></td><td><code>ECommonFlowStylePreset DefaultStylePreset = ECommonFlowStylePreset::SciFi</code></td></tr>
+          <tr><td><code>UCommonFlowSettings</code></td><td><code>FCommonFlowScrollBoxGuardConfig DefaultScrollBoxGuard</code></td></tr>
+          <tr><td><code>UCommonFlowSettings</code></td><td><code>bool bAutoSwapGlyphsOnInputChange = true</code></td></tr>
+          <tr><td><code>UCommonFlowSettings</code></td><td><code>bool bWarnOnEmptyFocusTarget = true</code></td></tr>
+          <tr><td><code>UCommonFlowSettings</code></td><td><code>bool bEnableFocusDebuggerInShipping = false</code></td></tr>
+          <tr><td><code>UCommonFlowSettings</code></td><td><code>int32 MaxStackDepth = 16</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>FCommonFlowStylePresetChangedSignature OnStylePresetChanged</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>FCommonFlowBindingUpdatedSignature OnBindingUpdated</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>ECommonFlowStylePreset ActiveStylePreset = ECommonFlowStylePreset::SciFi</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>FCommonFlowGraphicsSettings AppliedGraphics</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>FCommonFlowGraphicsSettings PendingFallbackGraphics</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>FCommonFlowAudioSettings AudioSettings</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>FCommonFlowAccessibilitySettings AccessibilitySettings</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>TMap&lt;FName, FCommonFlowRebindRecord&gt; RebindRecords</code></td></tr>
+          <tr><td><code>UCommonFlowSettingsRegistry</code></td><td><code>TMap&lt;FName, FCommonFlowInputGlyphEntry&gt; GlyphTable</code></td></tr>
+          <tr><td><code>UCommonFlowModalConfirmPage</code></td><td><code>FText TitleText</code></td></tr>
+          <tr><td><code>UCommonFlowModalConfirmPage</code></td><td><code>FText MessageText</code></td></tr>
+          <tr><td><code>UCommonFlowModalConfirmPage</code></td><td><code>bool bDefaultFocusCancel = true</code></td></tr>
+          <tr><td><code>UCommonFlowModalConfirmPage</code></td><td><code>FCommonFlowModalDecisionSignature OnDecision</code></td></tr>
+          <tr><td><code>UCommonFlowCreditsPage</code></td><td><code>TArray&lt;FCommonFlowCreditsEntry&gt; Entries</code></td></tr>
+          <tr><td><code>UCommonFlowCreditsPage</code></td><td><code>float ScrollSpeedPxPerSec = 64.0f</code></td></tr>
+          <tr><td><code>UCommonFlowCreditsPage</code></td><td><code>float FastForwardMultiplier = 3.0f</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +171,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

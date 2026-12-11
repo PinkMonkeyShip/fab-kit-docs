@@ -16,6 +16,7 @@
       <p>MeshLedger | UV and Texel Density Audit</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,115 @@
             <figcaption>MeshLedger 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install and enable</h3>
+        <ol>
+        <li>Use a Win64 Unreal Engine project with a build of the plugin for your engine release. Install through Fab or put the plugin folder under the project's <strong>Plugins</strong> directory so the edition's descriptor is one level below it, for example <strong>Plugins/MeshLedger/MeshLedger.uplugin</strong>.</li>
+        <li>In <strong>Edit → Plugins</strong>, enable <strong>MeshLedger</strong> and Unreal Engine's <strong>Data Validation</strong> plugin (descriptor name <strong>DataValidation</strong>). For the standalone free workflow, install and enable <strong>MeshLedger Lite</strong> instead. Lite has no plugin dependencies.</li>
+        <li>Restart Unreal Editor. For a source installation, build the project against its installed engine version when prompted.</li>
+        </ol>
+        <h3>Configure Paid MeshLedger</h3>
+        <p>Open <strong>Edit → Project Settings</strong> and search for <strong>MeshLedger</strong>. <strong>UMeshLedgerSettings</strong> defines the fallback texture width and height, default UV channel, density units, minimum and maximum density, geometry and UV weld and area tolerances, and default baseline path. UV channel and LOD indices start at zero. Pick centimetres for px/cm or metres for px/m and use the same units when comparing values. Enter the actual texture width and height, especially for non-square textures.</p>
+        <p>Create a <strong>Data Asset</strong> in the Content Browser and select <strong>MeshLedgerPolicy</strong> (<strong>UMeshLedgerPolicy</strong>). Set the policy's default resolution, units, and density bounds. In <strong>Slot Policies</strong>, match by material slot name or material index and override its texture dimensions and density values. Unspecified resolutions and bounds use the policy defaults. An index rule takes precedence over a name rule. In <strong>LOD Policies</strong>, scale the resolved density bounds or skip UV auditing for a specific LOD. The target communicates the desired density. The minimum and maximum drive the density failures.</p>
+        <h3>Review an intake batch</h3>
+        <ol>
+        <li>Open <strong>Tools → MeshLedger Audit</strong>. In the Slate tab, enter the mounted <strong>Content folder</strong> path (for example, <strong>/Game/Environment/Depot</strong>) and select the <strong>Policy</strong> asset. Select <strong>Scan Batch</strong>. Leave <strong>Policy</strong> empty to use the project settings.</li>
+        <li>Select a failing result and check the asset, LOD, UV channel and material slot. Check the resolved texture resolution and compare the measured density with the applicable bounds. In builds with a <strong>Density Range</strong> column, it shows those minimum and maximum values. Triangles sharing a geometry edge and matching UV endpoints can join one island. A UV discontinuity splits that island at the seam.</li>
+        <li>Select <strong>Open &amp; Preview Selected Asset</strong> to open the asset and see the affected triangles in the audit tab's read-only preview. Fix the issue in the asset's authoring workflow, reimport, and rescan the same content path with the same policy.</li>
+        <li>Review degenerate geometry, zero-area UVs, and mirrored UVs separately from density. If a channel, resolution, or CPU-readable mesh input is unavailable, correct that input before comparing density.</li>
+        <li>To record an accepted delivery, enter a <strong>Baseline JSON path</strong> and select <strong>Export Baseline JSON</strong> after a completed scan. After scanning a later delivery, point to that file and select <strong>Compare Baseline</strong>. The tab shows the regression count and the first new or worsened finding.</li>
+        </ol>
+        <p>The Paid <strong>UMeshLedgerAssetValidator</strong> derives from <strong>UEditorValidatorBase</strong> and exposes MeshLedger checks through Unreal Editor's Data Validation workflow. In the Content Browser, use <strong>Validate Assets</strong> on the static meshes or their folder and review the reported findings. If your build exposes the optional <strong>Validation Policy</strong> setting on <strong>UMeshLedgerSettings</strong>, assign a <strong>MeshLedgerPolicy</strong> asset there to use it for static mesh validation. The validator uses project settings when no validation policy is configured. To match the editor's checks in the unattended commandlet, pass the same policy with <strong>-Policy=</strong>, or omit the flag when using project settings.</p>
+        <h3>Run an unattended audit</h3>
+        <p>Use <strong>UMeshLedgerAuditCommandlet</strong> to scan the same mounted content folder and policy in each CI run. The examples use Windows Command Prompt. Substitute your project, mounted content path and policy object path.</p>
+        <p>Create or refresh a baseline after accepting a delivery.</p>
+        <p>~~~bat</p>
+        <p>UnrealEditor-Cmd.exe "D:\Projects\Depot\Depot.uproject" -run=MeshLedgerAudit -unattended ^</p>
+        <p>-ContentPath=/Game/Environment/Depot -Policy=/Game/QA/DepotPolicy.DepotPolicy ^</p>
+        <p>-Report="Saved/MeshLedger/Report.json" -Baseline="Saved/MeshLedger/DepotBaseline.json" -UpdateBaseline</p>
+        <p>~~~</p>
+        <p>Compare a later delivery by omitting <strong>-UpdateBaseline</strong>.</p>
+        <p>~~~bat</p>
+        <p>UnrealEditor-Cmd.exe "D:\Projects\Depot\Depot.uproject" -run=MeshLedgerAudit -unattended ^</p>
+        <p>-ContentPath=/Game/Environment/Depot -Policy=/Game/QA/DepotPolicy.DepotPolicy ^</p>
+        <p>-Report="Saved/MeshLedger/Report.json" -Baseline="Saved/MeshLedger/DepotBaseline.json"</p>
+        <p>~~~</p>
+        <p>| Flag | Effect |</p>
+        <p>| --- | --- |</p>
+        <p>| -ContentPath= | Recursively scans static meshes under a mounted content folder. Defaults to <strong>/Game</strong>. |</p>
+        <p>| -Policy= | Loads a <strong>UMeshLedgerPolicy</strong> asset by object path. Omit to use project settings. |</p>
+        <p>| -Report= | Writes the JSON report. Defaults to <strong>Saved/MeshLedger/Report.json</strong>. |</p>
+        <p>| -Baseline= | Reads the versioned comparison baseline, or specifies the baseline output with <strong>-UpdateBaseline</strong>. Omit both flags for a scan without a comparison. |</p>
+        <p>| -UpdateBaseline | Writes current results as a new baseline after a scan completes without scan errors. Without <strong>-Baseline=</strong>, uses the path in <strong>UMeshLedgerSettings</strong>. Run this only for a reviewed delivery. |</p>
+        <p>Report and baseline paths can be absolute or relative to the project directory. Use distinct paths. The commandlet writes each output atomically. Baseline comparison reports new findings and findings that worsened by breach amount or affected triangle count. Archive the report with the CI run and keep the reviewed baseline with the policy.</p>
+        <p>| Exit code | Meaning |</p>
+        <p>| --- | --- |</p>
+        <p>| 0 | Scan completed without policy violations or baseline regressions. |</p>
+        <p>| 1 | At least one policy violation or baseline regression. The scan and output writes completed. |</p>
+        <p>| 2 | Scan or I/O error, such as an invalid input or baseline, an empty scan scope, an unavailable LOD or UV channel, or a report write failure. |</p>
+        <h3>Inspect a single mesh with MeshLedgerLite</h3>
+        <ol>
+        <li>Place <strong>AMeshLedgerLiteProbe</strong> (MeshLedger Lite Probe) in a level and assign <strong>Target Mesh</strong>.</li>
+        <li>Set <strong>LOD Index</strong>, <strong>UV Channel</strong>, <strong>Texture Width</strong>, <strong>Texture Height</strong>, and <strong>Units</strong>. Both texture dimensions are in pixels and must be greater than zero.</li>
+        <li>Select <strong>Run Inspection</strong> and read <strong>Last Result</strong>. A successful result includes area-weighted density in pixels per selected unit and the number of triangles that contributed. The calculation uses the mesh's built scale.</li>
+        <li>To perform the same inspection in Blueprint, call <strong>Inspect Static Mesh Texel Density</strong> from <strong>UMeshLedgerLiteLibrary</strong> and break the returned <strong>FMeshLedgerLiteResult</strong>.</li>
+        </ol>
+        <p>| Status | Meaning |</p>
+        <p>| --- | --- |</p>
+        <p>| Ok | The mesh was read and the scan found no degenerate geometry or zero-area UVs. |</p>
+        <p>| DegenerateOrZeroAreaUV | Some or all triangles were excluded. Check <strong>Valid Triangles</strong>, the separate triangle counts, and the summary before using the density. |</p>
+        <p>| AbsentUVChannel | The requested UV channel is absent on the selected LOD or the index is invalid. |</p>
+        <p>| InvalidDimensions | Texture width or height is zero or negative. |</p>
+        <p>| UnavailableMeshData | The mesh or selected LOD could not be read. The summary gives the reason. |</p>
+        <p>For packaged builds, open the static mesh in the Static Mesh Editor, enable <strong>Allow CPU Access</strong>, save the asset, and cook again. Ensure the desired render LOD is included in the cook and resident when scanning. Lite needs CPU-readable positions, UVs, and triangle indices for that LOD. <strong>Available</strong> indicates that the triangle scan completed. Use the status and valid triangle count to determine whether a density measurement is usable.</p>
+        <p><a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UMeshLedgerPolicy</code></td><td><code>FMeshLedgerTextureResolution DefaultTextureResolution</code></td></tr>
+          <tr><td><code>UMeshLedgerPolicy</code></td><td><code>EMeshLedgerUnit Units = EMeshLedgerUnit::Centimeters</code></td></tr>
+          <tr><td><code>UMeshLedgerPolicy</code></td><td><code>double MinTexelDensity = 0.0</code></td></tr>
+          <tr><td><code>UMeshLedgerPolicy</code></td><td><code>double MaxTexelDensity = 0.0</code></td></tr>
+          <tr><td><code>UMeshLedgerPolicy</code></td><td><code>TArray&lt;FMeshLedgerSlotPolicy&gt; SlotPolicies</code></td></tr>
+          <tr><td><code>UMeshLedgerPolicy</code></td><td><code>TArray&lt;FMeshLedgerLODPolicy&gt; LODPolicies</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>FMeshLedgerTextureResolution DefaultTextureResolution</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>int32 DefaultUVChannel = 0</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>EMeshLedgerUnit Units = EMeshLedgerUnit::Centimeters</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>double MinTexelDensity = 0.0</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>double MaxTexelDensity = 0.0</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>double GeometryWeldEpsilon = 0.0001</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>double UVWeldEpsilon = 0.00001</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>double MinGeometryArea = 0.00000001</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>double MinUVArea = 0.000000000001</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>TSoftObjectPtr&lt;UMeshLedgerPolicy&gt; ValidationPolicy</code></td></tr>
+          <tr><td><code>UMeshLedgerSettings</code></td><td><code>FString DefaultBaselinePath = TEXT(&quot;Saved/MeshLedger/Baseline.json&quot;)</code></td></tr>
+          <tr><td><code>FMeshLedgerTextureResolution</code></td><td><code>int32 Width = 0</code></td></tr>
+          <tr><td><code>FMeshLedgerTextureResolution</code></td><td><code>int32 Height = 0</code></td></tr>
+          <tr><td><code>FMeshLedgerSlotPolicy</code></td><td><code>FName SlotName = NAME_None</code></td></tr>
+          <tr><td><code>FMeshLedgerSlotPolicy</code></td><td><code>int32 MaterialIndex = INDEX_NONE</code></td></tr>
+          <tr><td><code>FMeshLedgerSlotPolicy</code></td><td><code>FMeshLedgerTextureResolution TextureResolution</code></td></tr>
+          <tr><td><code>FMeshLedgerSlotPolicy</code></td><td><code>double MinTexelDensity = -1.0</code></td></tr>
+          <tr><td><code>FMeshLedgerSlotPolicy</code></td><td><code>double MaxTexelDensity = -1.0</code></td></tr>
+          <tr><td><code>FMeshLedgerSlotPolicy</code></td><td><code>double TargetTexelDensity = 0.0</code></td></tr>
+          <tr><td><code>FMeshLedgerLODPolicy</code></td><td><code>int32 LODIndex = 0</code></td></tr>
+          <tr><td><code>FMeshLedgerLODPolicy</code></td><td><code>double MinTexelDensityScale = 1.0</code></td></tr>
+          <tr><td><code>FMeshLedgerLODPolicy</code></td><td><code>double MaxTexelDensityScale = 1.0</code></td></tr>
+          <tr><td><code>FMeshLedgerLODPolicy</code></td><td><code>bool bAuditUVChannel = true</code></td></tr>
+          <tr><td><code>FMeshLedgerScanRequest</code></td><td><code>TObjectPtr&lt;UStaticMesh&gt; Mesh = nullptr</code></td></tr>
+          <tr><td><code>FMeshLedgerScanRequest</code></td><td><code>TObjectPtr&lt;UMeshLedgerPolicy&gt; Policy = nullptr</code></td></tr>
+          <tr><td><code>FMeshLedgerScanRequest</code></td><td><code>int32 LODIndex = 0</code></td></tr>
+          <tr><td><code>FMeshLedgerScanRequest</code></td><td><code>int32 UVChannel = INDEX_NONE</code></td></tr>
+          <tr><td><code>FMeshLedgerIslandMetric</code></td><td><code>int32 IslandIndex = INDEX_NONE</code></td></tr>
+          <tr><td><code>FMeshLedgerIslandMetric</code></td><td><code>FString IslandSignature</code></td></tr>
+          <tr><td><code>FMeshLedgerIslandMetric</code></td><td><code>int32 SectionIndex = INDEX_NONE</code></td></tr>
+          <tr><td><code>FMeshLedgerIslandMetric</code></td><td><code>int32 MaterialIndex = INDEX_NONE</code></td></tr>
+          <tr><td><code>FMeshLedgerIslandMetric</code></td><td><code>FName SlotName = NAME_None</code></td></tr>
+          <tr><td><code>FMeshLedgerIslandMetric</code></td><td><code>int32 TriangleCount = 0</code></td></tr>
+          <tr><td><code>FMeshLedgerIslandMetric</code></td><td><code>int32 MeasuredTriangleCount = 0</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

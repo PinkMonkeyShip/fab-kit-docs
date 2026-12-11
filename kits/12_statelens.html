@@ -16,6 +16,7 @@
       <p>StateLens | StateTree Transition Diagnostics</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,110 @@
             <figcaption>StateLens 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <p>StateLens helps you reproduce a StateTree stall, inspect the recorded evidence and check the behavior again after a fix. The free StateLensLite plugin records local markers from one actor for review in Blueprint.</p>
+        <h3>Install on Win64</h3>
+        <p>Use the plugin build for your Unreal Engine minor. The source targets Unreal Engine 5.6, 5.7 and 5.8. The canonical descriptor uses EngineVersion 5.8.0.</p>
+        <ul>
+        <li><strong>StateLens.</strong> Install the paid plugin, enable StateLens and its required engine plugin <strong>StateTree</strong>, then restart the editor.</li>
+        <li><strong>StateLensLite.</strong> Install and enable StateLensLite, then restart the editor. Lite has zero enabled plugin dependencies and runs without StateTree.</li>
+        </ul>
+        <h3>StateLens</h3>
+        <h4>Capture a reproducible run</h4>
+        <ol>
+        <li>Open <strong>Project Settings</strong> and find <strong>StateLens</strong>. Set the per-world and per-instance event limits and choose the overflow policy. Open <strong>Window → StateLens Timeline</strong>, start Play In Editor and select <strong>Show PIE</strong>. Use automatic PIE capture or click <strong>Start Capture</strong> in the timeline. Starting a session clears the previous session.</li>
+        <li>To add explicit observations, attach <strong>StateLens Probe Component</strong> to the actor and call <strong>Bind Instrumentation</strong> with its StateTree, a distinct execution ID and stable logical IDs for the tree and owner. In C++, call <code>BindExecutionContext</code> from a task, condition or execution wrapper while its context is valid.</li>
+        <li>Call <strong>Record Enter</strong> and <strong>Record Exit</strong> where the corresponding state changes occur. Call <strong>Record Condition Evaluation</strong> with the actual pass or fail result. Use <strong>Record Transition Blocked</strong> when the project has observed that a specific transition was blocked. Call <strong>Record Transition</strong> when the transition takes place. Use the same logical IDs in the trace and in the expectations you author. Unbind when that execution ends.</li>
+        <li>Reproduce the stall or unexpected branch. Use the timeline’s actor and tree filters to find the execution. Select <strong>Failed guards</strong> in the event filter to inspect guard outcomes and evidence. Click <strong>Stop Capture</strong>, then <strong>Export JSON</strong> before ending PIE or starting another session.</li>
+        </ol>
+        <h4>Read the evidence</h4>
+        <p>| Evidence | How to use it |</p>
+        <p>| --- | --- |</p>
+        <p>| Observed | A native trace field was available and supplied the recorded value. |</p>
+        <p>| Instrumented | Your project submitted an explicit observation. Check the call site if the event has the wrong state, transition or condition ID. |</p>
+        <p>| Unavailable | The native source lacked a field. Review the gap reason and add an observation at the relevant project call site if you need that field for a check. |</p>
+        <p>Select an event and click <strong>Open StateTree</strong> to open its source asset. Filter by execution instance to compare a stalled actor with one that took the intended branch. Check the dropped-event count before interpreting a gap. If the capture overflowed, shorten the reproduction, increase the limits or narrow what you instrument, then capture again.</p>
+        <p>For native evidence, use <strong>Merge Native Rows</strong> to import decoded public StateTree debugger events where your engine branch exposes them. The editor adapter accepts JSON with a <code>nativeEvents</code> array. Each row identifies the capture using <code>ownerId</code>, <code>instanceId</code>, <code>logicalTreeId</code> and <code>timeSeconds</code>. Use a shared time base and the same IDs when merging these rows with explicit markers. Use <strong>Export JSON</strong> on the merged trace to prepare it for the commandlet.</p>
+        <h4>Define expected behavior</h4>
+        <ol>
+        <li>Create a <strong>StateLens Expectation Set</strong> data asset. Set its logical tree ID to the one used by the capture.</li>
+        <li>Add the exact expected order of state entry IDs, optional minimum and maximum dwell windows, and transitions forbidden by the scenario. The sequence applies independently to each matching instance. Dwell checks need both the enter and exit events from a visit. Use stable logical IDs for fixtures that will be replayed across sessions.</li>
+        <li>Keep the exported JSON and the expectation asset together in the project’s regression fixtures. Run the commandlet on a known-good capture and on the reproduction. To compare two saved runs in the timeline, load the reproduction with <strong>Open Trace</strong>, then choose the reference run with <strong>Load Baseline</strong>.</li>
+        </ol>
+        <h4>Run StateLensCheck in CI</h4>
+        <p>Run the commandlet using the Win64 editor for the project’s Unreal Engine version. Pass the JSON trace file and the Unreal object path for the expectation set. Quote paths that contain spaces.</p>
+        <pre><code>
+        &quot;C:\UE\Engine\Binaries\Win64\UnrealEditor-Cmd.exe&quot; &quot;C:\Projects\Game\Game.uproject&quot; -run=StateLensCheck -Trace=&quot;C:\Fixtures\Patrol.json&quot; -Expectations=&quot;/Game/Diagnostics/DA_PatrolExpectations.DA_PatrolExpectations&quot; -unattended -nop4 -NullRHI
+        </code></pre>
+        <p>| Exit code | Result |</p>
+        <p>| --- | --- |</p>
+        <p>| 0 | The capture passed the expectation check. |</p>
+        <p>| 1 | The capture was readable and at least one expectation failed. |</p>
+        <p>| 2 | A required input or the capture was invalid. Inspect the commandlet log before interpreting the behavior. |</p>
+        <p>In CI, retain the trace and log for a failed run. Keep capture schema versions and logical IDs consistent between the expected scenario and the recorded run.</p>
+        <h3>Free StateLensLite</h3>
+        <ol>
+        <li>Add <strong>StateLens Lite Probe Component</strong> to the actor you want to observe. Set <strong>Max Events</strong> to the number of markers to retain. With <strong>Drop Oldest on Overflow</strong> enabled, full captures keep the most recent markers. Disable it to preserve the earlier markers.</li>
+        <li>From the actor’s Blueprint, use <strong>Submit Enter Marker</strong>, <strong>Submit Transition Marker</strong> and <strong>Submit Exit Marker</strong> from <strong>StateLensLite Library</strong>. For a door actor, submit Enter with state Opening, Transition with state Opening and target Open, then Exit with state Opening. Pass the same actor to each node.</li>
+        <li>Use <strong>Fetch Current Capture</strong> with that actor to get a Blueprint-readable array in capture order. In your own debug widget, iterate through the array to show each marker’s sequence, event kind and state names.</li>
+        <li>Use <strong>Fetch Capture Status</strong> to see retained, dropped and maximum counts. Use <strong>Clear Capture</strong> before the next reproduction when you want a fresh sequence.</li>
+        </ol>
+        <h3>Packaging and release verification</h3>
+        <ul>
+        <li>Run a Win64 <strong>BuildPlugin -Rocket</strong> build for each edition against each Unreal Engine minor being prepared. Verify clean-project installation, editor launch and target packaging on that same branch before claiming support for the version.</li>
+        <li>In the paid build, reproduce a stalled guard and a mistaken branch. Verify the explicit observation fallback on branches that omit a native field. Run the four automated checks under <strong>Tiercel.StateLens</strong>. In a separate clean project, install only Lite with StateTree disabled and verify the marker calls and snapshot.</li>
+        <li>Keep the canonical descriptor at 5.8.0 and the supported target platforms and module allowlists at Win64. Keep paid runtime and Lite suitable for packaged targets. The paid Fab description and technical details declare StateTree.</li>
+        <li>Check line-one copyright notices, Category metadata on editor or Blueprint-exposed members, and final generated includes on reflected headers. Keep plugin archive paths within 170 characters and Content paths within 140. Exclude placeholders and generated directories. Ship source textures only at power-of-two dimensions up to 16K.</li>
+        <li>Verify the gallery files for both editions are distinct, 1920 × 1080 and below 3,000,000 bytes each. They can be generated with <code>python3 scripts/build_statelens_gallery.py</code> from the kit directory with Pillow installed. Confirm the public documentation URL returns HTTP 200 before publishing.</li>
+        </ul>
+        <p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/12_statelens.html">Documentation</a> · <a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UStateLensExpectationSet</code></td><td><code>int32 SchemaVersion = UE::StateLens::TraceSchemaVersion</code></td></tr>
+          <tr><td><code>UStateLensExpectationSet</code></td><td><code>FString LogicalTreeId</code></td></tr>
+          <tr><td><code>UStateLensExpectationSet</code></td><td><code>TArray&lt;FString&gt; ExpectedSequence</code></td></tr>
+          <tr><td><code>UStateLensExpectationSet</code></td><td><code>TArray&lt;FStateLensDwellWindow&gt; DwellWindows</code></td></tr>
+          <tr><td><code>UStateLensExpectationSet</code></td><td><code>TArray&lt;FStateLensTransitionExpectation&gt; ForbiddenTransitions</code></td></tr>
+          <tr><td><code>UStateLensExpectationSet</code></td><td><code>bool bRequireObservedOrInstrumented = true</code></td></tr>
+          <tr><td><code>UStateLensSettings</code></td><td><code>int32 MaxEventsPerWorld = 8192</code></td></tr>
+          <tr><td><code>UStateLensSettings</code></td><td><code>int32 MaxEventsPerInstance = 1024</code></td></tr>
+          <tr><td><code>UStateLensSettings</code></td><td><code>EStateLensOverflowPolicy OverflowPolicy = EStateLensOverflowPolicy::DropOldest</code></td></tr>
+          <tr><td><code>UStateLensSettings</code></td><td><code>double StallThresholdSeconds = 5.0</code></td></tr>
+          <tr><td><code>UStateLensSettings</code></td><td><code>bool bAutoCaptureInPIE = true</code></td></tr>
+          <tr><td><code>UStateLensSettings</code></td><td><code>int32 SchemaVersion = UE::StateLens::TraceSchemaVersion</code></td></tr>
+          <tr><td><code>FStateLensInstanceKey</code></td><td><code>FString OwnerId</code></td></tr>
+          <tr><td><code>FStateLensInstanceKey</code></td><td><code>FString InstanceId</code></td></tr>
+          <tr><td><code>FStateLensInstanceKey</code></td><td><code>FString LogicalTreeId</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FStateLensInstanceKey Instance</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FSoftObjectPath TreeAssetPath</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FString ActorLabel</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>EStateLensEventKind Kind = EStateLensEventKind::SessionMarker</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>EStateLensEvidenceKind Evidence = EStateLensEvidenceKind::Unavailable</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FString StateId</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FString TargetStateId</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FString TransitionId</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FString ConditionId</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FString GapReason</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>FString Detail</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>int64 Sequence = 0</code></td></tr>
+          <tr><td><code>FStateLensEvent</code></td><td><code>double TimeSeconds = 0.0</code></td></tr>
+          <tr><td><code>FStateLensTransitionExpectation</code></td><td><code>FString FromStateId</code></td></tr>
+          <tr><td><code>FStateLensTransitionExpectation</code></td><td><code>FString ToStateId</code></td></tr>
+          <tr><td><code>FStateLensTransitionExpectation</code></td><td><code>FString TransitionId</code></td></tr>
+          <tr><td><code>FStateLensDwellWindow</code></td><td><code>FString StateId</code></td></tr>
+          <tr><td><code>FStateLensDwellWindow</code></td><td><code>double MinSeconds = 0.0</code></td></tr>
+          <tr><td><code>FStateLensDwellWindow</code></td><td><code>double MaxSeconds = 1.0</code></td></tr>
+          <tr><td><code>FStateLensBottleneckStat</code></td><td><code>FString LogicalTreeId</code></td></tr>
+          <tr><td><code>FStateLensBottleneckStat</code></td><td><code>FString StateId</code></td></tr>
+          <tr><td><code>FStateLensBottleneckStat</code></td><td><code>FString ConditionId</code></td></tr>
+          <tr><td><code>FStateLensBottleneckStat</code></td><td><code>int32 FailedConditions = 0</code></td></tr>
+          <tr><td><code>FStateLensBottleneckStat</code></td><td><code>int32 BlockedTransitions = 0</code></td></tr>
+          <tr><td><code>FStateLensBottleneckStat</code></td><td><code>int32 Stalls = 0</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

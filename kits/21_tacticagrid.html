@@ -16,6 +16,7 @@
       <p>C++ Replicated Turn-Based Hex/Square Grid &amp; AP Combat | TacticaGrid</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,99 @@
             <figcaption>TacticaGrid 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install an edition</h3>
+        <p>Copy the edition's plugin folder (<code>TacticaGrid</code> or <code>TacticaGridLite</code>) into your Unreal project's <code>Plugins/</code> directory, enable it in the Plugins window, and rebuild when prompted. Source targets Unreal Engine 5.6–5.8 on Win64; canonical plugin descriptors specify <code>5.8.0</code>.</p>
+        <ul>
+        <li><strong>Paid TacticaGrid</strong> uses the built-in <strong>GameplayTags</strong> engine module (a Build.cs dependency); it has <strong>zero enabled plugin dependencies</strong> (<code>"Plugins": []</code>).</li>
+        <li><strong>Free TacticaGridLite</strong> has <strong>zero enabled plugin dependencies</strong> (<code>"Plugins": []</code>) and does not require <code>GameplayTags</code>.</li>
+        </ul>
+        <h3>Paid TacticaGrid</h3>
+        <h4>1. Author and bake the grid</h4>
+        <ol>
+        <li>Place an <code>ATacticaGridManager</code> actor in your tactical level and choose <code>Topology</code> (<code>Square</code>, <code>HexPointyTop</code>, or <code>HexFlatTop</code>), <code>GridWidth</code>, <code>GridHeight</code>, <code>GridLayers</code>, <code>TileSize</code>, and <code>LayerHeight</code>.</li>
+        <li>Assign <code>HighlightTileMesh</code> (for example a flat plane or hex prism) and <code>HighlightMaterial</code> (reading PerInstanceCustomData index <code>0</code> for <code>ETacticaHighlightKind</code>).</li>
+        <li>Click <strong>Bake Grid &amp; Cover</strong> in the Details panel (or call <code>BakeGridFromWorld()</code>) to trace walkable floor geometry and directional Half/Full cover shields.</li>
+        <li>Connect elevated platforms with <code>AddGridLink(FromTileIndex, ToTileIndex, MovementCost, bBidirectional, LinkTag)</code>.</li>
+        <li>Open <strong>TacticaGrid Visualizer</strong> (<code>ETabRole::NomadTab</code>) from the Details panel button to review tile counts, link health, cover edges, and <code>UTacticaGridValidator</code> diagnostics.</li>
+        </ol>
+        <h4>2. Wire units and replicated turn management</h4>
+        <ol>
+        <li>Add <code>UTacticaTurnManagerComponent</code> to your <code>AGameStateBase</code> (or replicated match actor) and call <code>SetGridManager(GridManager)</code>.</li>
+        <li>Add <code>UTacticaUnitComponent</code> to each tactical unit actor, set <code>UnitId</code>, <code>TeamTag</code> (<code>FGameplayTag</code>), <code>Initiative</code>, <code>MaxActionPoints</code>, and <code>MovementPerAP</code>.</li>
+        <li>Call <code>Unit-&gt;PlaceOnTile(GridManager, StartTileIndex)</code> and <code>TurnManager-&gt;RegisterUnit(Unit)</code> on the server, then call <code>TurnManager-&gt;StartCombat()</code>.</li>
+        <li>Clients bind <code>OnTurnSnapshotChanged</code>, <code>OnTurnQueueChanged</code>, and <code>OnOverwatchTriggered</code> to update HUD turn portraits, AP pips, and reaction callouts.</li>
+        </ol>
+        <h4>3. Pathfinding, Cover, Overwatch, and AI Scoring</h4>
+        <ul>
+        <li>Call <code>UTacticaPathSolver::ComputeReachableTiles(...)</code> and <code>GridManager-&gt;HighlightTiles(...)</code> to display valid moves, then <code>UTacticaPathSolver::FindPath(...)</code> and <code>GridManager-&gt;HighlightPath(...)</code> for cursor hover paths.</li>
+        <li>Call <code>TurnManager-&gt;ActivateOverwatch(UnitId, APCost, RangeTiles, MaxShots)</code> to enter Overwatch; when an enemy moves via <code>TurnManager-&gt;ExecuteMoveUnit(MovingUnitId, GoalTileIndex)</code>, each entered tile tests range and <code>UTacticaCoverEvaluator::HasLineOfSight(...)</code> to fire <code>OnOverwatchTriggered</code>.</li>
+        <li>Call <code>UTacticaCoverEvaluator::EvaluateCover(...)</code> for hit-chance modifiers and flanking status, and <code>UTacticaCoverEvaluator::EvaluateBestTacticalTiles(...)</code> to rank AI destinations.</li>
+        </ul>
+        <h4>4. Run native automation tests</h4>
+        <p>Run the <code>Tiercel.TacticaGrid</code> automation suite in Unreal Editor Session Frontend or via UnrealEditor-Cmd:</p>
+        <ul>
+        <li><code>Tiercel.TacticaGrid.SquareAndHexMultiElevationPathfinding</code></li>
+        <li><code>Tiercel.TacticaGrid.CoverFlankingAndAITacticalScorer</code></li>
+        <li><code>Tiercel.TacticaGrid.TurnQueueAPAndOverwatchReactions</code></li>
+        <li><code>Tiercel.TacticaGrid.FastArrayReplicationConvergence</code></li>
+        <li><code>Tiercel.TacticaGrid.EditorValidatorAndVisualizerReport</code></li>
+        </ul>
+        <h3>Free TacticaGridLite</h3>
+        <ol>
+        <li>Place an <code>ATacticaGridLiteManager</code> actor in a standalone single-elevation map and configure <code>GridWidth</code>, <code>GridHeight</code>, <code>TileSize</code>, <code>HighlightTileMesh</code>, and <code>HighlightMaterial</code>.</li>
+        <li>Mark obstacle tiles with <code>SetTileBlocked(Coord, true)</code> and rough terrain with <code>SetTileCost(Coord, Cost)</code>.</li>
+        <li>Call <code>SetupLocalTwoUnitSwap(UnitZeroCoord, UnitOneCoord, MoveBudget)</code> at match start.</li>
+        <li>Use <code>UTacticaGridLiteLibrary::GetLiteMoveRange</code>, <code>FindLiteSquarePath</code>, <code>TryMoveActiveUnit</code>, and <code>SwapLiteTurn</code> from Blueprint or C++ to highlight reachable tiles, move the active unit, and swap turns locally.</li>
+        </ol>
+        <p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/21_tacticagrid.html">Documentation</a> · <a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>FTacticaNeighborStep</code></td><td><code>int32 TileIndex = INDEX_NONE</code></td></tr>
+          <tr><td><code>FTacticaNeighborStep</code></td><td><code>float StepCost = 1.0f</code></td></tr>
+          <tr><td><code>FTacticaNeighborStep</code></td><td><code>bool bIsElevationLink = false</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>ETacticaGridTopology Topology = ETacticaGridTopology::Square</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>int32 GridWidth = 12</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>int32 GridHeight = 12</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>int32 GridLayers = 1</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>float TileSize = 150.0f</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>float LayerHeight = 300.0f</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>float BakeTraceHeight = 1500.0f</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>float HalfCoverHeight = 100.0f</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>float FullCoverHeight = 190.0f</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>bool bAutoBuildOnBeginPlay = true</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>TObjectPtr&lt;UStaticMesh&gt; HighlightTileMesh</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>TObjectPtr&lt;UMaterialInterface&gt; HighlightMaterial</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>TObjectPtr&lt;UHierarchicalInstancedStaticMeshComponent&gt; RangeHighlightHISM</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>TObjectPtr&lt;UHierarchicalInstancedStaticMeshComponent&gt; PathHighlightHISM</code></td></tr>
+          <tr><td><code>ATacticaGridManager</code></td><td><code>FTacticaGridSoA GridData</code></td></tr>
+          <tr><td><code>UTacticaGridSettings</code></td><td><code>float DefaultTileSize = 150.0f</code></td></tr>
+          <tr><td><code>UTacticaGridSettings</code></td><td><code>float DefaultLayerHeight = 300.0f</code></td></tr>
+          <tr><td><code>UTacticaGridSettings</code></td><td><code>float HalfCoverDefenseBonus = 0.25f</code></td></tr>
+          <tr><td><code>UTacticaGridSettings</code></td><td><code>float FullCoverDefenseBonus = 0.50f</code></td></tr>
+          <tr><td><code>UTacticaGridSettings</code></td><td><code>float FlankingHitBonus = 0.25f</code></td></tr>
+          <tr><td><code>UTacticaGridSettings</code></td><td><code>int32 DefaultActionPointsPerTurn = 2</code></td></tr>
+          <tr><td><code>UTacticaGridSettings</code></td><td><code>TEnumAsByte&lt;ECollisionChannel&gt; CoverTraceChannel = ECC_Visibility</code></td></tr>
+          <tr><td><code>FTacticaGridCoord</code></td><td><code>int32 X = 0</code></td></tr>
+          <tr><td><code>FTacticaGridCoord</code></td><td><code>int32 Y = 0</code></td></tr>
+          <tr><td><code>FTacticaGridCoord</code></td><td><code>int32 Layer = 0</code></td></tr>
+          <tr><td><code>FTacticaDirectionalCover</code></td><td><code>TArray&lt;ETacticaCoverType&gt; EdgeCover</code></td></tr>
+          <tr><td><code>FTacticaGridLink</code></td><td><code>int32 FromTileIndex = INDEX_NONE</code></td></tr>
+          <tr><td><code>FTacticaGridLink</code></td><td><code>int32 ToTileIndex = INDEX_NONE</code></td></tr>
+          <tr><td><code>FTacticaGridLink</code></td><td><code>float MovementCost = 1.5f</code></td></tr>
+          <tr><td><code>FTacticaGridLink</code></td><td><code>bool bBidirectional = true</code></td></tr>
+          <tr><td><code>FTacticaGridLink</code></td><td><code>FGameplayTag LinkTag</code></td></tr>
+          <tr><td><code>FTacticaGridSoA</code></td><td><code>TArray&lt;FTacticaGridCoord&gt; Coords</code></td></tr>
+          <tr><td><code>FTacticaGridSoA</code></td><td><code>TArray&lt;FVector&gt; WorldPositions</code></td></tr>
+          <tr><td><code>FTacticaGridSoA</code></td><td><code>TArray&lt;float&gt; Elevations</code></td></tr>
+          <tr><td><code>FTacticaGridSoA</code></td><td><code>TArray&lt;float&gt; TraversalCosts</code></td></tr>
+          <tr><td><code>FTacticaGridSoA</code></td><td><code>TArray&lt;uint8&gt; WalkableFlags</code></td></tr>
+          <tr><td><code>FTacticaGridSoA</code></td><td><code>TArray&lt;FGameplayTagContainer&gt; TileTags</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +167,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

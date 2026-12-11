@@ -16,6 +16,7 @@
       <p>Zero-Config Steam &amp; EOS Session, Lobby &amp; Seamless Travel | RelayGate</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,114 @@
             <figcaption>RelayGate 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install an edition</h3>
+        <p>Copy either <code>plugin/RelayGate</code> (Paid) or <code>plugin/RelayGateLite</code> (Free Lite) into your Unreal Engine project's <code>Plugins/</code> directory, enable the plugin in Unreal Editor, and rebuild when prompted. The C++20 source targets Unreal Engine 5.6–5.8 on Win64 with canonical <code>EngineVersion</code> set to <code>5.8.0</code>.</p>
+        <h4>Required Engine Plugins</h4>
+        <ul>
+        <li><strong>Paid <code>RelayGate</code></strong>: <code>OnlineSubsystem</code>, <code>OnlineSubsystemUtils</code>, <code>CommonUI</code></li>
+        <li><strong>Free <code>RelayGateLite</code></strong>: <code>OnlineSubsystem</code>, <code>OnlineSubsystemUtils</code> (zero <code>CommonUI</code> dependency)</li>
+        </ul>
+        <h3>Paid RelayGate Workflow</h3>
+        <h4>1. Run the Editor Preflight Audit</h4>
+        <p>Open <strong>Window -&gt; RelayGate Preflight Audit</strong> (registered as an <code>ETabRole::NomadTab</code> in <code>RelayGateEditor</code>) and click <strong>Run Preflight Audit</strong>. <code>URelayGateNetConfigValidator</code> inspects <code>DefaultEngine.ini</code> and the active world for:</p>
+        <ul>
+        <li><code>[OnlineSubsystem] DefaultPlatformService</code> (<code>Steam</code>, <code>EOS</code>, <code>EOSPlus</code>, or <code>NULL</code>)</li>
+        <li><code>[OnlineSubsystemSteam]</code> <code>bEnabled=true</code>, <code>SteamDevAppId</code>, and <code>SteamSockets.SteamSocketsNetDriver</code></li>
+        <li><code>[OnlineSubsystemEOS]</code> <code>bEnabled=true</code> and <code>OnlineSubsystemEOS.NetDriverEOS</code></li>
+        <li><code>OnlineSubsystemUtils.IpNetDriver</code> fallback in <code>NetDriverDefinitions</code></li>
+        <li><code>[/Script/EngineSettings.GameMapsSettings] TransitionMap</code> and <code>bUseSeamlessTravel</code></li>
+        </ul>
+        <p>Use the generated INI snippet in the bottom pane if any error findings appear.</p>
+        <h4>2. Host, Find, Join &amp; Invite with URelayGateSessionSubsystem</h4>
+        <p>Retrieve <code>URelayGateSessionSubsystem</code> from <code>GetGameInstance()-&gt;GetSubsystem&lt;URelayGateSessionSubsystem&gt;()</code>:</p>
+        <ol>
+        <li><strong>Host</strong>: Call <code>HostSession(FRelayGateHostConfig)</code> with <code>ServerName</code>, <code>MapPath</code>, <code>TravelMapPath</code>, <code>RegionCode</code>, <code>MaxPublicConnections</code>, and <code>bIsLan</code>. On completion (<code>OnHostSessionComplete</code>), the subsystem travels to <code>MapPath?listen</code> with SeamlessTravel configured.</li>
+        <li><strong>Search</strong>: Call <code>FindSessions(FRelayGateSearchFilter)</code> to query the active OSS backend and filter/sort results by max ping, region code, name substring, full-server hiding, and sort mode.</li>
+        <li><strong>Join &amp; Invite</strong>: Call <code>JoinSessionByIndex(Index)</code> or <code>JoinSessionById(SessionId)</code>, or send invites with <code>SendFriendInvite(FriendNetIdString)</code> and handle incoming invites via <code>OnInviteAccepted</code>.</li>
+        <li><strong>Seamless Travel</strong>: Call <code>TravelToMatchMap(TravelURL, true)</code> after stashing roster state; <code>ARelayGateLobbyGameState</code> automatically restores stashed members and reconnect tokens on the destination map.</li>
+        </ol>
+        <h4>3. Lobby Ready-Up, Teams &amp; Reconnect Tokens (<code>ARelayGateLobbyGameState</code>)</h4>
+        <p>Assign <code>ARelayGateLobbyGameState</code> (or a subclass) as your lobby <code>GameStateClass</code>:</p>
+        <ul>
+        <li>Call <code>RegisterLobbyPlayer(PlayerState, RequestedReconnectToken, bIsHostPlayer)</code> on <code>OnPostLogin</code>.</li>
+        <li>Call <code>SetPlayerReady(PlayerState, bNewReady)</code> and <code>AssignPlayerTeam(PlayerState, TeamId)</code> on the authority; changes delta-replicate to all clients through <code>FRelayGateLobbyRosterArray</code> (<code>FFastArraySerializer</code>).</li>
+        <li>On disconnect, call <code>UnregisterLobbyPlayer(PlayerState, true)</code> to preserve a timed <code>ReconnectToken</code> (<code>URelayGateSettings::ReconnectGraceSeconds</code>). When the player returns with that token, their <code>TeamId</code> is restored automatically.</li>
+        <li>Once <code>AreAllPlayersReady()</code> is true, call <code>BeginLaunchCountdown(DurationSeconds, DestinationMap)</code> and <code>SaveLobbyRosterToSubsystem()</code> before travelling.</li>
+        </ul>
+        <h4>4. Gamepad Server Browser (<code>URelayGateServerBrowserWidget</code>)</h4>
+        <p>Subclass <code>URelayGateServerBrowserWidget</code> (built on <code>UCommonActivatableWidget</code>) in UMG:</p>
+        <ul>
+        <li>Bind <code>BP_OnResultsUpdated</code>, <code>BP_OnSelectionChanged</code>, and <code>BP_OnSearchStateChanged</code>.</li>
+        <li>Call <code>RefreshSessions()</code>, navigate with D-pad/Up/Down (<code>MoveSelection</code>), join with FaceButton Bottom / Enter (<code>JoinSelectedSession</code>), and refresh with FaceButton Left.</li>
+        </ul>
+        <h4>5. Run Native Automation Tests</h4>
+        <p>Run the <code>Tiercel.RelayGate</code> automation group in Unreal Editor Session Frontend or headless command line:</p>
+        <pre><code>
+        UnrealEditor-Cmd.exe &lt;Project&gt;.uproject -ExecCmds=&quot;Automation RunTests Tiercel.RelayGate;Quit&quot; -unattended -nop4
+        </code></pre>
+        <p>Included tests:</p>
+        <ul>
+        <li><code>Tiercel.RelayGate.LobbyFastArrayReadinessAndTeams</code></li>
+        <li><code>Tiercel.RelayGate.ReconnectTokenAndSeamlessStash</code></li>
+        <li><code>Tiercel.RelayGate.ServerBrowserFilterSortAndGamepad</code></li>
+        <li><code>Tiercel.RelayGate.NetConfigPreflightAudit</code></li>
+        <li><code>Tiercel.RelayGate.SearchResultConversionAndFilter</code></li>
+        </ul>
+        <h3>Free RelayGateLite Workflow</h3>
+        <ol>
+        <li>Enable <strong>RelayGateLite</strong> (requires only <code>OnlineSubsystem</code> and <code>OnlineSubsystemUtils</code>).</li>
+        <li>Use <code>URelayGateLiteSubsystem</code> from your GameInstance to call <code>HostSimpleSession</code>, <code>FindSimpleSessions</code>, <code>JoinSimpleSessionByIndex</code>, and <code>LeaveSimpleSession</code>.</li>
+        <li>Optionally inherit your join menu from <code>URelayGateLiteJoinWidget</code> (<code>UUserWidget</code>) and implement <code>BP_OnLiteSessionsUpdated</code> to populate your server list.</li>
+        </ol>
+        <p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/20_relaygate.html">Documentation</a> · <a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>ARelayGateLobbyGameState</code></td><td><code>ERelayGateLobbyPhase LobbyPhase = ERelayGateLobbyPhase::Gathering</code></td></tr>
+          <tr><td><code>ARelayGateLobbyGameState</code></td><td><code>double CountdownDeadlineServerTime = 0.0</code></td></tr>
+          <tr><td><code>ARelayGateLobbyGameState</code></td><td><code>FRelayGateLobbyRosterArray LobbyRoster</code></td></tr>
+          <tr><td><code>ARelayGateLobbyGameState</code></td><td><code>FString MatchTravelMap = TEXT(&quot;/Game/Maps/Match&quot;)</code></td></tr>
+          <tr><td><code>ARelayGateLobbyGameState</code></td><td><code>FOnRelayGateLobbyPhaseChanged OnLobbyPhaseChanged</code></td></tr>
+          <tr><td><code>ARelayGateLobbyGameState</code></td><td><code>FOnRelayGateLobbyRosterChanged OnLobbyRosterChanged</code></td></tr>
+          <tr><td><code>URelayGateServerBrowserWidget</code></td><td><code>FString SearchNameFilter</code></td></tr>
+          <tr><td><code>URelayGateServerBrowserWidget</code></td><td><code>FString RegionFilter</code></td></tr>
+          <tr><td><code>URelayGateServerBrowserWidget</code></td><td><code>int32 MaxPingFilterMs = 250</code></td></tr>
+          <tr><td><code>URelayGateServerBrowserWidget</code></td><td><code>bool bLanOnly = false</code></td></tr>
+          <tr><td><code>URelayGateServerBrowserWidget</code></td><td><code>bool bHideFullServers = true</code></td></tr>
+          <tr><td><code>URelayGateServerBrowserWidget</code></td><td><code>ERelayGateServerFilterSort SortMode = ERelayGateServerFilterSort::PingAscending</code></td></tr>
+          <tr><td><code>URelayGateServerBrowserWidget</code></td><td><code>TArray&lt;FRelayGateSessionSearchResult&gt; DisplayedResults</code></td></tr>
+          <tr><td><code>URelayGateServerBrowserWidget</code></td><td><code>int32 SelectedIndex = INDEX_NONE</code></td></tr>
+          <tr><td><code>URelayGateSessionSubsystem</code></td><td><code>FOnRelayGateHostComplete OnHostSessionComplete</code></td></tr>
+          <tr><td><code>URelayGateSessionSubsystem</code></td><td><code>FOnRelayGateFindSessionsComplete OnFindSessionsComplete</code></td></tr>
+          <tr><td><code>URelayGateSessionSubsystem</code></td><td><code>FOnRelayGateJoinComplete OnJoinSessionComplete</code></td></tr>
+          <tr><td><code>URelayGateSessionSubsystem</code></td><td><code>FOnRelayGateDestroyComplete OnDestroySessionComplete</code></td></tr>
+          <tr><td><code>URelayGateSessionSubsystem</code></td><td><code>FOnRelayGateInviteAccepted OnInviteAccepted</code></td></tr>
+          <tr><td><code>URelayGateSettings</code></td><td><code>ERelayGateBackendMode PreferredBackend = ERelayGateBackendMode::Auto</code></td></tr>
+          <tr><td><code>URelayGateSettings</code></td><td><code>ERelayGateBackendMode FallbackBackend = ERelayGateBackendMode::NullLAN</code></td></tr>
+          <tr><td><code>URelayGateSettings</code></td><td><code>FName DefaultSessionName = NAME_GameSession</code></td></tr>
+          <tr><td><code>URelayGateSettings</code></td><td><code>int32 MaxSearchResults = 64</code></td></tr>
+          <tr><td><code>URelayGateSettings</code></td><td><code>float LobbyCountdownSeconds = 5.0f</code></td></tr>
+          <tr><td><code>URelayGateSettings</code></td><td><code>float ReconnectGraceSeconds = 120.0f</code></td></tr>
+          <tr><td><code>URelayGateSettings</code></td><td><code>bool bPreferSteamSockets = true</code></td></tr>
+          <tr><td><code>URelayGateSettings</code></td><td><code>bool bAutoCarryLobbyRosterAcrossTravel = true</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>FString ServerName = TEXT(&quot;RelayGate Lobby&quot;)</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>FString MapPath = TEXT(&quot;/Game/Maps/Lobby&quot;)</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>FString TravelMapPath = TEXT(&quot;/Game/Maps/Match&quot;)</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>FString GameModeTag = TEXT(&quot;Coop&quot;)</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>FString RegionCode = TEXT(&quot;AUTO&quot;)</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>int32 MaxPublicConnections = 4</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>bool bIsLan = false</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>bool bAllowJoinInProgress = true</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>bool bUsePresence = true</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>bool bUseLobbiesIfAvailable = true</code></td></tr>
+          <tr><td><code>FRelayGateHostConfig</code></td><td><code>bool bEnableSeamlessTravel = true</code></td></tr>
+          <tr><td><code>FRelayGateSearchFilter</code></td><td><code>FString NameContains</code></td></tr>
+          <tr><td><code>FRelayGateSearchFilter</code></td><td><code>FString RegionCode</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +182,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

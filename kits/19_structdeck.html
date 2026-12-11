@@ -16,6 +16,7 @@
       <p>Declarative Details Panel, Bulk Property Table &amp; Asset Validator | StructDeck</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,107 @@
             <figcaption>StructDeck 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <h3>Install and enable</h3>
+        <ol>
+        <li>Place the plugin folder under your Win64 Unreal Engine project's <strong>Plugins</strong> directory (<code>Plugins/StructDeck/StructDeck.uplugin</code> for Paid, or <code>Plugins/StructDeckLite/StructDeckLite.uplugin</code> for Free Lite).</li>
+        <li>In <strong>Edit → Plugins</strong>, enable <strong>StructDeck</strong> along with the required Unreal Engine <strong>DataValidation</strong> and <strong>EditorScriptingUtilities</strong> plugins. For the standalone free workflow, enable <strong>StructDeck Lite</strong> instead (zero engine plugin dependencies).</li>
+        <li>Restart Unreal Editor and build the project modules if prompted.</li>
+        </ol>
+        <h3>Declarative UPROPERTY metadata (Paid StructDeck)</h3>
+        <p>Add metadata keys to any reflected <code>UPROPERTY</code> in your <code>UCLASS</code> or <code>USTRUCT</code>:</p>
+        <p>| Metadata key | Example | Behavior |</p>
+        <p>| --- | --- | --- |</p>
+        <p>| <code>ShowIf</code> | <code>meta = (ShowIf = "bIsWeapon &amp;&amp; AttackPower &gt;= 10")</code> | Shows the property only when the expression evaluates true. |</p>
+        <p>| <code>HideIf</code> | <code>meta = (HideIf = "Mode == Passive")</code> | Collapses the property when the expression evaluates true. |</p>
+        <p>| <code>BoxGroup</code> | <code>meta = (BoxGroup = "Combat/Core")</code> | Groups properties under a collapsible Details group. |</p>
+        <p>| <code>TabGroup</code> | <code>meta = (TabGroup = "Stats|Offense")</code> | Organizes properties behind a Slate tab bar inside the category. |</p>
+        <p>| <code>ValidateInput</code> | <code>meta = (ValidateInput = "ValidateItemCode")</code> | Calls a <code>UFUNCTION</code> (<code>bool Fn(FString&amp; OutMsg)</code>) or evaluates an expression and displays inline warnings. |</p>
+        <p>| <code>TableList</code> | <code>meta = (TableList = "StatId,BaseValue")</code> | Renders an array of structs as a compact multi-column inline table. |</p>
+        <p>| <code>MinMaxSlider</code> | <code>meta = (MinMaxSlider = "0.0..100.0")</code> | Attaches a bounded range slider widget. |</p>
+        <p>| <code>InlineAsset</code> | <code>meta = (InlineAsset = "true")</code> | Enables inline sub-object expansion. |</p>
+        <p><code>FStructDeckEditorModule</code> automatically detects reflected classes carrying StructDeck metadata at startup and binds <code>FStructDeckDetailsCustomization</code>. You can also call <code>RegisterClassLayout(TargetClass)</code> manually for dynamically loaded classes.</p>
+        <h3>Multi-asset Slate Spreadsheet (<code>SStructDeckSpreadsheetBrowser</code>)</h3>
+        <ol>
+        <li>Open <strong>Tools → StructDeck Spreadsheet</strong>.</li>
+        <li>Enter a mounted content path (for example <code>/Game/Data</code>) and optional class filter (for example <code>DataAsset</code>), then click <strong>Load Assets</strong>.</li>
+        <li>Edit cell values inline. Every edit wraps an <code>FScopedTransaction</code>, marks the asset dirty via <code>Modify()</code>, and notifies <code>PostEditChangeProperty</code>, supporting full Undo/Redo (<code>Ctrl+Z</code> / <code>Ctrl+Y</code>).</li>
+        <li>Click <strong>Export CSV</strong> or <strong>Export JSON</strong> to write a deterministic snapshot (<code>Saved/StructDeck/Spreadsheet.csv</code> or <code>.json</code>), edit values externally, and click <strong>Import CSV</strong> or <strong>Import JSON</strong> to apply changes back inside a single undoable transaction.</li>
+        <li>Click <strong>Validate</strong> to evaluate <code>ValidateInput</code> directives and <code>UStructDeckSchemaRuleAsset</code> rules across all loaded assets.</li>
+        </ol>
+        <h3>Asset Validation &amp; Unattended CI Commandlet</h3>
+        <ul>
+        <li><strong>In-Editor DataValidation</strong>: <code>UStructDeckPropertyValidator</code> derives from <code>UEditorValidatorBase</code>. Configure default schema rule assets in <strong>Edit → Project Settings → Plugins → StructDeck</strong> (<code>UStructDeckSettings</code>), then run <strong>Validate Assets</strong> in the Content Browser.</li>
+        <li><strong>Unattended CI</strong>: Run <code>UStructDeckValidateCommandlet</code> from the command line:</li>
+        </ul>
+        <p>~~~bat</p>
+        <p>UnrealEditor-Cmd.exe "D:\Projects\MyGame\MyGame.uproject" -run=StructDeckValidate -unattended ^</p>
+        <p>-ContentPath=/Game/Data -Rules=/Game/QA/ItemRules.ItemRules -Report="Saved/StructDeck/ValidationReport.json" -Strict</p>
+        <p>~~~</p>
+        <p>| Flag | Purpose |</p>
+        <p>| --- | --- |</p>
+        <p>| <code>-ContentPath=</code> | Mounted content path to scan recursively. Defaults to <code>DefaultSpreadsheetContentPath</code> (<code>/Game</code>). |</p>
+        <p>| <code>-Rules=</code> | Optional <code>UStructDeckSchemaRuleAsset</code> object path. Omit to use <code>DefaultSchemaRules</code> from Project Settings. |</p>
+        <p>| <code>-Report=</code> | Output JSON report path written atomically. Defaults to <code>Saved/StructDeck/ValidationReport.json</code>. |</p>
+        <p>| <code>-ExportCsv=</code> | Optional CSV snapshot export path after loading assets. |</p>
+        <p>| <code>-ImportCsv=</code> | Optional CSV file to apply to matching loaded assets before running validation. |</p>
+        <p>| <code>-Strict</code> | Treats warnings as validation failures (exit code <code>1</code>). |</p>
+        <p>Exit codes: <code>0</code> when all assets pass, <code>1</code> when one or more validation errors occur, and <code>2</code> on invalid parameters, missing rule assets, or an empty content scope.</p>
+        <h3>Standalone StructDeck Lite workflow</h3>
+        <p>StructDeck Lite is a standalone Editor-only plugin with zero required engine plugins:</p>
+        <ol>
+        <li>Enable <strong>StructDeck Lite</strong> in <strong>Edit → Plugins</strong>.</li>
+        <li>Annotate properties with <code>ShowIf</code>, <code>HideIf</code>, <code>BoxGroup</code>, or <code>MinMaxSlider</code> metadata keys, or create a <code>UStructDeckLiteSampleAsset</code> in the Content Browser to preview conditional visibility and range sliders immediately.</li>
+        <li><code>FStructDeckLiteDetailsCustomization</code> binds automatically to any reflected class carrying Lite metadata keys.</li>
+        </ol>
+        <p><a href="mailto:support@tiercel.com.au">Support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UStructDeckSchemaRuleAsset</code></td><td><code>FString TargetClassPath</code></td></tr>
+          <tr><td><code>UStructDeckSchemaRuleAsset</code></td><td><code>bool bIncludeSubclasses = true</code></td></tr>
+          <tr><td><code>UStructDeckSchemaRuleAsset</code></td><td><code>bool bFailOnWarning = false</code></td></tr>
+          <tr><td><code>UStructDeckSchemaRuleAsset</code></td><td><code>TArray&lt;FStructDeckValidationRule&gt; Rules</code></td></tr>
+          <tr><td><code>UStructDeckSettings</code></td><td><code>bool bEnableDetailsMetadataCustomization = true</code></td></tr>
+          <tr><td><code>UStructDeckSettings</code></td><td><code>bool bEnableTableListInlineEditing = true</code></td></tr>
+          <tr><td><code>UStructDeckSettings</code></td><td><code>FString DefaultSpreadsheetContentPath = TEXT(&quot;/Game&quot;)</code></td></tr>
+          <tr><td><code>UStructDeckSettings</code></td><td><code>TArray&lt;TSoftObjectPtr&lt;UStructDeckSchemaRuleAsset&gt;&gt; DefaultSchemaRules</code></td></tr>
+          <tr><td><code>UStructDeckSettings</code></td><td><code>bool bRunValidateInputInDataValidation = true</code></td></tr>
+          <tr><td><code>UStructDeckSettings</code></td><td><code>bool bTreatWarningsAsErrorsInCI = false</code></td></tr>
+          <tr><td><code>UStructDeckSettings</code></td><td><code>FString DefaultReportPath = TEXT(&quot;Saved/StructDeck/ValidationReport.json&quot;)</code></td></tr>
+          <tr><td><code>FStructDeckConditionClause</code></td><td><code>FString PropertyName</code></td></tr>
+          <tr><td><code>FStructDeckConditionClause</code></td><td><code>EStructDeckConditionOp Operator = EStructDeckConditionOp::IsTrue</code></td></tr>
+          <tr><td><code>FStructDeckConditionClause</code></td><td><code>FString ExpectedValue</code></td></tr>
+          <tr><td><code>FStructDeckConditionExpression</code></td><td><code>FString RawExpression</code></td></tr>
+          <tr><td><code>FStructDeckConditionExpression</code></td><td><code>bool bCombineWithOr = false</code></td></tr>
+          <tr><td><code>FStructDeckConditionExpression</code></td><td><code>TArray&lt;FStructDeckConditionClause&gt; Clauses</code></td></tr>
+          <tr><td><code>FStructDeckConditionExpression</code></td><td><code>bool bValid = false</code></td></tr>
+          <tr><td><code>FStructDeckConditionExpression</code></td><td><code>FString ParseError</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>FName PropertyName</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>FString ShowIfExpression</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>FString HideIfExpression</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>FString BoxGroup</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>FString TabGroupName</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>FString TabName</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>FString ValidateInputSpec</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>bool bTableList = false</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>TArray&lt;FString&gt; TableListColumns</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>bool bInlineAsset = false</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>bool bHasMinMaxSlider = false</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>FString SliderSpec</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>bool bHasClampMin = false</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>double ClampMin = 0.0</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>bool bHasClampMax = false</code></td></tr>
+          <tr><td><code>FStructDeckPropertyMetadata</code></td><td><code>double ClampMax = 0.0</code></td></tr>
+          <tr><td><code>FStructDeckValidationRule</code></td><td><code>FName RuleId</code></td></tr>
+          <tr><td><code>FStructDeckValidationRule</code></td><td><code>FString PropertyName</code></td></tr>
+          <tr><td><code>FStructDeckValidationRule</code></td><td><code>EStructDeckConditionOp Operator = EStructDeckConditionOp::IsNotEmpty</code></td></tr>
+          <tr><td><code>FStructDeckValidationRule</code></td><td><code>FString ExpectedValue</code></td></tr>
+          <tr><td><code>FStructDeckValidationRule</code></td><td><code>bool bEnforceNumericRange = false</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
@@ -73,7 +175,9 @@
         <table>
           <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Verified (Win64)</td></tr>
+            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
+            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
             <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
             <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
             <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>

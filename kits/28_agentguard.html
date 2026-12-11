@@ -16,6 +16,7 @@
       <p>Folder Allowlist Policy, Blast-Radius Guards, Audit Log & Actor Checkpoints (UE 5.9 Editor)</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#api">C++ API overview</a>
@@ -29,6 +30,20 @@
         <ol>
           <li>Copy <code>AgentGuard</code> (or <code>AgentGuardLite</code>) into <code>Plugins/</code> in your UE 5.9 project and rebuild.</li><li>Configure read/write folder allowlists and blast-radius limits under <strong>Project Settings &rarr; AgentGuard Policy</strong>.</li><li>Invoke <code>UAgentGuardToolLibrary</code> preflight checks, save/restore actor states via <code>UAgentGuardCheckpointSubsystem</code>, and record operations with <code>UAgentGuardAuditLog</code>.</li>
         </ol>
+      </section>
+      
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <ol><li>Copy <code>AgentGuard</code> (or <code>AgentGuardLite</code>) into your UE 5.9.0 project's <code>Plugins/</code> folder and build Win64 Editor modules.</li><li>Open <strong>Edit &rarr; Project Settings &rarr; Plugins &rarr; AgentGuard Policy</strong> (<code>UAgentGuardPolicySettings</code>) and configure <code>AllowedReadPaths</code>, <code>AllowedWritePaths</code>, <code>ProtectedPrefixes</code>, <code>bStrictDryRun</code>, and <code>MaxBlastRadiusCount</code>.</li><li>Before executing batch Editor utilities or Python scripts, run <code>UAgentGuardToolLibrary::ValidateReadPaths</code> / <code>ValidateWritePaths</code> / <code>CheckBlastRadius</code> and preview changes via <code>DryRunPreviewAction</code>.</li><li>Use <code>UAgentGuardCheckpointSubsystem::SaveCheckpoint</code> before modifying level actors so <code>RestoreCheckpoint</code> can revert transforms, labels, and visibility cleanly, and audit actions via <code>UAgentGuardAuditLog</code>.</li></ol>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>UAgentGuardPolicySettings</code></td><td><code>TArray&lt;FString&gt; ReadAllowlist</code></td></tr>
+          <tr><td><code>UAgentGuardPolicySettings</code></td><td><code>TArray&lt;FString&gt; WriteAllowlist</code></td></tr>
+          <tr><td><code>UAgentGuardPolicySettings</code></td><td><code>TArray&lt;FString&gt; ProtectedAssetRegexes</code></td></tr>
+          <tr><td><code>UAgentGuardPolicySettings</code></td><td><code>int32 MaxAssetsPerAction = 20</code></td></tr>
+          <tr><td><code>UAgentGuardPolicySettings</code></td><td><code>bool bStrictDryRun = true</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>

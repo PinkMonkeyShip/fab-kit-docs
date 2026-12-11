@@ -16,6 +16,7 @@
       <p>Substrate Atlas | Material Migration Audit</p>
       <nav aria-label="On this page">
         <a href="#quickstart">Quickstart</a>
+        <a href="#guide">Step-by-step guide</a>
         <a href="#contents">Contents and pricing</a>
         <a href="#details">Technical details</a>
         <a href="#compatibility">Compatibility</a>
@@ -38,6 +39,85 @@
             <figcaption>SubstrateAtlas 3D preview</figcaption>
           </figure>
         </template>
+      </section>
+      <section id="guide">
+        <h2>Step-by-step setup &amp; usage guide</h2>
+        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
+        <p>Run a read-only preflight on an existing Unreal Engine material library before enabling Substrate. Use SubstrateAtlas for a project-wide review or SubstrateAtlasLite to inspect a single material from Blueprint.</p>
+        <h3>Install</h3>
+        <ol>
+        <li>On Windows Win64, install the build for your Unreal Engine minor version. For a source installation, place the edition's plugin folder in the project's Plugins folder and build the project for that engine.</li>
+        <li>Enable SubstrateAtlas or SubstrateAtlasLite from <strong>Edit → Plugins</strong>, then restart the editor. SubstrateAtlas enables the DataValidation engine plugin for editor targets. SubstrateAtlasLite has zero enabled engine plugin dependencies and can be installed on its own.</li>
+        <li>Open the project with its existing renderer configuration. The preflight reads the available settings from the running engine.</li>
+        </ol>
+        <p>Source targets UE 5.6–5.8, with a canonical UE 5.8.0 Win64 descriptor. On UE 5.6, the full edition offers discovery and diagnostic output where public data is available. Graph coverage on UE 5.7 and 5.8 depends on what each branch exposes. Cooked builds can expose fewer material facts to Lite than the editor.</p>
+        <h3>Run a project preflight in SubstrateAtlas</h3>
+        <ol>
+        <li>Under <strong>Edit → Project Settings → Plugins → Substrate Atlas</strong>, choose the material library scan roots. Use mounted package paths such as <code>/Game/Materials</code>. Start with the folders that contain the materials and functions you intend to migrate.</li>
+        <li>Open <strong>Window → Substrate Atlas</strong>, choose a profile or <strong>Project defaults</strong>, and select <strong>Scan</strong>. Review severity and coverage together. An unavailable fact is a gap in the audit and needs follow-up when it affects your decision.</li>
+        <li>Select a finding to read its rule, summary and confidence. Use <strong>Navigate to Asset</strong> to open the affected material. Select <strong>Export Dry-Run JSON/CSV</strong> to inspect the evidence and dependency edges, including instance parents and shared function references.</li>
+        <li>Choose a target profile with <strong>Compare with</strong> and scan again to evaluate both profiles from the same set of material facts. A SubstrateAtlas profile is a data asset that specifies target settings and rule severity. Check the totals and the newly flagged and resolved asset counts before changing the actual project settings.</li>
+        <li>For a reviewed exception, select the finding, enter an <strong>Exception rationale</strong>, and choose <strong>Record Exception Note</strong>. This writes the rationale to project editor config against the rule ID and soft object path. Keep the rationale specific enough for another artist to understand the decision.</li>
+        </ol>
+        <h3>Export an automated dry-run report</h3>
+        <p>Use the full edition's commandlet with the editor command-line executable. Run it in a project with SubstrateAtlas enabled and the intended scan configuration saved.</p>
+        <pre><code>
+        UnrealEditor-Cmd.exe &quot;C:\Projects\MyProject\MyProject.uproject&quot; -run=SubstrateAtlasAudit -Root=/Game/Materials
+        </code></pre>
+        <p>Omit <code>-Root</code> to use the configured scan roots, or supply a comma-separated list. Use <code>-Profile</code> and <code>-CompareProfile</code> with the package paths of profile data assets to compare them over the same scan. The default output is <code>SubstrateAtlas.json</code> and <code>SubstrateAtlas.csv</code> in <code>Saved/SubstrateAtlas</code>. Use <code>-OutJson</code> and <code>-OutCsv</code> to specify report paths. If you request just one format, the commandlet writes only that format.</p>
+        <p>Check the log and review the manifest's risk counts, unknown counts and asset review queue. The commandlet returns <code>0</code> on success, <code>1</code> on invalid inputs or a report write failure, and <code>2</code> when <code>-FailOnBlockers</code> is set and either profile reports a blocker. Report writes use atomic file replacement. The preflight leaves material assets, project settings and package dirty flags untouched. Schedule shader compilation and visual comparison separately from the audit verdict.</p>
+        <h3>Inspect one material in SubstrateAtlasLite</h3>
+        <ol>
+        <li>In a Blueprint, create a material interface reference and assign a material or instance from your project. For a level example, assign the reference on your own Blueprint actor in a clean map.</li>
+        <li>Pass the reference to <strong>Inspect Single Material</strong> on USubstrateAtlasLiteLibrary. Read the returned report and inspect the parent chain for a supported material instance.</li>
+        <li>Read <strong>Project Flags</strong> on the material report, or call <strong>Query Project Substrate Flags</strong> for a standalone flags result. Preserve the availability state in your display. An unavailable flag can mean the running branch does not expose it.</li>
+        <li>Pass the material report to <strong>Format Lite Preflight Summary</strong> and display the returned text in your own widget or debug output. If a material or parent could not be resolved, show its unavailable state and check the supplied reference in the editor.</li>
+        </ol>
+        <p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/13_substrateatlas.html">Online documentation</a> · <a href="mailto:support@tiercel.com.au">Tiercel Studio support</a></p>
+        <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+        <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>USubstrateAtlasProfile</code></td><td><code>FString ProfileName</code></td></tr>
+          <tr><td><code>USubstrateAtlasProfile</code></td><td><code>FString TargetEngineBranch</code></td></tr>
+          <tr><td><code>USubstrateAtlasProfile</code></td><td><code>bool bRequireSubstrateEnabled = false</code></td></tr>
+          <tr><td><code>USubstrateAtlasProfile</code></td><td><code>bool bFlagLegacyShadingModels = true</code></td></tr>
+          <tr><td><code>USubstrateAtlasProfile</code></td><td><code>bool bFlagBlendModeNeedsReview = true</code></td></tr>
+          <tr><td><code>USubstrateAtlasProfile</code></td><td><code>int32 MaxTextureSamplersPerMaterial = 16</code></td></tr>
+          <tr><td><code>USubstrateAtlasProfile</code></td><td><code>int32 MaxStaticSwitchBranches = 8</code></td></tr>
+          <tr><td><code>USubstrateAtlasProfile</code></td><td><code>TMap&lt;FName, ESubstrateAtlasRuleSeverity&gt; RuleOverrides</code></td></tr>
+          <tr><td><code>USubstrateAtlasSettings</code></td><td><code>TArray&lt;FString&gt; DefaultScanRoots</code></td></tr>
+          <tr><td><code>USubstrateAtlasSettings</code></td><td><code>TArray&lt;FSubstrateAtlasRuleSpec&gt; RuleCatalog</code></td></tr>
+          <tr><td><code>USubstrateAtlasSettings</code></td><td><code>TArray&lt;FSubstrateAtlasExceptionRecord&gt; Exceptions</code></td></tr>
+          <tr><td><code>USubstrateAtlasSettings</code></td><td><code>int32 DefaultSamplerBudget = 16</code></td></tr>
+          <tr><td><code>USubstrateAtlasSettings</code></td><td><code>int32 DefaultBranchComplexityBudget = 8</code></td></tr>
+          <tr><td><code>USubstrateAtlasSettings</code></td><td><code>FDirectoryPath OutputReportDirectory</code></td></tr>
+          <tr><td><code>FSubstrateAtlasDependencyEdge</code></td><td><code>FString SourceAsset</code></td></tr>
+          <tr><td><code>FSubstrateAtlasDependencyEdge</code></td><td><code>FString TargetAsset</code></td></tr>
+          <tr><td><code>FSubstrateAtlasDependencyEdge</code></td><td><code>FName EdgeKind</code></td></tr>
+          <tr><td><code>FSubstrateAtlasDependencyEdge</code></td><td><code>bool bMissingTarget = false</code></td></tr>
+          <tr><td><code>FSubstrateAtlasDependencyEdge</code></td><td><code>bool bCreatesCycle = false</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>FName RuleId</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>FString AssetPath</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>FString AssetClass</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>ESubstrateAtlasRuleSeverity Severity = ESubstrateAtlasRuleSeverity::Info</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>ESubstrateAtlasFindingConfidence Confidence = ESubstrateAtlasFindingConfidence::Verified</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>FString Summary</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>FString RemediationHint</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>TArray&lt;FString&gt; EvidenceNodes</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>bool bOverriddenByException = false</code></td></tr>
+          <tr><td><code>FSubstrateAtlasAssetFinding</code></td><td><code>FString ExceptionRationale</code></td></tr>
+          <tr><td><code>FSubstrateAtlasRuleSpec</code></td><td><code>FName RuleId</code></td></tr>
+          <tr><td><code>FSubstrateAtlasRuleSpec</code></td><td><code>FString DisplayName</code></td></tr>
+          <tr><td><code>FSubstrateAtlasRuleSpec</code></td><td><code>ESubstrateAtlasRuleSeverity DefaultSeverity = ESubstrateAtlasRuleSeverity::Warning</code></td></tr>
+          <tr><td><code>FSubstrateAtlasRuleSpec</code></td><td><code>bool bEnabled = true</code></td></tr>
+          <tr><td><code>FSubstrateAtlasRuleSpec</code></td><td><code>int32 MaxSamplerThreshold = 0</code></td></tr>
+          <tr><td><code>FSubstrateAtlasRuleSpec</code></td><td><code>int32 MaxComplexityScore = 0</code></td></tr>
+          <tr><td><code>FSubstrateAtlasExceptionRecord</code></td><td><code>FName RuleId</code></td></tr>
+          <tr><td><code>FSubstrateAtlasExceptionRecord</code></td><td><code>FString AssetPath</code></td></tr>
+          <tr><td><code>FSubstrateAtlasExceptionRecord</code></td><td><code>FString Rationale</code></td></tr>
+          <tr><td><code>FSubstrateAtlasExceptionRecord</code></td><td><code>FString Reviewer</code></td></tr>
+          <tr><td><code>FSubstrateAtlasProjectSnapshot</code></td><td><code>FString EngineVersionString</code></td></tr>
+        </tbody></table>
       </section>
       <section id="contents">
         <h2>Contents and pricing</h2>
