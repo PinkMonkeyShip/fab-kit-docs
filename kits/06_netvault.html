@@ -1,17 +1,100 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NetVault | Tiercel Studio documentation</title>
-<link rel="stylesheet" href="../styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unreal Engine 5.8 documentation for NetVault (client-predicted spatial inventory, trading, and SHA-256 save subsystem) and NetVault Lite (replicated interaction and stash container).">
+  <title>NetVault & NetVault Lite — Client-Predicted Inventory & Replicated Interaction | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    pre { background: #162e3f; color: #f4f8fa; padding: 1rem; border-radius: .35rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+    .callout { border-left: .25rem solid #145868; background: #e8f2f5; padding: 1rem 1.15rem; margin-block: 1rem; }
+    .callout strong { color: #162e3f; }
+    .badge { display: inline-block; background: #162e3f; color: #fff; padding: .15rem .55rem; border-radius: .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; margin-right: .4rem; }
+    .badge-accent { background: #ad4e22; }
+  </style>
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="shell">Tiercel Studio documentation</div></header>
-<main class="shell" id="main"><header class="kit-heading"><h1>NetVault</h1><p>Networked spatial inventory tools for Unreal Engine.</p><nav aria-label="On this page"><a href="#quickstart">Quickstart</a> <a href="#contents">Contents</a> <a href="#details">Details</a> <a href="#compatibility">Compatibility</a> <a href="#lite">Lite</a> <a href="#changelog">Changelog</a> <a href="#faq">FAQ</a></nav></header><div class="kit-content">
-<section id="quickstart"><h2>Quickstart</h2><ol><li>Install and enable the plugin and its required dependencies, then restart the editor.</li><li>Open <code>L_NV_Playground</code> for a 60-second introduction; add an inventory component and configure item definitions for your project.</li><li>Run the pre-flight audit and <code>FabKits.NetVault.*</code> automation tests. Test multiplayer, saves and input in your target configuration.</li></ol><template id="mesh-preview-slot"><figure class="preview"><model-viewer camera-controls touch-action="pan-y" alt="NetVault 3D asset preview"></model-viewer><figcaption>NetVault 3D preview</figcaption></figure></template></section>
-<section id="contents"><h2>Contents and pricing</h2><p>NetVault includes runtime inventory and core modules, editor tooling and an optional Gameplay Ability System bridge. Personal: $79.99 (launch $59.99); Professional: $249.99. NetVaultLite is free ($0).</p></section>
-<section id="details"><h2>Technical details</h2><ul><li>Client-predicted spatial grid designed for 150 ms latency uses <code>FFastArraySerializer</code> and server rollback with <code>FNetVaultTransactionId</code>.</li><li>Lyra-style <code>UNetVaultItemFragment</code> types: Equippable, Stackable, Durability, NestedContainer with cycle guard, CraftingRecipe, WeaponAttachments and DecayTimer.</li><li>Two-phase atomic anti-dupe <code>UNetVaultLedgerSubsystem</code>, <code>UNetVaultTradeSession</code>, <code>UNetVaultVendorComponent</code> and seeded <code>UNetVaultLootTable</code>.</li><li>Versioned SHA-256 asynchronous <code>UNetVaultSaveSubsystem</code> with v1 to v2 migration.</li><li>CommonUI/gamepad <code>UNetVaultSpatialGridWidget</code>, optional <code>NetVaultGAS</code>, editor <code>UNetVaultPreFlightAudit</code>, playground and C++ automation tests.</li></ul><p>Validate authority rules, latency, save migration and integrations in your own project. Keep backup copies of representative saves when testing migration.</p></section>
-<section id="compatibility"><h2>Compatibility</h2><p>Targets Unreal Engine 5.6–5.8; the full plugin descriptor specifies <code>EngineVersion: 5.8.0</code>. CommonUI and Gameplay Abilities are required for their respective integrations. Verify your engine version and target platforms before shipping.</p></section>
-<section id="lite"><h2>NetVaultLite</h2><p>The separate free plugin provides an interaction component, container actor and settings as a starting point. Full NetVault features are not implied to be part of Lite.</p></section>
-<section id="changelog"><h2>Changelog</h2><p>Initial documentation.</p></section>
-<section id="faq"><h2>FAQ</h2><h3>Is GAS required?</h3><p>The NetVaultGAS bridge is optional; its integration requires Gameplay Abilities.</p><h3>Where can I get help?</h3><p>Contact <code>support@tiercel.com.au</code>. Documentation: <code>https://pinkmonkeyship.github.io/fab-kit-docs/kits/06_netvault.html</code>.</p></section>
-</div></main><footer class="review"><p>Tiercel Studio · <code>support@tiercel.com.au</code></p></footer></body></html>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a> &middot; Unreal Engine 5.8 Official Docs</div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <p><span class="badge">UNREAL ENGINE 5.8</span><span class="badge badge-accent">WIN64 CODE PLUGIN</span></p>
+      <h1>NetVault &amp; NetVault Lite</h1>
+      <p>Server-authoritative spatial inventory, atomic anti-dupe trading, and replicated stash interaction for Unreal Engine 5.8.</p>
+      <nav aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#quickstart-full">NetVault Full Setup</a>
+        <a href="#quickstart-lite">NetVault Lite Setup (Free)</a>
+        <a href="#inventory">Exact Asset &amp; Class Inventory</a>
+        <a href="#compatibility">Compatibility &amp; Specs</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      
+      <section id="overview">
+        <h2>Overview</h2>
+        <p><strong>NetVault</strong> is a multiplayer inventory, loot, trade, and versioned save framework engineered for <strong>Unreal Engine 5.8</strong>. It combines client-side responsiveness at 150 ms+ latency with strict server authority via <code>FFastArraySerializer</code>, transaction IDs (<code>FNetVaultTransactionId</code>), Lyra-style item fragments, an atomic two-phase anti-dupe trade ledger, and async SHA-256 save serialization.</p>
+        <p><strong>NetVault Lite</strong> is the free standalone starter plugin containing the replicated player interaction component, replicated slot container actor, sample tactical stash crate (<code>SM_NV_Supply_Crate</code> + <code>BP_NVL_StashBox</code>), and interactive demo level <code>L_NVL_Playground</code>.</p>
+      </section>
+
+      <section id="quickstart-full">
+        <h2>NetVault Full — UE 5.8 Quickstart</h2>
+        <ol>
+          <li><strong>Enable Plugins:</strong> Enable <strong>NetVault</strong> (plus optional <code>CommonUI</code> / <code>GameplayAbilities</code> if using the HUD or <code>NetVaultGAS</code> modules) in <strong>Edit &rarr; Plugins</strong> and restart UE 5.8.</li>
+          <li><strong>Open Demo Map:</strong> Launch <code>L_NV_Playground</code> and enter Play In Editor (Listen Server + Client) to inspect replicated spatial grid pickups, container looting, and player-to-player trade handshakes.</li>
+          <li><strong>Configure Items:</strong> Create <code>UNetVaultItemDefinition</code> DataAssets and compose modular fragments: Stackable, Equippable, Durability, NestedContainer (with cycle guard), CraftingRecipe, WeaponAttachments, and DecayTimer.</li>
+          <li><strong>Validate Authority &amp; Saves:</strong> Run <code>UNetVaultPreFlightAudit</code> and the automated C++ test suite (<code>FabKits.NetVault.*</code>) inside Session Frontend.</li>
+        </ol>
+      </section>
+
+      <section id="quickstart-lite">
+        <h2>NetVault Lite — Step-by-Step Setup (Free Starter)</h2>
+        <p>What is included in <code>NetVaultLite</code>: <strong>3 C++ classes</strong> (<code>UNetVaultLiteInteractionComponent</code>, <code>ANetVaultLiteContainerActor</code>, <code>UNetVaultLiteSettings</code>) and <strong>8 Unreal assets</strong>: <code>SM_NV_Supply_Crate</code> (with 3 LODs + collision), <code>BP_NVL_StashBox</code>, <code>L_NVL_Playground</code>, <code>M_NV_OutpostMaster</code>, <code>MI_NV_CrateTactical</code>, and 3 PBR texture maps (<code>T_NV_CrateTactical_D</code>, <code>_N</code>, <code>_ORM</code>).</p>
+        <ol>
+          <li><strong>Enable Plugin:</strong> Copy <code>NetVaultLite/</code> to <code>Plugins/NetVaultLite/</code> and enable it in UE 5.8 <strong>Edit &rarr; Plugins</strong>.</li>
+          <li><strong>Test Playground Immediately:</strong> Open <code>/NetVaultLite/Content/Maps/L_NVL_Playground</code>, which showcases two <code>BP_NVL_StashBox</code> tactical supply crates built on <code>SM_NV_Supply_Crate</code>. Press Play with 2 PIE players (Listen Server + Client).</li>
+          <li><strong>Wire Character Interaction:</strong> Add <code>UNetVaultLiteInteractionComponent</code> to your Character or Controller, bind your Interact action to <code>Server_RequestInteract(TargetActor)</code>, and listen to <code>OnInteractionStateChanged</code> for UI prompts.</li>
+          <li><strong>Populate Stash Slots:</strong> Call <code>AddSimpleItem(ItemName, Quantity)</code> or <code>TryTakeSlot(Index, OutSlot)</code> on server authority inside <code>ANetVaultLiteContainerActor</code>.</li>
+        </ol>
+        <pre>// C++ example: server-validated interaction in NetVault Lite
+InteractionComp-&gt;InteractRangeCm = 220.f;
+InteractionComp-&gt;Server_RequestInteract(HitActor);</pre>
+      </section>
+
+      <section id="inventory">
+        <h2>Package Inventory &amp; Mesh Specs (UE 5.8)</h2>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">C++ Classes</th><th scope="col">Assets Included</th><th scope="col">Static Meshes / LODs / Collision</th></tr></thead>
+          <tbody>
+            <tr><td><strong>NetVault (Full)</strong></td><td>36 Source files</td><td>63 <code>.uasset</code> / <code>.umap</code></td><td>8 demo meshes (simple/convex collision verified)</td></tr>
+            <tr><td><strong>NetVault Lite (Free)</strong></td><td>3 C++ classes</td><td>8 <code>.uasset</code> / <code>.umap</code></td><td>1 Static Mesh (<code>SM_NV_Supply_Crate</code>), <strong>3 LODs</strong>, <strong>Simple Collision</strong> verified</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="compatibility">
+        <h2>Compatibility &amp; Technical Specifications</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.8 (<code>EngineVersion: "5.8.0"</code>)</td></tr>
+            <tr><th scope="row">Platform / Replication</th><td>Win64 (<code>PlatformAllowList: ["Win64"]</code>); Full Server-Authoritative Replication</td></tr>
+            <tr><th scope="row">Materials / Instances (Lite)</th><td><code>M_NV_OutpostMaster</code> + <code>MI_NV_CrateTactical</code></td></tr>
+            <tr><th scope="row">External / Third-Party Deps</th><td>None (Optional UE <code>GameplayAbilities</code> bridge in Full only)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Are any showcase props missing from the NetVault Lite package?</summary><p>No — <code>NetVaultLite</code> includes <code>SM_NV_Supply_Crate</code>, <code>BP_NVL_StashBox</code>, and <code>L_NVL_Playground</code> cleanly in its 8 bundled Unreal assets, and the storefront gallery matches only the included crate assets.</p></details>
+        <details><summary>Does NetVault Lite depend on Gameplay Ability System or CommonUI?</summary><p>No. <code>NetVaultLite</code> compiles with zero engine plugin dependencies beyond Core/Engine/NetCore.</p></details>
+      </section>
+    
+      <footer class="review"><p>If you have used NetVault, an honest Fab review helps other Unreal Engine 5.8 creators evaluate it. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
+    </div>
+  </main>
+</body>
+</html>

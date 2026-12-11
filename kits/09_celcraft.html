@@ -3,40 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Stylized rendering tools for Unreal Engine.">
-  <title>CelCraft | Tiercel Studio documentation</title>
+  <meta name="description" content="Unreal Engine 5.8 documentation for CelCraft and CelCraft Lite: 6 art directions, 24 presets, Substrate and TSR-safe outline post-process, biome blending, and 10 diorama meshes with 3 LODs.">
+  <title>CelCraft & CelCraft Lite — Multi-Style Toon Shaders & TSR-Safe Outlines | Tiercel Studio documentation</title>
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    pre { background: #162e3f; color: #f4f8fa; padding: 1rem; border-radius: .35rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+    .callout { border-left: .25rem solid #145868; background: #e8f2f5; padding: 1rem 1.15rem; margin-block: 1rem; }
+    .callout strong { color: #162e3f; }
+    .badge { display: inline-block; background: #162e3f; color: #fff; padding: .15rem .55rem; border-radius: .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; margin-right: .4rem; }
+    .badge-accent { background: #ad4e22; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a> &middot; Unreal Engine 5.8 Official Docs</div></header>
   <main class="shell" id="main">
     <header class="kit-heading">
-      <h1>CelCraft</h1><p>Stylized rendering toolkit for Unreal Engine</p>
-      <nav aria-label="On this page"><a href="#quickstart">Quickstart</a> <a href="#contents">Contents and pricing</a> <a href="#details">Technical details</a> <a href="#compatibility">Compatibility</a> <a href="#lite">Free Lite</a> <a href="#changelog">Changelog</a> <a href="#faq">FAQ</a></nav>
+      <p><span class="badge">UNREAL ENGINE 5.8</span><span class="badge badge-accent">WIN64 CODE PLUGIN</span></p>
+      <h1>CelCraft &amp; CelCraft Lite</h1>
+      <p>Six switchable stylized art directions, TSR-safe silhouette outlines, and biome style blending built for Unreal Engine 5.8.</p>
+      <nav aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#quickstart">UE 5.8 Quickstart</a>
+        <a href="#styles">Six Art Directions &amp; Stencil Behavior</a>
+        <a href="#inventory">Exact Asset, Mesh &amp; Material Specs</a>
+        <a href="#lite">CelCraft Lite (Free)</a>
+        <a href="#compatibility">Compatibility &amp; Specs</a>
+        <a href="#faq">FAQ</a>
+      </nav>
     </header>
     <div class="kit-content">
-      <section id="quickstart">
-        <h2>Quickstart</h2>
-        <ol>
-          <li>Install CelCraft for your Unreal Engine version.</li>
-          <li>Enable CelCraft and Niagara in Edit → Plugins and restart the editor.</li>
-          <li>Open the playground and explore the style zones and presets.</li>
-        </ol>
-        <template id="mesh-preview-slot">
-          <figure class="preview">
-            <model-viewer camera-controls touch-action="pan-y" alt="CelCraft 3D asset preview"></model-viewer>
-            <figcaption>CelCraft 3D preview</figcaption>
-          </figure>
-        </template>
+      
+      <section id="overview">
+        <h2>Overview</h2>
+        <p><strong>CelCraft</strong> is a stylized post-process, surface shading, and Niagara FX toolkit for <strong>Unreal Engine 5.8</strong>. It pairs six distinct art directions — <strong>AnimeCel</strong>, <strong>GhibliWatercolor</strong>, <strong>ComicHalftone</strong>, <strong>MoebiusInk</strong>, <strong>NoirGraphic</strong>, and <strong>SunvaleCozy</strong> — across 24 curated presets with biome-based volume blending (<code>ACelCraftStyleVolume</code>), per-actor custom stencil overrides, and clean compatibility with Unreal Engine 5.8's <strong>TSR</strong>, <strong>Substrate GBuffer</strong>, and stock <code>r.CustomDepth=1</code> defaults.</p>
       </section>
-      <section id="contents"><h2>Contents and pricing</h2><ul><li>24 presets across six art directions, including the Sunvale companion preset.</li><li>Biome style blending, actor stencil masks and companion surface shaders.</li><li>12 stylized Niagara effects and a 60-second playground.</li></ul><table><thead><tr><th>Edition</th><th>Personal (USD)</th><th>Professional (USD)</th></tr></thead><tbody><tr><th>CelCraft</th><td>$49.99</td><td>$129.99</td></tr><tr><th>CelCraft Lite</th><td colspan="2">Free</td></tr></tbody></table></section>
-      <section id="details"><h2>Technical details</h2><table><tbody><tr><th>Plugin prefix</th><td>CelCraft</td></tr><tr><th>Asset prefix</th><td>CC</td></tr><tr><th>Engine plugin dependency</th><td>Niagara</td></tr><tr><th>Replication</th><td>No</td></tr></tbody></table></section>
-      <section id="compatibility"><h2>Capsule and compatibility</h2><p>Design targets; verify with your project and engine version.</p><table><tbody><tr><th>Unreal Engine</th><td>5.6, 5.7, 5.8</td></tr><tr><th>Capsule radius</th><td>42.0 cm</td></tr><tr><th>Capsule half-height</th><td>96.0 cm</td></tr><tr><th>Maximum step height</th><td>45.0 cm</td></tr><tr><th>Walkable floor angle</th><td>44.77°</td></tr></tbody></table></section>
-      <aside class="lite" id="lite"><h2>Free Lite edition</h2><p>CelCraft Lite includes a TSR-safe outline and two-band toon post-process with two presets. Upgrade for the full toolkit.</p></aside>
-      <section id="changelog"><h2>Changelog</h2><p>Release notes will appear here when a version is published.</p></section>
-      <section id="faq"><h2>FAQ</h2><details><summary>Does CelCraft support multiplayer replication?</summary><p>No.</p></details><details><summary>How can I get support?</summary><p>Contact Tiercel Studio at <code>support@tiercel.com.au</code>.</p></details></section>
-      <footer class="review"><p>If you have used CelCraft, an honest Fab review can help other creators.</p></footer>
+
+      <section id="quickstart">
+        <h2>UE 5.8 Step-by-Step Quickstart</h2>
+        <ol>
+          <li><strong>Enable Plugins:</strong> In Unreal Engine 5.8, go to <strong>Edit &rarr; Plugins</strong>, ensure <strong>CelCraft</strong> (and <strong>Niagara</strong> for stylized VFX particles) are enabled, and restart Editor.</li>
+          <li><strong>Explore the Playground:</strong> Open <code>/CelCraft/Content/Maps/L_CC_Playground</code> and enter Play In Editor (or fly between the authored style cameras). Every preset renders cleanly under stock UE 5.8 defaults (<code>r.CustomDepth=1</code>, <code>r.Substrate=1</code>, <code>r.ScreenPercentage=70</code> or <code>100</code>) with zero custom console edits required.</li>
+          <li><strong>Switch Styles in Blueprint or C++:</strong> Use <code>UCelCraftStyleSubsystem</code> (World Subsystem) to apply any <code>UCelCraftStylePreset</code> dynamically, or place <code>ACelCraftStyleVolume</code> regions in your map for smooth walk-through style transitions.</li>
+          <li><strong>Drop into Your Own Level:</strong> Add a Post Process Volume (Infinite Extent Unbound), assign <code>MI_CC_WorldStyle</code> (which binds to <code>MPC_CC_Style</code> for live subsystem updates) or any authored <code>MI_CC_*</code> preset instance under Rendering Features &rarr; Post Process Materials.</li>
+        </ol>
+        <pre>// C++ example: switch art direction at runtime in UE 5.8
+if (UCelCraftStyleSubsystem* StyleSys = GetWorld()-&gt;GetSubsystem&lt;UCelCraftStyleSubsystem&gt;())
+{
+    StyleSys-&gt;SetActivePreset(TargetStylePreset);
+}</pre>
+      </section>
+
+      <section id="styles">
+        <h2>Six Art Directions &amp; Custom Stencil Setup</h2>
+        <ul>
+          <li><strong>AnimeCel:</strong> Crisp stepped toon lighting, sky passthrough, and clean Sobel edge contours.</li>
+          <li><strong>GhibliWatercolor:</strong> Warm painted foliage/stone palette with soft edge modulation and sunlit wash.</li>
+          <li><strong>ComicHalftone:</strong> Screen-space halftone shadow dots calibrated cleanly to TSR viewport UVs.</li>
+          <li><strong>MoebiusInk:</strong> Fine ink cross-hatching and contour linework tuned for clean readability.</li>
+          <li><strong>NoirGraphic:</strong> High-contrast monochrome comic graphic shading with sharp ink silhouettes.</li>
+          <li><strong>SunvaleCozy:</strong> Warm storybook pastel shading tuned for stylized environments (includes <code>ACelCraftSunvalePresetTrigger</code>).</li>
+        </ul>
+        <div class="callout">
+          <strong>Stock CustomDepth vs. Stencil Masking (<code>r.CustomDepth</code>):</strong> By default in Unreal Engine 5.8, <code>r.CustomDepth=1</code> enables depth-only CustomDepth without a cleared CustomStencil plane. CelCraft's post-process graph automatically gates stencil reads on <code>r.CustomDepth == 3</code> and passes sky pixels through untouched, preventing any stencil garbage or pixelated edge blocks out of the box. To enable per-actor stencil style masking with <code>UCelCraftActorComponent</code>, set <strong>Project Settings &rarr; Engine &rarr; Rendering &rarr; Custom Depth-Stencil Pass</strong> to <strong>Enabled with Stencil</strong> (<code>r.CustomDepth=3</code>).
+        </div>
+      </section>
+
+      <section id="inventory">
+        <h2>Exact Asset, Mesh &amp; Material Inventory (UE 5.8)</h2>
+        <table>
+          <thead><tr><th scope="col">Metric</th><th scope="col">CelCraft (Full)</th><th scope="col">CelCraft Lite (Free)</th></tr></thead>
+          <tbody>
+            <tr><td>C++ Classes</td><td>11 C++ classes (<code>CelCraft</code>, <code>CelCraftCore</code>, <code>CelCraftShaders</code>, <code>CelCraftEditor</code>)</td><td>2 C++ modules (<code>CelCraftLite</code>, <code>CelCraftLiteCore</code>)</td></tr>
+            <tr><td>Total Unreal Assets</td><td>133 <code>.uasset</code> / <code>.umap</code> files</td><td>5 <code>.uasset</code> files (Materials + Playground)</td></tr>
+            <tr><td>Materials / Instances</td><td>20 Master Materials + 35 Material Instances (<code>MI_CC_WorldStyle</code> + 24 style presets + diorama MIs)</td><td>1 Master Material + 2 Material Instances (Daylight &amp; CrispInk)</td></tr>
+            <tr><td>Static Meshes</td><td>10 diorama meshes (<code>SM_CC_Cottage</code>, <code>SM_CC_KnightStatue</code>, <code>SM_CC_HillsideIsland</code>, etc.)</td><td>0 Static Meshes</td></tr>
+            <tr><td>LODs &amp; Collision</td><td><strong>3 LODs</strong> per mesh + <strong>Simple Collision</strong> verified on all 10 meshes</td><td>N/A</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="lite" id="lite">
+        <h2>CelCraft Lite — Free TSR-Safe Outline &amp; 2-Band Toon</h2>
+        <p><code>CelCraftLite</code> provides two clean presets (<strong>Daylight</strong> and <strong>CrispInk</strong>) using viewport-clamped scene UV sampling compatible with both 70% TSR and 100% native resolution in Unreal Engine 5.8.</p>
+      </aside>
+
+      <section id="compatibility">
+        <h2>Compatibility &amp; Technical Specifications</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.8 (<code>EngineVersion: "5.8.0"</code>)</td></tr>
+            <tr><th scope="row">Renderer Defaults</th><td>Verified under UE 5.8 D3D12 SM6, TSR (<code>r.ScreenPercentage=70 &amp; 100</code>), <code>r.CustomDepth=1</code>, and <code>r.Substrate=1</code></td></tr>
+            <tr><th scope="row">Target Platform / Replication</th><td>Win64 (<code>PlatformAllowList: ["Win64"]</code>); Client rendering / Non-replicated</td></tr>
+            <tr><th scope="row">External / Third-Party Deps</th><td>None (Optional UE <code>Niagara</code> for demo FX)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Do I need to disable TSR or Substrate in Unreal Engine 5.8?</summary><p>No. CelCraft is engineered to run out of the box with UE 5.8 TSR enabled and Substrate's default GBuffer configuration.</p></details>
+        <details><summary>How do I assign presets without modifying runtime MPC values?</summary><p>Use the individual authored preset instances (e.g. <code>MI_CC_AnimeCel</code>) on dedicated camera post-process blends, or assign <code>MI_CC_WorldStyle</code> when driving live transitions through <code>UCelCraftStyleSubsystem</code> and <code>ACelCraftStyleVolume</code>.</p></details>
+      </section>
+    
+      <footer class="review"><p>If you have used CelCraft, an honest Fab review helps other Unreal Engine 5.8 creators evaluate it. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
     </div>
   </main>
 </body>

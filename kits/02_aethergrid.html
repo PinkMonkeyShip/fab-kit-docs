@@ -3,103 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Replicated power and airlock systems with 24 modular Nanite meshes in the Full Kit.">
-  <title>Replicated Facility Systems Framework &amp; Modular Sci-Fi Kit | AetherGrid | Tiercel Studio documentation</title>
+  <meta name="description" content="Complete Unreal Engine 5.8 documentation for AetherGrid (C++ Replicated Facility Framework) and AetherGrid Airlock Lite (Replicated Sliding Bulkhead Door Actor).">
+  <title>AetherGrid & AetherGrid Airlock Lite — Replicated Facility Systems | Tiercel Studio documentation</title>
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    pre { background: #162e3f; color: #f4f8fa; padding: 1rem; border-radius: .35rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+    .callout { border-left: .25rem solid #145868; background: #e8f2f5; padding: 1rem 1.15rem; margin-block: 1rem; }
+    .callout strong { color: #162e3f; }
+    .badge { display: inline-block; background: #162e3f; color: #fff; padding: .15rem .55rem; border-radius: .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; margin-right: .4rem; }
+    .badge-accent { background: #ad4e22; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a> &middot; Unreal Engine 5.8 Official Docs</div></header>
   <main class="shell" id="main">
     <header class="kit-heading">
-      <h1>AetherGrid</h1>
-      <p>Replicated Facility Systems Framework &amp; Modular Sci-Fi Kit | AetherGrid</p>
+      <p><span class="badge">UNREAL ENGINE 5.8</span><span class="badge badge-accent">WIN64 CODE PLUGIN</span></p>
+      <h1>AetherGrid &amp; AetherGrid Airlock Lite</h1>
+      <p>Multiplayer-replicated power grid, access-card terminals, and interlocking bulkhead airlock actors for Unreal Engine 5.8.</p>
       <nav aria-label="On this page">
-        <a href="#quickstart">Quickstart</a>
-        <a href="#contents">Contents and pricing</a>
-        <a href="#details">Technical details</a>
-        <a href="#compatibility">Compatibility</a>
-        <a href="#lite">Free Lite</a>
-        <a href="#changelog">Changelog</a>
-        <a href="#faq">FAQ</a>
+        <a href="#overview">Overview &amp; Package Clarifications</a>
+        <a href="#quickstart-full">Full Framework Setup</a>
+        <a href="#api-full">Full C++ Classes &amp; RPCs</a>
+        <a href="#quickstart-lite">Airlock Lite Setup (Free)</a>
+        <a href="#api-lite">Airlock Lite C++ Reference</a>
+        <a href="#compatibility">Compatibility &amp; Specs</a>
+        <a href="#faq">Troubleshooting FAQ</a>
       </nav>
     </header>
     <div class="kit-content">
-      <section id="quickstart">
-        <h2>Quickstart</h2>
+      
+      <section id="overview">
+        <h2>Overview &amp; Package Clarifications</h2>
+        <div class="callout">
+          <strong>Code-First Architecture Notice:</strong> Both <strong>AetherGrid</strong> (Code Plugin) and <strong>AetherGrid Airlock Lite</strong> (Code Plugin) are multiplayer-replicated C++ gameplay frameworks for <strong>Unreal Engine 5.8</strong>. Neither Code Plugin bundles modular 3D corridor architecture meshes — instead, you assign your own door leaf or corridor Static Meshes on the actor or Blueprint subclass (<code>LeafA</code> / <code>LeafB</code>). If you want the companion modular 3D sci-fi corridor meshes, see the separate 3D asset listing <em>Replicated Facility Systems Framework &amp; Modular Sci-Fi Kit</em>.
+        </div>
+        <p><strong>AetherGrid (Full Framework)</strong> provides 14 C++ classes across runtime and editor modules: a server-authoritative <code>FFastArraySerializer</code> power grid manager, zone breakers with brownout load-shedding, dual-leaf bulkhead airlocks with room depressurization interlocks, keypad access-card terminals, spline corridor placement helpers, and a local <code>PlayerController</code> interaction component.</p>
+        <p><strong>AetherGrid Airlock Lite</strong> is the standalone free starter containing <code>AAetherGridLiteBulkheadDoor</code> (2 C++ runtime classes, <code>0</code> content assets) so you can drop a server-authoritative dual-leaf sliding airlock door into any UE 5.8 multiplayer project in under five minutes.</p>
+      </section>
+
+      <section id="quickstart-full">
+        <h2>AetherGrid Full Framework — Step-by-Step Setup (UE 5.8)</h2>
         <ol>
-          <li>Install AetherGrid for a compatible Unreal Engine version.</li>
-          <li>Enable AetherGrid, PCG in <strong>Edit → Plugins</strong> and restart the editor when prompted.</li>
-          <li>Place a sliding bulkhead in a test map and exercise its controls in a server and client Play session.</li>
+          <li><strong>Install &amp; Enable:</strong> Extract <code>AetherGrid/</code> into your project's <code>Plugins/AetherGrid/</code> directory (or install from Fab Vault into UE 5.8). Open your project, go to <strong>Edit &rarr; Plugins</strong>, enable <strong>AetherGrid</strong> (and <strong>PCG</strong> if building spline-driven rooms), and restart Unreal Editor.</li>
+          <li><strong>Create or Open a Test Level:</strong> Verify <code>EngineVersion: "5.8.0"</code> in your project. Inspect the included 5 <code>.uasset</code> files in <code>/AetherGrid/Content/</code>: <code>BP_AG_ExampleDoor</code>, <code>BP_AG_ExampleCorridor</code>, <code>MPC_AetherGrid</code>, <code>M_AG_Debug</code>, and <code>MI_AG_Debug</code>.</li>
+          <li><strong>Place the Power Grid Manager:</strong> Drag <code>AAetherGridPowerGridManager</code> into your level. Define one or more named power zones (for example, <code>DeckA</code>, <code>AirlockWing</code>) and set initial generator capacity in kW.</li>
+          <li><strong>Place Power Nodes &amp; Doors:</strong> Drop <code>BP_AG_ExampleDoor</code> (or a subclass of <code>AAetherGridAirlockDoor</code>) and <code>AAetherGridKeypadTerminal</code> into the map. Assign your custom door Static Meshes to <code>LeafA</code> and <code>LeafB</code>, set matching <code>PowerZoneId</code> tags, and link <code>UAetherGridPowerNodeComponent</code> to draw power when cycled.</li>
+          <li><strong>Attach the Player Interactor:</strong> Add <code>UAetherGridInteractorComponent</code> to your Player Character or <code>PlayerController</code>, then bind your Interact key (e.g. <code>E</code>) to call <code>Server_TryInteract()</code> or interact with nearby <code>AAetherGridKeypadTerminal</code> instances.</li>
+          <li><strong>Test Multiplayer PIE:</strong> Set <strong>Play Mode &rarr; Number of Players = 2</strong> and <strong>Net Mode = Play As Listen Server</strong> (or Play As Client). Walk a client pawn into a door's proximity trigger or trip a zone breaker and confirm state changes replicate smoothly to both server and client.</li>
         </ol>
-        <template id="mesh-preview-slot">
-          <figure class="preview">
-            <model-viewer camera-controls touch-action="pan-y" alt="AetherGrid 3D asset preview"></model-viewer>
-            <figcaption>AetherGrid 3D preview</figcaption>
-          </figure>
-        </template>
       </section>
-      <section id="contents">
-        <h2>Contents and pricing</h2>
-        <ul>
-          <li>Multiplayer-replicated power grid using FFastArraySerializer</li>
-          <li>Interlocked airlock doors, keypad terminal and PlayerController interactor RPCs</li>
-          <li>24 modular Nanite sci-fi meshes</li>
-          <li>16 lossless Clean and Grime PNG trim sheets</li>
-          <li>4 audio cues in 48 kHz WAV format</li>
-        </ul>
+
+      <section id="api-full">
+        <h2>AetherGrid Full — C++ Classes &amp; Contents Inventory</h2>
+        <p>Exact inventory verified on UE 5.8: <strong>14 C++ classes</strong> (<code>AetherGrid</code> + <code>AetherGridEditor</code>) and <strong>5 Unreal assets</strong> (<code>BP_AG_ExampleDoor</code>, <code>BP_AG_ExampleCorridor</code>, <code>M_AG_Debug</code>, <code>MI_AG_Debug</code>, <code>MPC_AetherGrid</code>). Static Meshes included: <code>0</code> (no external WAV/PNG files).</p>
         <table>
-          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <thead><tr><th scope="col">C++ Class</th><th scope="col">Role</th><th scope="col">Replication / Notes</th></tr></thead>
           <tbody>
-            <tr><th scope="row">SKU A · Framework</th><td>$39.99</td><td>$99.99</td></tr>
-            <tr><th scope="row">SKU B · Full Kit</th><td>$59.99</td><td>$149.99</td></tr>
-            <tr><th scope="row">AetherGridLite</th><td colspan="2">Free</td></tr>
+            <tr><td><code>AAetherGridPowerGridManager</code></td><td>Central power zone registry &amp; load balancer</td><td><code>FFastArraySerializer</code> delta-replicated zone array; auto-trips lowest-priority consumers on overload</td></tr>
+            <tr><td><code>UAetherGridPowerNodeComponent</code></td><td>Attachable power consumer/producer component</td><td>Reports demand (kW) &amp; receives <code>bHasPower</code> callbacks from manager</td></tr>
+            <tr><td><code>AAetherGridAirlockDoor</code></td><td>Dual-leaf sliding bulkhead &amp; airlock interlock</td><td>Server-authoritative <code>DoorState</code> + timestamps, power requirement &amp; partner interlock ref</td></tr>
+            <tr><td><code>AAetherGridKeypadTerminal</code></td><td>Replicated PIN / clearance-tier terminal</td><td>Broadcasts unlock events to linked doors or zone breakers</td></tr>
+            <tr><td><code>UAetherGridInteractorComponent</code></td><td>Client interaction &amp; server RPC relay</td><td>Range-validated trace + Server Reliable RPC</td></tr>
+            <tr><td><code>AAetherGridCorridorSpline</code></td><td>Spline-driven hallway layout helper</td><td>Inherits <code>AAetherGridSplineBuilderBase</code> for procedural corridor bay placement</td></tr>
+            <tr><td><code>UAetherGridZoneVisualComponent</code></td><td>Debug power-state visualizer</td><td>Drives <code>MPC_AetherGrid</code> &amp; <code>MI_AG_Debug</code> highlight tinting</td></tr>
           </tbody>
         </table>
       </section>
-      <section id="details">
-        <h2>Technical details</h2>
+
+      <section id="quickstart-lite">
+        <h2>AetherGrid Airlock Lite — Step-by-Step Setup (Free UE 5.8 Starter)</h2>
+        <p><strong>Included Package Contents:</strong> <code>AetherGridLite</code> is a pure C++ runtime plugin (<code>2</code> C++ classes: <code>AAetherGridLiteBulkheadDoor</code> and <code>FAetherGridLiteModule</code>; <code>0</code> static meshes, <code>0</code> textures, <code>0</code> audio files). Designed as a drop-in multiplayer door starter for any UE 5.8 project.</p>
+        <ol>
+          <li><strong>Step 1 — Enable the Plugin:</strong> Copy <code>AetherGridLite/</code> into <code>YourProject/Plugins/AetherGridLite/</code> (or install from Fab into UE 5.8). Open <strong>Edit &rarr; Plugins</strong>, enable <strong>AetherGrid Airlock Lite</strong>, and restart the Editor. If your project does not already have a C++ module, let Unreal Editor recompile the plugin when prompted (Visual Studio 2022 + Win64 SDK required for C++ packaging).</li>
+          <li><strong>Step 2 — Subclass or Place the Actor:</strong> In the Content Browser, either create a Blueprint subclass inheriting from <code>AAetherGridLiteBulkheadDoor</code> (recommended for assigning meshes once) or enable <strong>Show Plugin Content</strong> / use <strong>Place Actors</strong> to drag <code>AetherGridLiteBulkheadDoor</code> directly into your level.</li>
+          <li><strong>Step 3 — Assign Door Leaf Meshes:</strong> Select the <code>LeafA</code> and <code>LeafB</code> <code>UStaticMeshComponent</code>s in the Details panel and assign your own door panel Static Meshes (for testing, even scaled <code>Engine/BasicShapes/Cube</code> meshes work immediately). Position them cleanly where the closed bulkhead meets.</li>
+          <li><strong>Step 4 — Tune Offsets &amp; Timing:</strong> Set <code>LeafAOpenOffset</code> (default <code>(0, -100, 0)</code>), <code>LeafBOpenOffset</code> (default <code>(0, 100, 0)</code>), <code>TravelSeconds</code> (default <code>1.2</code> s), and <code>AutoCloseDelay</code> (default <code>3.0</code> s). Adjust <code>Blocker</code> (blocking collision when closed) and <code>ProximityTrigger</code> box extents to match your doorway frame.</li>
+          <li><strong>Step 5 — Optional Audio:</strong> Assign any project <code>USoundBase</code> (<code>USoundWave</code> or MetaSound) to <code>OpenSound</code> and <code>CloseSound</code>.</li>
+          <li><strong>Step 6 — Verify Multiplayer Replication:</strong> Launch PIE with <strong>Number of Players = 2</strong> and <strong>Play As Client</strong>. Walk either player into <code>ProximityTrigger</code>; the server transitions <code>DoorState</code> and replicates <code>StateServerTime</code> so both server and client smoothly interpolate <code>LeafA</code> and <code>LeafB</code> in lockstep.</li>
+        </ol>
+        <pre>// C++ example: subclass or spawn AAetherGridLiteBulkheadDoor in UE 5.8
+AAetherGridLiteBulkheadDoor* Door = GetWorld()-&gt;SpawnActor&lt;AAetherGridLiteBulkheadDoor&gt;(SpawnTransform);
+Door-&gt;LeafAOpenOffset = FVector(0.f, -120.f, 0.f);
+Door-&gt;LeafBOpenOffset = FVector(0.f,  120.f, 0.f);
+Door-&gt;TravelSeconds   = 0.9f;
+Door-&gt;AutoCloseDelay  = 4.0f;</pre>
+      </section>
+
+      <section id="api-lite">
+        <h2>AetherGrid Airlock Lite — Class &amp; Property Reference</h2>
         <table>
+          <thead><tr><th scope="col">Member</th><th scope="col">Type / Default</th><th scope="col">Replication &amp; Purpose</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Fab category</th><td>Environments</td></tr>
-            <tr><th scope="row">Plugin prefix</th><td><code>AetherGrid</code></td></tr>
-            <tr><th scope="row">Asset prefix</th><td><code>AG</code></td></tr>
-            <tr><th scope="row">Engine plugin dependencies</th><td>PCG</td></tr>
-            <tr><th scope="row">Multiplayer replication</th><td>Yes</td></tr>
+            <tr><td><code>LeafA</code> / <code>LeafB</code></td><td><code>UStaticMeshComponent*</code></td><td>Sliding door leaf components; assign your project Static Meshes in Blueprint or Level Details</td></tr>
+            <tr><td><code>ProximityTrigger</code></td><td><code>UBoxComponent*</code></td><td>Overlap volume monitored on server to trigger <code>EAGLDoorState::Opening</code></td></tr>
+            <tr><td><code>Blocker</code></td><td><code>UBoxComponent*</code></td><td>Pawn-blocking collision disabled once leaves open cleanly</td></tr>
+            <tr><td><code>LeafAOpenOffset</code> / <code>LeafBOpenOffset</code></td><td><code>FVector</code> <code>(0, &plusmn;100, 0)</code></td><td>Replicated local translation offsets in Open pose</td></tr>
+            <tr><td><code>TravelSeconds</code></td><td><code>float</code> (<code>1.2s</code>)</td><td>Replicated slide duration from Closed to Open</td></tr>
+            <tr><td><code>AutoCloseDelay</code></td><td><code>float</code> (<code>3.0s</code>)</td><td>Seconds after overlap ends before server closes bulkhead</td></tr>
+            <tr><td><code>DoorState</code> / <code>StateServerTime</code></td><td><code>EAGLDoorState</code> / <code>float</code></td><td><code>ReplicatedUsing=OnRep_DoorState</code> for drift-free client interpolation</td></tr>
           </tbody>
         </table>
       </section>
+
       <section id="compatibility">
-        <h2>Capsule and compatibility</h2>
-        <p>Design targets from the kit registry.</p>
+        <h2>Compatibility &amp; Technical Specifications</h2>
         <table>
-          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
-            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
-            <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
-            <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
-            <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>
-            <tr><th scope="row">Walkable floor angle</th><td>44.77°</td></tr>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.8 (<code>EngineVersion: "5.8.0"</code>)</td></tr>
+            <tr><th scope="row">Target Platform</th><td>Win64 (<code>PlatformAllowList: ["Win64"]</code>)</td></tr>
+            <tr><th scope="row">Static Meshes / LODs / Collision</th><td>0 Static Meshes bundled in Code Plugin editions (LODs &amp; Collision: N/A)</td></tr>
+            <tr><th scope="row">Materials / Instances (Full)</th><td><code>M_AG_Debug</code> + <code>MI_AG_Debug</code> (all Master Materials have Material Instances)</td></tr>
+            <tr><th scope="row">External / Third-Party Deps</th><td>None</td></tr>
           </tbody>
         </table>
       </section>
-      <aside class="lite" id="lite">
-        <h2>Free Lite edition</h2>
-        <p><strong>AetherGrid Airlock Lite: Replicated Sliding Bulkhead Door Actor</strong></p>
-        <p>Try the replicated sliding bulkhead door actor. Upgrade for the facility systems and modular environment kit.</p>
-      </aside>
-      <section id="changelog">
-        <h2>Changelog</h2>
-        <p>Release notes will appear here when a version is published.</p>
-      </section>
+
       <section id="faq">
-        <h2>FAQ</h2>
-        <details><summary>Can several Tiercel Studio kits share one project?</summary><p>Each kit uses its own plugin and asset prefixes. Use the edition of each kit that matches the host project's engine version.</p></details>
-        <details><summary>How do I check replication?</summary><p>Start a multiplayer Play session and exercise the same door on the server and a client.</p></details>
+        <h2>Troubleshooting FAQ</h2>
+        <details><summary>Why don't I see corridor meshes inside the Code Plugin?</summary><p><strong>AetherGrid</strong> and <strong>AetherGrid Airlock Lite</strong> are pure C++ gameplay frameworks (0 corridor meshes bundled). Assign your own door Static Meshes to <code>LeafA</code>/<code>LeafB</code>, or use any Unreal <code>BasicShapes</code> cubes for instant prototyping.</p></details>
+        <details><summary>My door triggers visually on the server but not on clients in PIE — what should I check?</summary><p>Ensure <code>bReplicates</code> stays <code>true</code> on your Blueprint child of <code>AAetherGridLiteBulkheadDoor</code>, run PIE with <strong>Play As Listen Server</strong> or <strong>Play As Client</strong>, and confirm your Level is saved with Net Load on Client enabled.</p></details>
+        <details><summary>Does AetherGrid require Ultra Dynamic Sky, GAS, or third-party SDKs?</summary><p>No. Both Full and Lite compile standalone on stock Unreal Engine 5.8.</p></details>
       </section>
-      <footer class="review"><p>If you have used AetherGrid, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    
+      <footer class="review"><p>If you have used AetherGrid, an honest Fab review helps other Unreal Engine 5.8 creators evaluate it. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
     </div>
   </main>
 </body>

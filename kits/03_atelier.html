@@ -3,101 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Five parametric shell builders with a room-schedule importer and the Loft Bay showcase.">
-  <title>Parametric Architecture &amp; Interior Shell Builder: Walls, Curtain Walls, Stairs &amp; Cabinetry | Atelier | Tiercel Studio documentation</title>
+  <meta name="description" content="Unreal Engine 5.8 documentation for Atelier: five Geometry Script parametric builders, CSV/JSON room schedule importer, UDynamicMesh baking, and Showcase maps.">
+  <title>Atelier — Parametric Architecture & Interior Shell Builder | Tiercel Studio documentation</title>
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    pre { background: #162e3f; color: #f4f8fa; padding: 1rem; border-radius: .35rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+    .callout { border-left: .25rem solid #145868; background: #e8f2f5; padding: 1rem 1.15rem; margin-block: 1rem; }
+    .callout strong { color: #162e3f; }
+    .badge { display: inline-block; background: #162e3f; color: #fff; padding: .15rem .55rem; border-radius: .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; margin-right: .4rem; }
+    .badge-accent { background: #ad4e22; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a> &middot; Unreal Engine 5.8 Official Docs</div></header>
   <main class="shell" id="main">
     <header class="kit-heading">
+      <p><span class="badge">UNREAL ENGINE 5.8</span><span class="badge badge-accent">WIN64 CODE PLUGIN</span></p>
       <h1>Atelier</h1>
-      <p>Parametric Architecture &amp; Interior Shell Builder: Walls, Curtain Walls, Stairs &amp; Cabinetry | Atelier</p>
+      <p>Parametric walls, curtain walls, stairs, cabinetry, and ceilings powered by Unreal Engine 5.8 Geometry Script.</p>
       <nav aria-label="On this page">
-        <a href="#quickstart">Quickstart</a>
-        <a href="#contents">Contents and pricing</a>
-        <a href="#details">Technical details</a>
-        <a href="#compatibility">Compatibility</a>
-        <a href="#lite">Free Lite</a>
-        <a href="#changelog">Changelog</a>
+        <a href="#overview">Overview</a>
+        <a href="#quickstart">UE 5.8 Quickstart</a>
+        <a href="#builders">Five Parametric Builders</a>
+        <a href="#inventory">Included Assets &amp; C++ API</a>
+        <a href="#lite">Curtain Wall Lite</a>
+        <a href="#compatibility">Compatibility &amp; Specs</a>
         <a href="#faq">FAQ</a>
       </nav>
     </header>
     <div class="kit-content">
+      
+      <section id="overview">
+        <h2>Overview</h2>
+        <p><strong>Atelier</strong> is a Geometry Script architectural shell toolkit for <strong>Unreal Engine 5.8</strong>. Instead of kitbashing static walls with mismatched seams and stretched UVs, Atelier generates watertight <code>UDynamicMesh</code> geometry with real-time wall corner miters (L/T/X junctions), curtain-wall mullions and spandrels, Blondel-validated stairs, millwork cabinetry, and coffered ceilings — and bakes any assembly into production <code>UStaticMesh</code> assets with collision via <code>UAtelierBakeLibrary</code>.</p>
+      </section>
+
       <section id="quickstart">
-        <h2>Quickstart</h2>
+        <h2>UE 5.8 Step-by-Step Quickstart</h2>
         <ol>
-          <li>Install Atelier for a compatible Unreal Engine version.</li>
-          <li>Enable Atelier, Geometry Script in <strong>Edit → Plugins</strong> and restart the editor when prompted.</li>
-          <li>Place a curtain wall actor and adjust the bay spacing and mullion dimensions.</li>
+          <li><strong>Enable Plugins:</strong> In Unreal Editor 5.8, go to <strong>Edit &rarr; Plugins</strong>, verify <strong>Atelier</strong> and Epic's built-in <strong>Geometry Script</strong> plugin are enabled, and restart if prompted.</li>
+          <li><strong>Inspect Showcase Maps:</strong> Open <code>/Atelier/Content/Maps/Map_AT_Apartment_3Floor</code> or <code>/Atelier/Content/Maps/Map_AT_Stair_CurtainWall_Catalog</code> to explore live configured actors and architectural materials.</li>
+          <li><strong>Draw Parametric Runs:</strong> Place <code>AAtelierWallRun</code>, <code>AAtelierCurtainWall</code>, <code>AAtelierStair</code>, <code>AAtelierCabinetRun</code>, or <code>AAtelierCeiling</code> from Place Actors. Edit spline points, floor-to-ceiling height, bay spacing, or Blondel tread/riser targets in Details.</li>
+          <li><strong>Import a Room Schedule (Optional):</strong> Use <code>UAtelierRoomScheduleImporter</code> to batch-spawn shell assemblies directly from a structured CSV or JSON room schedule.</li>
+          <li><strong>Bake to Static Mesh:</strong> Call <code>UAtelierBakeLibrary</code> (Editor Utility / Blueprint action) when blockout is finalized to bake runtime <code>UDynamicMeshComponent</code> shells into optimized Static Meshes with clean box/convex collision.</li>
         </ol>
-        <template id="mesh-preview-slot">
-          <figure class="preview">
-            <model-viewer camera-controls touch-action="pan-y" alt="Atelier 3D asset preview"></model-viewer>
-            <figcaption>Atelier 3D preview</figcaption>
-          </figure>
-        </template>
       </section>
-      <section id="contents">
-        <h2>Contents and pricing</h2>
-        <ul>
-          <li>5 Geometry Script parametric shell builders. WallRun includes an L/T/X miter solver, and Stair includes a Blondel checker. The other builders are CurtainWall, CabinetRun and Ceiling.</li>
-          <li>CSV and JSON room-schedule importer</li>
-          <li>7 lossless architectural PBR sets (28 PNGs)</li>
-          <li>12 clearly labeled blockout placeholder proxies and the Loft Bay showcase</li>
-        </ul>
+
+      <section id="builders">
+        <h2>Five Parametric Builders</h2>
         <table>
-          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <thead><tr><th scope="col">Actor Class</th><th scope="col">Core Capabilities</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Atelier</th><td>$49.99</td><td>$119.99</td></tr>
-            <tr><th scope="row">AtelierLite</th><td colspan="2">Free</td></tr>
+            <tr><td><code>AAtelierWallRun</code></td><td>Spline wall runs with automatic L/T/X corner miter solver, baseboard/crown trim profiles, and window/door cutout openings</td></tr>
+            <tr><td><code>AAtelierCurtainWall</code></td><td>Modular mullion/transom grid solver with configurable bay width, frame depth, sill height, and translucent glazing panels</td></tr>
+            <tr><td><code>AAtelierStair</code></td><td>Straight, L-landing, and U-landing stairs with live Blondel ergonomic ratio (<code>2R + T</code>) validator, stringers, and handrails</td></tr>
+            <tr><td><code>AAtelierCabinetRun</code></td><td>Base &amp; wall millwork runs, toe-kicks, counter overhang, and automatic drawer/door bay subdivision</td></tr>
+            <tr><td><code>AAtelierCeiling</code></td><td>Flat, coffered, and acoustic slat ceilings with integrated recessed lighting bay options (<code>URectLightComponent</code>)</td></tr>
           </tbody>
         </table>
       </section>
-      <section id="details">
-        <h2>Technical details</h2>
-        <table>
-          <tbody>
-            <tr><th scope="row">Fab category</th><td>Tools &amp; Plugins</td></tr>
-            <tr><th scope="row">Plugin prefix</th><td><code>Atelier</code></td></tr>
-            <tr><th scope="row">Asset prefix</th><td><code>AT</code></td></tr>
-            <tr><th scope="row">Engine plugin dependencies</th><td>Geometry Script</td></tr>
-            <tr><th scope="row">Multiplayer replication</th><td>No</td></tr>
-          </tbody>
-        </table>
+
+      <section id="inventory">
+        <h2>Exact UE 5.8 Contents &amp; C++ Modules</h2>
+        <p>Verified package inventory for Unreal Engine 5.8 (<code>Atelier</code> + <code>AtelierEditor</code> modules): <strong>14 C++ classes</strong> and <strong>33 Unreal assets</strong> — <code>2</code> master materials (<code>M_AT_Master</code>, <code>M_AT_Glass</code>), <code>8</code> Material Instances (<code>MI_AT_Aluminum_Brushed</code>, <code>MI_AT_Brass_Brushed</code>, <code>MI_AT_Ceramic_Matte</code>, <code>MI_AT_Concrete_Cast</code>, <code>MI_AT_Glass_Clear</code>, <code>MI_AT_Oak_Parquet</code>, <code>MI_AT_Plaster_White</code>, <code>MI_AT_Terrazzo</code>), Unreal PBR textures (<code>.uasset</code>), and <code>2</code> showcase levels. Static Meshes bundled pre-bake: <code>0</code> (geometry is generated procedurally at edit time via Geometry Script).</p>
       </section>
-      <section id="compatibility">
-        <h2>Capsule and compatibility</h2>
-        <p>Design targets from the kit registry.</p>
-        <table>
-          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
-            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
-            <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
-            <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
-            <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>
-            <tr><th scope="row">Walkable floor angle</th><td>44.77°</td></tr>
-          </tbody>
-        </table>
-      </section>
+
       <aside class="lite" id="lite">
-        <h2>Free Lite edition</h2>
-        <p><strong>Atelier Curtain Wall Lite: Parametric Curtain Wall &amp; Mullion Actor</strong></p>
-        <p>Try the curtain wall and mullion actor. Upgrade for walls, stairs and cabinetry.</p>
+        <h2>Free Lite Edition — Atelier Curtain Wall Lite</h2>
+        <p><strong>Atelier Curtain Wall Lite: Parametric Curtain Wall &amp; Mullion Actor</strong> (<code>AtelierLite</code>) provides the standalone parametric curtain-wall actor for UE 5.8 with zero bundled meshes so you can evaluate Geometry Script mullion workflows for free.</p>
       </aside>
-      <section id="changelog">
-        <h2>Changelog</h2>
-        <p>Release notes will appear here when a version is published.</p>
+
+      <section id="compatibility">
+        <h2>Compatibility &amp; Technical Specifications</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.8 (<code>EngineVersion: "5.8.0"</code>)</td></tr>
+            <tr><th scope="row">Required Engine Plugins</th><td><code>GeometryScripting</code> (built into UE 5.8)</td></tr>
+            <tr><th scope="row">Platform / Replication</th><td>Win64 Desktop Editor &amp; Runtime (<code>PlatformAllowList: ["Win64"]</code>); Single-player / Architectural</td></tr>
+            <tr><th scope="row">Static Meshes / LODs / Collision</th><td>0 pre-baked Static Meshes (generated dynamically); baked meshes generate full UE Static Mesh collision</td></tr>
+            <tr><th scope="row">External / Third-Party Deps</th><td>None</td></tr>
+          </tbody>
+        </table>
       </section>
+
       <section id="faq">
         <h2>FAQ</h2>
-        <details><summary>Can several Tiercel Studio kits share one project?</summary><p>Each kit uses its own plugin and asset prefixes. Use the edition of each kit that matches the host project's engine version.</p></details>
-        <details><summary>Why enable Geometry Script?</summary><p>Atelier uses Geometry Script to generate parametric architectural geometry.</p></details>
+        <details><summary>Do baked Atelier meshes run without Geometry Script overhead in packaged games?</summary><p>Yes. While <code>AAtelierShellActorBase</code> actors update dynamically in editor, baking via <code>UAtelierBakeLibrary</code> outputs standard <code>UStaticMesh</code> assets for zero runtime procedural rebuild cost.</p></details>
+        <details><summary>Does Atelier include raw PNG or external files?</summary><p>No. All textures, materials (<code>M_AT_*</code> / <code>MI_AT_*</code>), and maps are native Unreal Engine 5.8 <code>.uasset</code> / <code>.umap</code> files.</p></details>
       </section>
-      <footer class="review"><p>If you have used Atelier, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    
+      <footer class="review"><p>If you have used Atelier, an honest Fab review helps other Unreal Engine 5.8 creators evaluate it. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
     </div>
   </main>
 </body>
