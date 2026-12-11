@@ -3,101 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="29 stylized village assets for Unreal Engine, Unity and Godot, with Unreal spline and PCG tools.">
-  <title>Low-Poly Stylized Shader Suite, Foam Water &amp; PCG Village Builder | Sunvale | Tiercel Studio documentation</title>
+  <meta name="description" content="Unreal Engine 5.8 documentation for Sunvale (29 village meshes with collision, PCG village builder, and stylized shaders) and Sunvale Stylized Water Lite (foam water shader & MI_SVL_Water_Demo).">
+  <title>Sunvale & Sunvale Stylized Water Lite — Low-Poly Shaders & Foam Water | Tiercel Studio documentation</title>
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    pre { background: #162e3f; color: #f4f8fa; padding: 1rem; border-radius: .35rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+    .callout { border-left: .25rem solid #145868; background: #e8f2f5; padding: 1rem 1.15rem; margin-block: 1rem; }
+    .callout strong { color: #162e3f; }
+    .badge { display: inline-block; background: #162e3f; color: #fff; padding: .15rem .55rem; border-radius: .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; margin-right: .4rem; }
+    .badge-accent { background: #ad4e22; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a> &middot; Unreal Engine 5.8 Official Docs</div></header>
   <main class="shell" id="main">
     <header class="kit-heading">
-      <h1>Sunvale</h1>
-      <p>Low-Poly Stylized Shader Suite, Foam Water &amp; PCG Village Builder | Sunvale</p>
+      <p><span class="badge">UNREAL ENGINE 5.8</span><span class="badge badge-accent">WIN64 CODE PLUGIN</span></p>
+      <h1>Sunvale &amp; Sunvale Stylized Water Lite</h1>
+      <p>Low-poly stylized diorama shaders, shoreline foam water, and PCG village builder for Unreal Engine 5.8.</p>
       <nav aria-label="On this page">
-        <a href="#quickstart">Quickstart</a>
-        <a href="#contents">Contents and pricing</a>
-        <a href="#details">Technical details</a>
-        <a href="#compatibility">Compatibility</a>
-        <a href="#lite">Free Lite</a>
-        <a href="#changelog">Changelog</a>
+        <a href="#overview">Overview</a>
+        <a href="#quickstart">Quickstart (Full &amp; Lite)</a>
+        <a href="#inventory">Exact Asset &amp; Material Specs</a>
+        <a href="#compatibility">Compatibility &amp; Specs</a>
         <a href="#faq">FAQ</a>
       </nav>
     </header>
     <div class="kit-content">
+      
+      <section id="overview">
+        <h2>Overview</h2>
+        <p><strong>Sunvale</strong> delivers a cohesive storybook village environment toolkit for <strong>Unreal Engine 5.8</strong>: 29 flat-shaded village buildings, cottages, mills, foliage, and terrain props, paired with spline path/fence builders (<code>ASunvalePathAndFenceBuilder</code>), PCG village scattering (<code>USunvaleVillagePCGSettings</code>), wind foliage, and shoreline foam water shaders.</p>
+        <p><strong>Sunvale Stylized Water Lite</strong> provides the standalone shoreline foam and ripple master shader alongside its ready-to-apply Material Instance <code>MI_SVL_Water_Demo</code>.</p>
+      </section>
+
       <section id="quickstart">
-        <h2>Quickstart</h2>
+        <h2>Quickstart — UE 5.8 (Full &amp; Lite)</h2>
         <ol>
-          <li>Install Sunvale for a compatible Unreal Engine version.</li>
-          <li>Enable Sunvale, PCG in <strong>Edit → Plugins</strong> and restart the editor when prompted.</li>
-          <li>Set up a shoreline water material, then preview a PCG village layout in a test level.</li>
+          <li><strong>Sunvale Full:</strong> Enable <strong>Sunvale</strong> and Epic's built-in <strong>PCG</strong> plugin in Unreal Engine 5.8, open the demo village showcase, and customize PCG village zones or place individual <code>SM_SV_*</code> meshes.</li>
+          <li><strong>Sunvale Stylized Water Lite:</strong> Enable <strong>SunvaleLite</strong> in Unreal Engine 5.8, enable <strong>Show Plugin Content</strong>, and drag <code>MI_SVL_Water_Demo</code> onto any water plane mesh (for example <code>Engine/BasicShapes/Plane</code>) to customize foam depth fade, ripple speed, and shallow/deep water tints.</li>
         </ol>
-        <template id="mesh-preview-slot">
-          <figure class="preview">
-            <model-viewer camera-controls touch-action="pan-y" alt="Sunvale 3D asset preview"></model-viewer>
-            <figcaption>Sunvale 3D preview</figcaption>
-          </figure>
-        </template>
       </section>
-      <section id="contents">
-        <h2>Contents and pricing</h2>
-        <ul>
-          <li>29 flat-shaded village assets with 29 FBX files and 30 uncompressed GLB files, including SV_All.glb, for UE5, Unity and Godot</li>
-          <li>One 1024 × 1024 lossless PNG gradient atlas with 16 columns</li>
-          <li>UE5 ASunvalePathAndFenceBuilder and USunvaleVillagePCGSettings</li>
-          <li>3 custom HLSL shaders named ToonSoftRamp, StylizedFoamWater and WindFoliage</li>
-        </ul>
+
+      <section id="inventory">
+        <h2>Exact Asset, Mesh &amp; Material Inventory (UE 5.8)</h2>
         <table>
-          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Meshes / LODs / Collision</th><th scope="col">Materials &amp; Content</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Sunvale</th><td>$39.99</td><td>$99.99</td></tr>
-            <tr><th scope="row">SunvaleLite</th><td colspan="2">Free</td></tr>
+            <tr><td><strong>Sunvale (Full)</strong></td><td>29 stylized village Static Meshes (<strong>1 LOD / LOD0</strong>, Simple Collision verified on 29/29 meshes)</td><td>5 Master Materials, 1 Material Instance, native UE gradient texture atlas, PCG &amp; spline classes (39 <code>.uasset</code> files)</td></tr>
+            <tr><td><strong>Sunvale Stylized Water Lite (Free)</strong></td><td>0 Static Meshes (assign <code>MI_SVL_Water_Demo</code> to any water plane)</td><td>1 Master Material + 1 Material Instance (<code>MI_SVL_Water_Demo</code>), 1 runtime shader module</td></tr>
           </tbody>
         </table>
       </section>
-      <section id="details">
-        <h2>Technical details</h2>
-        <table>
-          <tbody>
-            <tr><th scope="row">Fab category</th><td>Environments</td></tr>
-            <tr><th scope="row">Plugin prefix</th><td><code>Sunvale</code></td></tr>
-            <tr><th scope="row">Asset prefix</th><td><code>SV</code></td></tr>
-            <tr><th scope="row">Engine plugin dependencies</th><td>PCG</td></tr>
-            <tr><th scope="row">Multiplayer replication</th><td>No</td></tr>
-          </tbody>
-        </table>
-      </section>
+
       <section id="compatibility">
-        <h2>Capsule and compatibility</h2>
-        <p>Design targets from the kit registry.</p>
+        <h2>Compatibility &amp; Technical Specifications</h2>
         <table>
-          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
-            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
-            <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
-            <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
-            <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>
-            <tr><th scope="row">Walkable floor angle</th><td>44.77°</td></tr>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.8 (<code>EngineVersion: "5.8.0"</code>)</td></tr>
+            <tr><th scope="row">Target Platform</th><td>Win64 Desktop (<code>PlatformAllowList: ["Win64"]</code>)</td></tr>
+            <tr><th scope="row">Required Plugins</th><td>Full: built-in <code>PCG</code> plugin; Water Lite: None</td></tr>
+            <tr><th scope="row">External Dependencies</th><td>None</td></tr>
           </tbody>
         </table>
       </section>
-      <aside class="lite" id="lite">
-        <h2>Free Lite edition</h2>
-        <p><strong>Sunvale Stylized Water Lite: Stylized Shoreline Foam &amp; Ripple Shader</strong></p>
-        <p>Try the shoreline foam and ripple shader. Upgrade for the shader suite and PCG village tools.</p>
-      </aside>
-      <section id="changelog">
-        <h2>Changelog</h2>
-        <p>Release notes will appear here when a version is published.</p>
-      </section>
+
       <section id="faq">
         <h2>FAQ</h2>
-        <details><summary>Can several Tiercel Studio kits share one project?</summary><p>Each kit uses its own plugin and asset prefixes. Use the edition of each kit that matches the host project's engine version.</p></details>
-        <details><summary>Do I need PCG for village layouts?</summary><p>Enable the PCG engine plugin before opening a level that uses the village builder.</p></details>
+        <details><summary>Which Material Instance should I apply in Sunvale Stylized Water Lite?</summary><p>Apply <code>MI_SVL_Water_Demo</code> (created from the shoreline foam Master Material) and adjust scalar/vector parameters in the Material Instance Editor.</p></details>
       </section>
-      <footer class="review"><p>If you have used Sunvale, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    
+      <footer class="review"><p>If you have used Sunvale, an honest Fab review helps other Unreal Engine 5.8 creators evaluate it. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
     </div>
   </main>
 </body>

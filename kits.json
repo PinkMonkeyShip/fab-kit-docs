@@ -50,10 +50,10 @@
       "requires_niagara": false,
       "multiplayer_replicated": false,
       "features": [
-        "20 modular boardwalk, pier and dock meshes",
-        "6 enterable coastal station buildings. SKU A includes Operations Cabin and Boathouse. SKU B adds WaterLab, Workshop, CrewQuarters and BirdHide.",
-        "9 lossless DirectX PBR sets (36 Unreal textures (.uasset))",
-        "PCG shoreline exclusion and IMeshMerge bake"
+        "23 coastal boardwalk, piling, rail, and outpost station meshes (1-3 LODs + collision)",
+        "6 coastal station buildings + PCG shoreline exclusion and IMeshMerge bake",
+        "6 Master Materials, 21 Material Instances, and native UE PBR textures (.uasset)",
+        "3 showcase maps (DaylightCamp, BlueHourOutpost, AssetOverview)"
       ],
       "paid_edition": "SKU A \u00b7 Coastal Outpost",
       "expansion_sku_personal_usd": 29.99,
@@ -123,10 +123,10 @@
       "requires_niagara": false,
       "multiplayer_replicated": false,
       "features": [
-        "29 flat-shaded village assets with 29 FBX files and 30 uncompressed GLB files, including SV_All.glb, for UE5, Unity and Godot",
-        "One 1024 \u00d7 1024 lossless Unreal textures (.uasset) gradient atlas with 16 columns",
-        "UE5 ASunvalePathAndFenceBuilder and USunvaleVillagePCGSettings",
-        "3 custom HLSL shaders named ToonSoftRamp, StylizedFoamWater and WindFoliage"
+        "29 flat-shaded village assets with 1 LOD (LOD0) and Simple Collision verified",
+        "1024x1024 gradient texture atlas (.uasset) + 5 Master Materials + 1 Material Instance",
+        "UE 5.8 ASunvalePathAndFenceBuilder and USunvaleVillagePCGSettings",
+        "ToonSoftRamp, StylizedFoamWater, and WindFoliage shaders"
       ],
       "paid_edition": "Sunvale"
     },

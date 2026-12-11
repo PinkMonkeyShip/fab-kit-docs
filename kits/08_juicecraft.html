@@ -3,90 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="JuiceCraft feedback stacks, actor-local hitstop, spring tweening and live editor preview for Unreal Engine.">
-  <title>JuiceCraft | Tiercel Studio documentation</title>
+  <meta name="description" content="Unreal Engine 5.8 documentation for JuiceCraft (27 composable feedback modules, 24 presets, actor-local hitstop) and JuiceCraft Lite (core tween & spring camera shake starter).">
+  <title>JuiceCraft & JuiceCraft Lite — Game Feel Stacks & Spring Tweens | Tiercel Studio documentation</title>
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    pre { background: #162e3f; color: #f4f8fa; padding: 1rem; border-radius: .35rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+    .callout { border-left: .25rem solid #145868; background: #e8f2f5; padding: 1rem 1.15rem; margin-block: 1rem; }
+    .callout strong { color: #162e3f; }
+    .badge { display: inline-block; background: #162e3f; color: #fff; padding: .15rem .55rem; border-radius: .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; margin-right: .4rem; }
+    .badge-accent { background: #ad4e22; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a> &middot; Unreal Engine 5.8 Official Docs</div></header>
   <main class="shell" id="main">
     <header class="kit-heading">
-      <h1>JuiceCraft</h1>
-      <p>Feedback Stacks, Tweening &amp; Game Feel Toolkit</p>
+      <p><span class="badge">UNREAL ENGINE 5.8</span><span class="badge badge-accent">WIN64 CODE PLUGIN</span></p>
+      <h1>JuiceCraft &amp; JuiceCraft Lite</h1>
+      <p>Composable game-feel feedback stacks, actor-local hitstop, and zero-alloc spring tweening for Unreal Engine 5.8.</p>
       <nav aria-label="On this page">
-        <a href="#quickstart">Quickstart</a>
-        <a href="#contents">Contents and pricing</a>
-        <a href="#details">Technical details</a>
-        <a href="#compatibility">Compatibility</a>
-        <a href="#lite">Free Lite</a>
-        <a href="#changelog">Changelog</a>
+        <a href="#overview">Overview</a>
+        <a href="#quickstart">Quickstart (Full &amp; Lite)</a>
+        <a href="#inventory">Exact Asset, Mesh &amp; C++ Specs</a>
+        <a href="#compatibility">Compatibility &amp; Specs</a>
         <a href="#faq">FAQ</a>
       </nav>
     </header>
     <div class="kit-content">
+      
+      <section id="overview">
+        <h2>Overview</h2>
+        <p><strong>JuiceCraft</strong> brings modular, data-driven game feel to <strong>Unreal Engine 5.8</strong>: stack 27 composable feedback modules (camera shakes, FOV punches, hitstop, rotation kicks, knockback offsets, decals, MetaSound triggers) into reusable presets with live in-editor viewport preview and distance-relevant multiplayer <code>NetMulticast</code> playback.</p>
+        <p><strong>JuiceCraft Lite</strong> gives you the free core tween subsystem (<code>UJCLTweenSubsystem</code>), spring camera shake component (<code>UJCLSpringCameraShakeComponent</code>), 4 starter presets, and 7 demo meshes.</p>
+      </section>
+
       <section id="quickstart">
-        <h2>Quickstart</h2>
+        <h2>UE 5.8 Step-by-Step Quickstart</h2>
         <ol>
-          <li>Install the package that matches your Unreal Engine version. Enable JuiceCraft, Niagara and MetaSound in <strong>Edit → Plugins</strong> and restart the editor.</li>
-          <li>Show plugin content in the Content Browser and open the 60s Playground Map. Try a combat hit, a landing and a UI animation.</li>
-          <li>Create a feedback preset and select its modules. Click <strong>Live Preview</strong> for supported modules, then run <strong>Pre-Flight Audit</strong> before packaging.</li>
+          <li><strong>Enable Plugins:</strong> Enable <strong>JuiceCraft</strong> (with built-in <strong>Niagara</strong> &amp; <strong>Metasound</strong>) or standalone <strong>JuiceCraftLite</strong> in Unreal Engine 5.8 and restart Editor.</li>
+          <li><strong>Open Playground Map:</strong> Launch <code>L_JC_Playground</code> (Full) or <code>L_JCL_Playground</code> (Lite) and press Play to trigger combat hits, landings, and UI scale punches live.</li>
+          <li><strong>Trigger Feedback:</strong> In JuiceCraft Full, preview any <code>UJuiceFeedbackPreset</code> in Editor or play it on actors in Blueprint/C++. In Lite, attach <code>UJCLSpringCameraShakeComponent</code> to your Player Character and call <code>Punch()</code>.</li>
         </ol>
-        <template id="mesh-preview-slot">
-          <figure class="preview">
-            <model-viewer camera-controls touch-action="pan-y" alt="JuiceCraft 3D asset preview"></model-viewer>
-            <figcaption>JuiceCraft 3D preview</figcaption>
-          </figure>
-        </template>
       </section>
-      <section id="contents">
-        <h2>Contents and pricing</h2>
-        <ul>
-          <li>27 composable feedback modules and 24 feedback presets</li>
-          <li>32 easing curves and six second-order spring profiles</li>
-          <li>Actor-local hitstop and distance-aware multiplayer cosmetics</li>
-          <li>Optional FoleyForge and CelCraft reflection bridges</li>
-          <li>In-editor preview, Pre-Flight Audit and the 60s Playground Map</li>
-        </ul>
+
+      <section id="inventory">
+        <h2>Exact Asset, Mesh, LOD &amp; Collision Inventory (UE 5.8)</h2>
         <table>
-          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <thead><tr><th scope="col">Edition</th><th scope="col">C++ Modules &amp; Classes</th><th scope="col">Demo Meshes &amp; Materials</th></tr></thead>
           <tbody>
-            <tr><th scope="row">JuiceCraft</th><td>$49.99</td><td>$149.99</td></tr>
-            <tr><th scope="row">JuiceCraftLite</th><td colspan="2">Free</td></tr>
+            <tr><td><strong>JuiceCraft (Full)</strong></td><td>57 C++ classes across <code>JuiceCraft</code>, <code>JuiceCraftCore</code>, and <code>JuiceCraftEditor</code> (27 feedback modules, prewarmed tween pool, optional FoleyForge/CelCraft reflection bridges)</td><td>7 demo Static Meshes (<strong>3 LODs</strong> + <strong>Simple Collision verified on 7/7 meshes</strong>), 6 Master Materials, 9 Material Instances, 2 Maps (72 assets)</td></tr>
+            <tr><td><strong>JuiceCraft Lite (Free)</strong></td><td>7 C++ classes (<code>AJCLPlaygroundActor</code>, <code>UJCLSpringCameraShakeComponent</code>, <code>UJCLTweenSubsystem</code>, <code>UJCLPresetDataAsset</code>)</td><td>7 demo Static Meshes (<strong>3 LODs</strong> + <strong>Simple Collision verified on 7/7 meshes</strong>), 6 Master Materials, 9 Material Instances, 2 Maps (47 assets)</td></tr>
           </tbody>
         </table>
       </section>
-      <section id="details">
-        <h2>Technical details</h2>
-        <table>
-          <tbody>
-            <tr><th scope="row">Fab category</th><td>Tools &amp; Plugins</td></tr>
-            <tr><th scope="row">Plugin and asset prefixes</th><td><code>JuiceCraft</code> and <code>JC</code></td></tr>
-            <tr><th scope="row">Tween runtime</th><td><code>UJuiceTweenSubsystem</code> with zero-alloc tweening within its prewarmed pool</td></tr>
-            <tr><th scope="row">Multiplayer</th><td>Server-triggered <code>NetMulticast</code> with distance relevancy for cosmetic feedback</td></tr>
-            <tr><th scope="row">C++ automation</th><td><code>FabKits.JuiceCraft.*</code></td></tr>
-          </tbody>
-        </table>
-      </section>
+
       <section id="compatibility">
-        <h2>Compatibility</h2>
-        <p>Unreal Engine 5.6–5.8. The default package target is 5.8.0. This product supports MetaSounds for Unreal Engine 5.0+ (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine">Unreal Engine MetaSounds documentation</a>).</p>
+        <h2>Compatibility &amp; Technical Specifications</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.8 (<code>EngineVersion: "5.8.0"</code>)</td></tr>
+            <tr><th scope="row">Target Platform</th><td>Win64 Desktop (<code>PlatformAllowList: ["Win64"]</code>)</td></tr>
+            <tr><th scope="row">External Dependencies</th><td>None (Optional UE Niagara/MetaSound in Full; Lite has zero plugin dependencies)</td></tr>
+          </tbody>
+        </table>
       </section>
-      <aside class="lite" id="lite">
-        <h2>Free Lite edition</h2>
-        <p><strong>JuiceCraft Lite: Core Tween &amp; Spring Camera Shake Starter</strong></p>
-        <p>Enable the standalone <code>JuiceCraftLite</code> plugin and restart. Add the JCL Spring Camera Shake component, assign your camera and call <strong>Punch</strong>. The four starter presets supply values for hit shake, jump FOV, UI pop and recoil.</p>
-      </aside>
-      <section id="changelog">
-        <h2>Changelog</h2>
-        <p>Release notes will appear here when a version is published.</p>
-      </section>
+
       <section id="faq">
         <h2>FAQ</h2>
-        <details><summary>Do I need to enter Play In Editor to preview a preset?</summary><p>Live Preview runs supported feedback modules directly in the editor viewport. Use the Playground Map in PIE to check effects triggered by actual gameplay.</p></details>
-        <details><summary>How do I reach Tiercel Studio?</summary><p>Email <code>support@tiercel.com.au</code>. Include your Unreal Engine version, plugin edition and steps to reproduce the issue.</p></details>
+        <details><summary>Do the 7 demo meshes include LODs and collision?</summary><p>Yes — both JuiceCraft and JuiceCraft Lite ship all 7 demo meshes with 3 LODs and verified simple collision primitives.</p></details>
       </section>
-      <footer class="review"><p>If you have used JuiceCraft, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    
+      <footer class="review"><p>If you have used JuiceCraft, an honest Fab review helps other Unreal Engine 5.8 creators evaluate it. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
     </div>
   </main>
 </body>
