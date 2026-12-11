@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StaticMesh blockout audit, Geometry Script XAtlas UVs, normal recomputation, pivot/scale normalization, collision baking and JSON/CSV export for UE 5.9.">
+  <title>ProtoClean: Blockout Mesh Audit, Geometry Script Cleanup & Export | ProtoClean | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>ProtoClean</h1>
+      <p>Geometry Script Mesh Normalization, Auto-XAtlas UV2, Collision & Audit Export (UE 5.9 Editor)</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#api">C++ API overview</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Copy <code>ProtoClean</code> (or <code>ProtoCleanLite</code>) into <code>Plugins/</code> in your UE 5.9 project, enable <strong>GeometryScripting</strong> and <strong>GeometryProcessing</strong> (Full edition), and rebuild.</li><li>Configure target bounds, pivot alignment, Nanite triangle threshold, LOD count, and collision method in <code>UProtoCleanSettings</code>.</li><li>Run <code>UProtoCleanPipelineLibrary::AnalyzeMesh</code>, <code>ProductionizeStaticMesh</code>, and <code>UProtoCleanSubsystem::ExportAudit</code> to JSON/CSV.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li><code>UProtoCleanPipelineLibrary</code>: Mesh audit (<code>FProtoCleanMeshAudit</code>), pivot/scale cleanup on <code>UDynamicMesh</code>, <code>AutoGenerateXAtlasMeshUVs</code> lightmap UVs, normal recomputation, Nanite/LOD settings, and collision generation (<code>EProtoCleanCollision</code>).</li><li><code>UProtoCleanSubsystem</code> &amp; <code>UProtoCleanSettings</code>: Batch StaticMesh JSON/CSV audit reporting and Project Settings.</li><li><code>ProtoCleanMath</code> &amp; <code>ProtoCleanTests</code>: Pure math helpers and native UE 5.9 automation tests (<code>FabKits.ProtoClean.*</code>).</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ProtoClean</th><td>$39.99</td><td>$119.99</td></tr>
+            <tr><th scope="row">ProtoCleanLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Plugin format</th><td>C++ Code Plugin (0 Static Meshes)</td></tr>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.9.0 (Win64 verified)</td></tr>
+            <tr><th scope="row">Fab category</th><td>Editor Tools &amp; Code Plugins</td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>GeometryScripting, GeometryProcessing (Full); None (Lite)</td></tr>
+            <tr><th scope="row">Automated tests</th><td>2 native UE 5.9 Automation Tests (FabKits.ProtoClean.*)</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="api">
+        <h2>C++ API overview</h2>
+        <ul>
+          <li><code>UProtoCleanPipelineLibrary</code>: <code>AnalyzeMesh</code>, <code>CleanAndNormalizeDynamicMesh</code>, <code>ApplyCollisionToStaticMesh</code>, <code>ProductionizeStaticMesh</code></li><li><code>UProtoCleanSubsystem::ExportAudit</code> (JSON &amp; CSV output)</li>
+        </ul>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>ProtoCleanLite: Free Mesh Bounds Inspector & Box Collision Utility</strong></p>
+        <p>Provides UProtoCleanLiteUtility (InspectMesh, AssignBoxCollision, ScaleFactor) with zero GeometryScripting plugin dependency.</p>
+      </aside>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Which Unreal Engine version does this package target?</summary><p>ProtoClean and ProtoCleanLite are natively compiled and verified on Unreal Engine 5.9.0 (Win64) via RunUAT BuildPlugin -Rocket and headless UnrealEditor-Cmd automation tests.</p></details>
+        <details><summary>Are any external or non-engine plugins required?</summary><p>ProtoClean (Full) requires the built-in Unreal Engine plugins GeometryScripting and GeometryProcessing. ProtoCleanLite requires zero external engine plugins.</p></details>
+      </section>
+      <footer class="review"><p>If you use ProtoClean, feedback helps us improve Tiercel Studio Unreal Engine tools. Support: support@tiercel.com.au</p></footer>
+    </div>
+  </main>
+</body>
+</html>

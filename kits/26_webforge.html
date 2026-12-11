@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unreal Engine 5.9 web runtime bridge, portal messaging hooks, query parsing, local storage and bundle budget auditor.">
+  <title>WebForge: Browser Bridge & Content Bundle Auditor | WebForge | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>WebForge</h1>
+      <p>Browser JS Bridge, Portal Dispatch, Storage & Bundle Budget Auditor (UE 5.9 C++ Code Plugin)</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#api">C++ API overview</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Copy <code>WebForge</code> (or <code>WebForgeLite</code>) into your UE 5.9 project's <code>Plugins/</code> folder and rebuild.</li><li>Enable the plugin in <strong>Edit &rarr; Plugins</strong> and configure <code>UWebForgeSettings</code> in Project Settings.</li><li>Access <code>UWebForgeBridgeSubsystem</code> via your GameInstance to parse query params, bridge JSON messages, and audit bundle sizes with <code>UWebForgeBundleAuditor</code>.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li><code>UWebForgeBridgeSubsystem</code> (UGameInstanceSubsystem): URL query decoding, localStorage/INI persistence, JSON event dispatch, audio unlock hooks, viewport orientation events, and portal messaging (<code>itch.io</code>, <code>Poki</code>, <code>CrazyGames</code>).</li><li><code>UWebForgeBundleAuditor</code> &amp; <code>UWebForgeSettings</code>: Bundle budget limits, warnings, and compression targets (<code>EWebForgeCompression</code>, <code>EWebForgePortal</code>).</li><li><code>WebForgeTests</code>: Native UE 5.9 automation tests (<code>FabKits.WebForge.Query</code>, <code>Storage</code>, <code>Bridge</code>, <code>Audit</code>).</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">WebForge</th><td>$49.99</td><td>$149.99</td></tr>
+            <tr><th scope="row">WebForgeLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Plugin format</th><td>C++ Code Plugin (0 Static Meshes)</td></tr>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.9.0 (Win64 verified)</td></tr>
+            <tr><th scope="row">Fab category</th><td>Programming &amp; Code Plugins</td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>None (Engine Core modules only)</td></tr>
+            <tr><th scope="row">Automated tests</th><td>4 native UE 5.9 Automation Tests (FabKits.WebForge.*)</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="api">
+        <h2>C++ API overview</h2>
+        <ul>
+          <li><code>QueryParameter</code>, <code>SetStorage</code>, <code>GetStorage</code>, <code>ReceiveMessage</code>, <code>SendPortalMessage</code>, <code>UnlockAudio</code>, <code>DispatchViewportEvent</code>, <code>DispatchBrowserMessage</code>, <code>PollInboundQueue</code></li><li><code>UWebForgeBundleAuditor::AuditContent(BudgetMB)</code></li>
+        </ul>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>WebForgeLite: Free URL Query &amp; JSON Event Bridge Starter</strong></p>
+        <p>Provides UWebForgeLiteUrlSubsystem with GetQueryParameter, DispatchJsonEvent, DispatchBrowserMessage, and PollInboundQueue in a standalone zero-dependency Win64 runtime plugin.</p>
+      </aside>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Which Unreal Engine version does this package target?</summary><p>WebForge and WebForgeLite are natively compiled and verified on Unreal Engine 5.9.0 (Win64) via RunUAT BuildPlugin -Rocket and headless UnrealEditor-Cmd automation tests.</p></details>
+        <details><summary>Are any external or non-engine plugins required?</summary><p>None. Both WebForge and WebForgeLite depend only on standard Unreal Engine Core, CoreUObject, Engine, and Json modules.</p></details>
+      </section>
+      <footer class="review"><p>If you use WebForge, feedback helps us improve Tiercel Studio Unreal Engine tools. Support: support@tiercel.com.au</p></footer>
+    </div>
+  </main>
+</body>
+</html>

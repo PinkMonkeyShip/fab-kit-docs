@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gaussian splat PLY parser, memory budget subsystem, crop/proxy volumes, tour camera, tint component and Geometry Script collision baker for UE 5.9.">
+  <title>SplatCraft: PLY Parser, Crop Volumes, Memory Budget & Collision Baker | SplatCraft | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>SplatCraft</h1>
+      <p>Gaussian Splat PLY Parser, Budget Subsystem, Crop Volumes & Geometry Script Proxy Baker (UE 5.9)</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#api">C++ API overview</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Copy <code>SplatCraft</code> (or <code>SplatCraftLite</code>) into <code>Plugins/</code> in your UE 5.9 project, enable <strong>GeometryScripting</strong> and <strong>GeometryProcessing</strong> (Full edition), and rebuild.</li><li>Parse ASCII or binary little-endian <code>.ply</code> clouds via <code>USplatCraftPlyParser::ParsePlyFile</code>.</li><li>Place <code>ASplatCraftProxyVolume</code>, <code>ASplatCraftTourCamera</code>, or <code>ASplatCraftCollisionBaker</code> and monitor VRAM budgets via <code>USplatCraftBudgetSubsystem</code>.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li><code>USplatCraftPlyParser</code>: ASCII &amp; binary little-endian PLY header/vertex parser producing <code>FGaussianSplatPoint</code> arrays and bounds summaries.</li><li><code>USplatCraftBudgetSubsystem</code> &amp; <code>ASplatCraftProxyVolume</code>: World VRAM budget calculation and box/sphere/capsule crop volumes (<code>ESplatCraftCropShape</code>).</li><li><code>USplatCraftCollisionLibrary</code> &amp; <code>ASplatCraftCollisionBaker</code>: Editor Geometry Script dynamic/static mesh proxy baker from splat point clouds.</li><li><code>USplatCraftRelightComponent</code> &amp; <code>ASplatCraftTourCamera</code>: Runtime material tint helper and guided tour spline/camera actor.</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SplatCraft</th><td>$59.99</td><td>$179.99</td></tr>
+            <tr><th scope="row">SplatCraftLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Plugin format</th><td>C++ Code Plugin (0 Static Meshes)</td></tr>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.9.0 (Win64 verified)</td></tr>
+            <tr><th scope="row">Fab category</th><td>Rendering / Code Plugins</td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>GeometryScripting, GeometryProcessing (Full); None (Lite)</td></tr>
+            <tr><th scope="row">Automated tests</th><td>3 native UE 5.9 Automation Tests (FabKits.SplatCraft.*)</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="api">
+        <h2>C++ API overview</h2>
+        <ul>
+          <li><code>USplatCraftPlyParser::ParsePlyFile</code>, <code>USplatCraftBudgetSubsystem::EstimateMemoryMB</code> / <code>CheckBudget</code></li><li><code>ASplatCraftProxyVolume::ContainsPoint</code>, <code>USplatCraftRelightComponent::ApplyTint</code></li><li><code>USplatCraftCollisionLibrary::BuildProxy</code> / <code>BakeProxyAsset</code> (Editor)</li>
+        </ul>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>SplatCraftLite: Free Splat Memory Budget & Crop Volume Starter</strong></p>
+        <p>Includes USplatCraftLiteBudgetComponent and ASplatCraftLiteCropVolume for standalone bounds containment and budget estimation with zero extra plugin dependencies.</p>
+      </aside>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Which Unreal Engine version does this package target?</summary><p>SplatCraft and SplatCraftLite are natively compiled and verified on Unreal Engine 5.9.0 (Win64) via RunUAT BuildPlugin -Rocket and headless UnrealEditor-Cmd automation tests.</p></details>
+        <details><summary>Are any external or non-engine plugins required?</summary><p>SplatCraft (Full) requires the built-in Unreal Engine plugins GeometryScripting and GeometryProcessing. SplatCraftLite has zero external plugin dependencies.</p></details>
+      </section>
+      <footer class="review"><p>If you use SplatCraft, feedback helps us improve Tiercel Studio Unreal Engine tools. Support: support@tiercel.com.au</p></footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editor safety rails, folder allowlists, blast-radius guards, actor transform/visibility checkpoints and audit log for UE 5.9.">
+  <title>AgentGuard: Editor Guardrails, Checkpoints & Audit Log | AgentGuard | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>AgentGuard</h1>
+      <p>Folder Allowlist Policy, Blast-Radius Guards, Audit Log & Actor Checkpoints (UE 5.9 Editor)</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#api">C++ API overview</a>
+        <a href="#lite">Free Lite</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Copy <code>AgentGuard</code> (or <code>AgentGuardLite</code>) into <code>Plugins/</code> in your UE 5.9 project and rebuild.</li><li>Configure read/write folder allowlists and blast-radius limits under <strong>Project Settings &rarr; AgentGuard Policy</strong>.</li><li>Invoke <code>UAgentGuardToolLibrary</code> preflight checks, save/restore actor states via <code>UAgentGuardCheckpointSubsystem</code>, and record operations with <code>UAgentGuardAuditLog</code>.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li><code>UAgentGuardPolicySettings</code>: Project Settings controlling allowed read/write paths, protected roots, max blast radius, and strict dry-run mode.</li><li><code>UAgentGuardToolLibrary</code>: 25+ Blueprint-callable path policy, dry-run preview, read/write validation, and blast-radius guard helpers.</li><li><code>UAgentGuardCheckpointSubsystem</code> &amp; <code>UAgentGuardAuditLog</code>: Transaction-free actor transform/label/visibility checkpoints and structured action audit trail.</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">AgentGuard</th><td>$39.99</td><td>$119.99</td></tr>
+            <tr><th scope="row">AgentGuardLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Plugin format</th><td>C++ Code Plugin (0 Static Meshes)</td></tr>
+            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.9.0 (Win64 verified)</td></tr>
+            <tr><th scope="row">Fab category</th><td>Editor Tools &amp; Code Plugins</td></tr>
+            <tr><th scope="row">Engine plugin dependencies</th><td>None (Engine Editor/Core modules only)</td></tr>
+            <tr><th scope="row">Automated tests</th><td>2 native UE 5.9 Automation Tests (FabKits.AgentGuard.*)</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="api">
+        <h2>C++ API overview</h2>
+        <ul>
+          <li><code>UAgentGuardToolLibrary</code>: <code>ValidateReadPaths</code>, <code>ValidateWritePaths</code>, <code>CheckBlastRadius</code>, <code>IsAssetPathProtected</code>, <code>DryRunPreviewAction</code>, plus folder/asset helpers.</li><li><code>UAgentGuardCheckpointSubsystem::SaveCheckpoint</code> / <code>RestoreCheckpoint</code>, <code>UAgentGuardAuditLog::RecordAction</code></li>
+        </ul>
+      </section>
+      <aside class="lite" id="lite">
+        <h2>Free Lite edition</h2>
+        <p><strong>AgentGuardLite: Free Folder Allowlist Preflight Starter</strong></p>
+        <p>Provides UAgentGuardLitePolicyLibrary (IsPathAllowed, Preflight) for read-only folder allowlist verification in Unreal Engine 5.9 Editor.</p>
+      </aside>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Which Unreal Engine version does this package target?</summary><p>AgentGuard and AgentGuardLite are natively compiled and verified on Unreal Engine 5.9.0 (Win64) via RunUAT BuildPlugin -Rocket and headless UnrealEditor-Cmd automation tests.</p></details>
+        <details><summary>Are any external or non-engine plugins required?</summary><p>None. Both AgentGuard and AgentGuardLite depend only on standard Unreal Engine Win64 Editor modules.</p></details>
+      </section>
+      <footer class="review"><p>If you use AgentGuard, feedback helps us improve Tiercel Studio Unreal Engine tools. Support: support@tiercel.com.au</p></footer>
+    </div>
+  </main>
+</body>
+</html>
