@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete setup, wire routing styles, topological auto-layout, native comment box auto-fitting, unused reroute pruning, batch graph health audit and full property reference for WireCraft and WireCraftLite on UE 5.9.">
+  <title>WireCraft: Blueprint Wire Routing, Auto-Layout &amp; Comment Studio | WireCraft | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>WireCraft</h1>
+      <p>Blueprint Wire Routing, Comment-Aware Auto-Layout &amp; Graph Health Studio (UE 5.9 Code Plugin)</p>
+      <nav aria-label="On this page">
+        <a href="#disclaimer">Media disclaimer</a>
+        <a href="#install">Installation (0 extra plugins)</a>
+        <a href="#walkthrough">Step-by-step editor guide</a>
+        <a href="#api">Blueprint / Python automation API</a>
+        <a href="#settings">Complete settings reference</a>
+        <a href="#lite">Free Lite guide</a>
+        <a href="#contents">Contents &amp; pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="disclaimer">
+        <h2>Media disclaimer &amp; package scope</h2>
+        <p><strong>Code-Only Editor Plugin Notice:</strong> WireCraft and WireCraftLite are native C++20 Editor code plugins. <strong>No pre-built Blueprint sample projects, Static Meshes, Textures, or Demo Maps are included</strong> (`0` Static Meshes, `0` Blueprints). Gallery screenshots visually illustrate how <code>FWireCraftPinConnectionFactory</code>, <code>UWireCraftLayoutLibrary</code>, and <code>SWireCraftInspectorTab</code> route wires, organize graph layouts, and audit any existing Blueprint in your project.</p>
+      </section>
+
+      <section id="install">
+        <h2>1. Installation &amp; Engine dependencies</h2>
+        <ol>
+          <li><strong>Copy plugin or install from Fab:</strong> Place <code>WireCraft</code> (or <code>WireCraftLite</code>) into your Unreal Engine 5.9.0 project's <code>Plugins/</code> folder (e.g., <code>Plugins/WireCraft/WireCraft.uplugin</code>) and compile Win64 Editor binaries when prompted.</li>
+          <li><strong>Zero external Engine plugins required:</strong> Open <strong>Edit &rarr; Plugins</strong>, search <code>WireCraft</code>, confirm it is enabled, and restart Unreal Editor if prompted. No extra third-party SDKs, Python libraries, or Beta Engine plugins are required.</li>
+        </ol>
+      </section>
+
+      <section id="walkthrough">
+        <h2>2. Step-by-step Editor &amp; WireCraft Studio walkthrough</h2>
+        <ol>
+          <li><strong>Choose your wire routing style immediately:</strong>
+            <ul>
+              <li>Open <strong>Edit &rarr; Project Settings &rarr; Plugins &rarr; WireCraft Graph Studio</strong> (<code>UWireCraftSettings</code>).</li>
+              <li>Select <strong>WireStyle</strong>: <strong>45-Degree Chamfer</strong> (<code>Chamfer45</code>, default), <strong>90-Degree Manhattan</strong> (<code>Manhattan90</code>), <strong>Rounded Subway</strong> (<code>SubwayRounded</code>), or <strong>Engine Default Bezier</strong> (<code>DefaultBezier</code>).</li>
+              <li>Adjust <code>PinStubLengthPx</code> (default <code>24.0</code>), <code>ChamferRadiusPx</code> (default <code>16.0</code>), and <code>BackEdgeDetourOffsetPx</code> (default <code>96.0</code>) so backward execution/data loops route cleanly below obstacles rather than cutting diagonally across nodes.</li>
+            </ul>
+          </li>
+          <li><strong>Open the WireCraft Studio Inspector tab:</strong>
+            <ul>
+              <li>Click <strong>Tools &rarr; WireCraft Studio</strong> in Unreal Editor's top menu bar to dock the <code>SWireCraftInspectorTab</code> Nomad window alongside your Blueprint Editor.</li>
+              <li>Open one or more Blueprint assets in the Blueprint Editor so they appear in WireCraft Studio.</li>
+            </ul>
+          </li>
+          <li><strong>Clean messy graphs &amp; preserve Comment boxes in one click:</strong>
+            <ul>
+              <li>Click <strong>Format Active Blueprints</strong>: runs topological layered column layout (`ComputeLayeredLayout`) preserving left-to-right execution order, snapping nodes cleanly to <code>GridSnapSizePx</code> (default <code>16 px</code>), and automatically resizing existing comment boxes when <code>bPreserveCommentGroupingsOnFormat</code> is enabled.</li>
+              <li>Click <strong>Auto-Fit Comments</strong>: recomputes bounding boxes around all nodes inside each <code>UEdGraphNode_Comment</code> with configurable <code>CommentPaddingPx</code> (`40 px`) and <code>CommentHeaderHeightPx</code> (`48 px`).</li>
+              <li>Click <strong>Prune Unused Reroutes</strong>: removes disconnected `UK2Node_Knot` reroute nodes cleanly inside a single Undo-able `FScopedTransaction`.</li>
+              <li>Click <strong>Cycle Wire Style</strong>: toggles live between 45-Degree Chamfer, 90-Degree Manhattan, Rounded Subway, and Engine Default Bezier and persists your preference.</li>
+              <li>Click <strong>Audit Open Blueprints</strong>: scans every EventGraph, Function graph, and Macro graph to report `Nodes`, `Comments`, `Orphans`, `Unused Reroutes`, `EventTick` occurrences, `EstimatedWireCrossings`, and `bOverNodeBudget`.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section id="api">
+        <h2>3. Blueprint Utility &amp; Python automation API</h2>
+        <ul>
+          <li><strong><code>UWireCraftEditorSubsystem</code> (UEditorSubsystem):</strong>
+            <ul>
+              <li><code>FormatBlueprint(Blueprint)</code> &mdash; Topological layout + optional comment auto-fit across all Ubergraph/Function/Macro pages.</li>
+              <li><code>AutoFitBlueprintComments(Blueprint)</code> &mdash; Auto-sizes all comment boxes cleanly inside Undo transactions.</li>
+              <li><code>PruneBlueprintUnusedReroutes(Blueprint)</code> &mdash; Deletes disconnected reroute knots.</li>
+              <li><code>AuditBlueprint(Blueprint, OutReports)</code> &mdash; Returns per-graph <code>FWireCraftGraphReport</code> structs with JSON summaries.</li>
+              <li><code>BatchAuditBlueprints(Blueprints, JsonPath, CsvPath, OutAuditedGraphs)</code> &mdash; Exports studio-wide CI graph health metrics to JSON and CSV.</li>
+              <li><code>CycleWireStyle()</code> / <code>FindOpenEditedBlueprints()</code></li>
+            </ul>
+          </li>
+          <li><strong><code>UWireCraftLayoutLibrary</code> (BlueprintFunctionLibrary):</strong>
+            <ul>
+              <li><code>FormatGraph(Graph)</code>, <code>FormatNodes(Graph, TargetNodes)</code>, <code>AlignNodes(Graph, Nodes, bHorizontalAxis)</code></li>
+              <li><code>WrapNodesInComment(Graph, Nodes, Title, Color)</code>, <code>AutoFitCommentBoxes(Graph)</code>, <code>PruneUnusedReroutes(Graph)</code></li>
+              <li><code>AnalyzeGraphHealth(Graph, AssetName, OutReport)</code>, <code>ComputeLayeredLayout(InputNodes, HSpacing, VSpacing, GridSnap)</code></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="settings">
+        <h2>4. Complete settings reference (<code>UWireCraftSettings</code>)</h2>
+        <table>
+          <thead><tr><th scope="col">Property</th><th scope="col">Category</th><th scope="col">Default / Range</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>WireStyle</code></td><td>WireCraft|Wire Routing</td><td><code>Chamfer45</code></td><td>Active wire routing style (`Chamfer45`, `Manhattan90`, `SubwayRounded`, `DefaultBezier`).</td></tr>
+            <tr><td><code>PinStubLengthPx</code></td><td>WireCraft|Wire Routing</td><td><code>24.0</code> (`8&ndash;96 px`)</td><td>Horizontal pin exit/entry stub before bending.</td></tr>
+            <tr><td><code>ChamferRadiusPx</code></td><td>WireCraft|Wire Routing</td><td><code>16.0</code> (`4&ndash;64 px`)</td><td>Corner chamfer / rounded subway radius.</td></tr>
+            <tr><td><code>BackEdgeDetourOffsetPx</code></td><td>WireCraft|Wire Routing</td><td><code>96.0</code> (`40&ndash;400 px`)</td><td>Vertical clearance below nodes for backward wires (`Start.X &gt; End.X`).</td></tr>
+            <tr><td><code>bApplyToBlueprintGraphs</code></td><td>WireCraft|Wire Routing</td><td><code>true</code></td><td>Enable WireCraft custom policy on Blueprint K2 graphs.</td></tr>
+            <tr><td><code>bApplyToNonBlueprintGraphs</code></td><td>WireCraft|Wire Routing</td><td><code>true</code></td><td>Reserved toggle for auxiliary schemas.</td></tr>
+            <tr><td><code>GridSnapSizePx</code></td><td>WireCraft|Auto Layout</td><td><code>16</code> (`8&ndash;64 px`)</td><td>Grid increment for node alignment and layout placement.</td></tr>
+            <tr><td><code>HorizontalSpacingPx</code></td><td>WireCraft|Auto Layout</td><td><code>112.0</code> (`32&ndash;400 px`)</td><td>Column-to-column gap between topological depth layers.</td></tr>
+            <tr><td><code>VerticalSpacingPx</code></td><td>WireCraft|Auto Layout</td><td><code>64.0</code> (`16&ndash;256 px`)</td><td>Row-to-row gap within the same execution/data layer.</td></tr>
+            <tr><td><code>CommentPaddingPx</code></td><td>WireCraft|Comments</td><td><code>40.0</code> (`8&ndash;128 px`)</td><td>Margin added around member nodes when auto-fitting comments.</td></tr>
+            <tr><td><code>CommentHeaderHeightPx</code></td><td>WireCraft|Comments</td><td><code>48.0</code> (`24&ndash;128 px`)</td><td>Extra top title-bar clearance reserved for comment headers.</td></tr>
+            <tr><td><code>bPreserveCommentGroupingsOnFormat</code></td><td>WireCraft|Comments</td><td><code>true</code></td><td>Automatically calls <code>AutoFitCommentBoxes</code> after formatting.</td></tr>
+            <tr><td><code>NodeCountWarningBudget</code></td><td>WireCraft|Graph Audit</td><td><code>80</code> (`10&ndash;500`)</td><td>Threshold flagging oversized graphs in <code>FWireCraftGraphReport::bOverNodeBudget</code>.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside class="lite" id="lite">
+        <h2>5. Free WireCraftLite guide</h2>
+        <p><strong>WireCraft Lite: Free 45&deg;/90&deg; Blueprint Wire Router &amp; Grid Aligner</strong> installs directly into <code>Plugins/WireCraftLite/</code> with zero external plugin dependencies.</p>
+        <ul>
+          <li>Configure <strong>Edit &rarr; Project Settings &rarr; Plugins &rarr; WireCraft Lite</strong> (`UWireCraftLiteSettings`): <code>WireStyle</code> (`Chamfer45`, `Manhattan90`, `DefaultBezier`), <code>PinStubLengthPx (24.0)</code>, and <code>GridSnapSizePx (16)</code>.</li>
+          <li>Call <code>UWireCraftLiteLibrary::SnapGraphNodesToGrid(Graph)</code> or <code>UWireCraftLiteLibrary::AutoFitCommentBox(Graph, CommentBox, PaddingPx)</code> from Editor Utility Blueprints or Python.</li>
+        </ul>
+      </aside>
+
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">WireCraft</th><td>$39.99</td><td>$119.99</td></tr>
+            <tr><th scope="row">WireCraftLite</th><td colspan="2">Free</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <tbody>
+            <tr><th scope="row">Format</th><td>C++20 Code Plugin (`0` Static Meshes, `0` Blueprints)</td></tr>
+            <tr><th scope="row">Target Engine &amp; Platform</th><td>Unreal Engine 5.9.0 (Win64)</td></tr>
+            <tr><th scope="row">Required Engine Plugins</th><td>None (Engine Core &amp; GraphEditor modules only)</td></tr>
+            <tr><th scope="row">Automated Tests (Full)</th><td>3 native tests (`FabKits.WireCraft.WireRouting`, `LayoutAndComments`, `GraphHealthAudit`)</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Does WireCraft conflict with comment boxes or require a separate comment plugin?</summary><p>No. WireCraft includes native comment-box auto-fitting (<code>AutoFitCommentBoxes</code> and <code>WrapNodesInComment</code>) built directly into the same Undo transaction as graph formatting.</p></details>
+        <details><summary>Can I revert every layout or cleanup edit?</summary><p>Yes. Every formatting, alignment, comment resize, and reroute cleanup operation wraps mutations in an Unreal <code>FScopedTransaction</code> so Ctrl+Z restores the exact prior graph layout.</p></details>
+      </section>
+
+      <footer class="review"><p>If you use WireCraft, feedback helps us improve Tiercel Studio Unreal Engine tools. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
+    </div>
+  </main>
+</body>
+</html>
