@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="24 physically eroded terrain heightmap sets (6 Hero 4K + 18 2K biomes) with 16-bit PNG, EXR, Normal, RGBA Splat, AO, 36 radial 16-bit brushes, and 12 FBX/GLB meshes.">
+  <title>TerraCarve — 24 Hydraulic-Eroded Terrain Heightmaps (2K/4K EXR+PNG), Splat Masks &amp; 36 Brushes | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>TerraCarve</h1>
+      <p>TerraCarve — 24 Hydraulic-Eroded Terrain Heightmaps (2K/4K EXR+PNG), Splat Masks &amp; 36 Brushes</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#details">Technical details</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Import any _Height16.png or _Height32.exr into Unreal Engine Landscape, Unity Terrain, Godot Terrain3D, Gaea, or Blender Displace modifier.</li>
+          <li>Plug the matching _Splat_RGBA.png channels (R=Slope, G=Flow, B=Sediment, A=Curvature) directly into your auto-material layer blend.</li>
+          <li>Load the 36 radial stamps from 02_Landscape_Brushes_16bit/ into any landscape or sculpting brush tool without square edge artifacts.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>24 Eroded Biomes across 6 families (Alpine Ridges, Volcanic Calderas, Desert Canyons, Coastal Fjords, River Deltas, Alien Plateaus)</li>
+          <li>Generated with multi-pass hydraulic flow + sediment deposition + thermal talus relaxation</li>
+          <li>36 Seamless 16-bit Radial Sculpt Brushes (2048x2048) with verified zero border pixels</li>
+          <li>12 Ready-to-Use Displaced Hero Terrain Preview Meshes in FBX, GLB, and Blender Showcase (.blend).</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">TerraCarve Complete</th><td>29.99</td><td>79.99</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Materials &amp; Textures / Nature &amp; Terrain</td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>TC</code></td></tr>
+            <tr><th scope="row">Engine compatibility</th><td>Unreal Engine, Unity, Godot 4, Blender 4.2 - 5.2+</td></tr>
+          </tbody>
+        </table>
+        <h3>Included formats</h3>
+        <ul>
+          <li>16-Bit Height PNG + EXR + Normal + RGBA Splat + AO</li>
+          <li>36 Radial 16-Bit Sculpt Brushes (2K)</li>
+          <li>12 Displaced FBX/GLB Meshes + .blend</li>
+        </ul>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can TerraCarve be used across Unreal, Unity, Godot, and Blender?</summary><p>Yes. All included files use open or standard interchange formats with zero Unreal C++ plugin lock-in.</p></details>
+        <details><summary>Will the landscape sculpt brushes leave square seams when stamping?</summary><p>No. Every brush uses a smooth radial falloff mask that reaches exact zero before the image border.</p></details>
+      </section>
+      <footer class="review"><p>If you have used TerraCarve, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
+    </div>
+  </main>
+</body>
+</html>

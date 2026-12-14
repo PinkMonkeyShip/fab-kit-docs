@@ -642,6 +642,132 @@
         "1-click StaticMesh/Nanite-guarded bake and Geometry Script automation verification suite"
       ],
       "paid_edition": "ConduitRig"
+    },
+    {
+      "slug": "32_prismtrim",
+      "kit_prefix": "PrismTrim",
+      "kit_upper": "PRISMTRIM",
+      "short_prefix": "PT",
+      "wave": "6",
+      "fab_title": "PrismTrim \u2014 28 Seamless Stylized, Fabric & Sci-Fi PBR Materials + 4K Trim Sheets",
+      "primary_category": "Materials & Textures / Variety",
+      "price_personal_usd": 39.99,
+      "price_pro_usd": 99.99,
+      "features": [
+        "8 Stylized Surfaces (2048x2048): Carved Stone, Painted Planks, Moss Flagstones, Plaster, Thatch, Slate, Cobble, Terracotta",
+        "8 Fabric and Textile Materials (2048x2048): Herringbone Wool, Quilted Gambeson, Linen, Velvet, Chainmail, Stitched Leather, Canvas, Tapestry",
+        "8 Sci-Fi Hard-Surface Materials (2048x2048): Brushed Titanium, Hex Carbon, Hazard Grating, Anodized Hull, Radiator Grille, Conduit, Thermal Tiles, Foundry Iron",
+        "4 Multi-Band Modular Trim Sheets (4096x4096): Sci-Fi Corridor, Timber and Stone, Pipe and Bolt, Fantasy Ornamental Stone"
+      ],
+      "paid_edition": "PrismTrim"
+    },
+    {
+      "slug": "33_echochamber",
+      "kit_prefix": "EchoChamber",
+      "kit_upper": "ECHOCHAMBER",
+      "short_prefix": "EC",
+      "wave": "6",
+      "fab_title": "EchoChamber \u2014 240 Mastered Game SFX, UI, Footsteps, Combat & Ambience Loops",
+      "primary_category": "Audio / Sound Effects",
+      "price_personal_usd": 29.99,
+      "price_pro_usd": 79.99,
+      "features": [
+        "60 UI and HUD SFX (wood/ceramic clicks, sci-fi holo beeps, confirm chimes, error buzzes, inventory latches, sliders)",
+        "50 Footsteps and Foley variations across 10 surfaces (Stone, Wood, Grass, Gravel, Snow, Puddle, Metal Grate, Cloth, Armor, Mud)",
+        "45 Combat and Weapon SFX (sword slashes, parry clangs, heavy impacts, bow releases, shield blocks)",
+        "45 Magic and Sci-Fi SFX + 20 Seamless 6-second Ambience Loops + 20 Stingers and Pickups"
+      ],
+      "paid_edition": "EchoChamber"
+    },
+    {
+      "slug": "34_celestiadome",
+      "kit_prefix": "CelestiaDome",
+      "kit_upper": "CELESTIADOME",
+      "short_prefix": "CD",
+      "wave": "6",
+      "fab_title": "CelestiaDome \u2014 18 8K Equirectangular EXR Space Skyboxes, Stylized Skies & Studio HDRIs",
+      "primary_category": "HDRI / Skies & Studios",
+      "price_personal_usd": 24.99,
+      "price_pro_usd": 69.99,
+      "features": [
+        "6 Deep Space and Sci-Fi Nebulae (Crimson Ion, Emerald Pulsar, Binary Starfield, Ringed Gas Giant, Cyan Warp, Violet Supernova)",
+        "6 Stylized Atmospheric Skies (Golden Hour Clouds, Twilight Aurora, Sunset Desert, Overcast Storm, Alpine Dawn, Moonlit Starfield)",
+        "6 Studio Lighting Domes (3-Point Softbox, Automotive Overhead Strip, Jewelry Specular, Portrait Ring, Dual Neon, Clay Turntable)",
+        "Zero polar pinch or azimuth seams with true linear >14 EV dynamic range highlights."
+      ],
+      "paid_edition": "CelestiaDome"
+    },
+    {
+      "slug": "35_glyphforge",
+      "kit_prefix": "GlyphForge",
+      "kit_upper": "GLYPHFORGE",
+      "short_prefix": "GF",
+      "wave": "6",
+      "fab_title": "GlyphForge \u2014 2D Game UI Kit, 3 Complete 9-Slice Themes & 240 Vector Icons",
+      "primary_category": "UI Kits / HUDs",
+      "price_personal_usd": 29.99,
+      "price_pro_usd": 79.99,
+      "features": [
+        "240 Icons across 8 Categories (Weapons, Armor, Potions, Resources, Magic, Map, Buffs, System) in both PNG and SVG",
+        "8 Pre-Packed Category Sprite Atlases (3072x2560 RGBA)",
+        "3 Complete 9-Slice Themes (DarkFantasyGold, SciFiHoloCyan, CozyParchmentWood) with 30 UI elements each",
+        "Machine-readable ui_manifest.json documenting exact 9-slice border insets and asset paths."
+      ],
+      "paid_edition": "GlyphForge"
+    },
+    {
+      "slug": "36_bastionkit",
+      "kit_prefix": "BastionKit",
+      "kit_upper": "BASTIONKIT",
+      "short_prefix": "BK",
+      "wave": "6",
+      "fab_title": "BastionKit \u2014 48 Modular Stylized Harbor & Tavern 3D Kitbash Pack (FBX + GLB + Blender)",
+      "primary_category": "3D Models / Environments / Towns & Villages",
+      "price_personal_usd": 49.99,
+      "price_pro_usd": 129.99,
+      "features": [
+        "16 Modular Architecture Pieces (Walls, Doorway, Window, Gables, Sloped Roofs, Plinths, Balconies, Stairs, Beams, Chimney) snapped to 1m/2m/4m grid",
+        "16 Harbor and Dock Props (Boardwalk Planks, Pilings, Bollard, Crane Hoist, Barrels, Crates, Lanterns, Canopy, Archway)",
+        "16 Tavern Interior Props (Tables, Chairs, Bar Counters, Tankards, Bottles, Kegs, Hearth, Chest, Chandelier, Rug, Cauldron)",
+        "Shared cohesive 2048x2048 stylized PBR Atlas (BaseColor, Normal GL/DX, Roughness, Metallic, AO, ORM) + asset_catalog.json."
+      ],
+      "paid_edition": "BastionKit"
+    },
+    {
+      "slug": "37_terracarve",
+      "kit_prefix": "TerraCarve",
+      "kit_upper": "TERRACARVE",
+      "short_prefix": "TC",
+      "wave": "6",
+      "fab_title": "TerraCarve \u2014 24 Hydraulic-Eroded Terrain Heightmaps (2K/4K EXR+PNG), Splat Masks & 36 Brushes",
+      "primary_category": "Materials & Textures / Nature & Terrain",
+      "price_personal_usd": 29.99,
+      "price_pro_usd": 79.99,
+      "features": [
+        "24 Eroded Biomes across 6 families (Alpine Ridges, Volcanic Calderas, Desert Canyons, Coastal Fjords, River Deltas, Alien Plateaus)",
+        "Generated with multi-pass hydraulic flow + sediment deposition + thermal talus relaxation",
+        "36 Seamless 16-bit Radial Sculpt Brushes (2048x2048) with verified zero border pixels",
+        "12 Ready-to-Use Displaced Hero Terrain Preview Meshes in FBX, GLB, and Blender Showcase (.blend)."
+      ],
+      "paid_edition": "TerraCarve"
+    },
+    {
+      "slug": "38_forgebridge",
+      "kit_prefix": "ForgeBridge",
+      "kit_upper": "FORGEBRIDGE",
+      "short_prefix": "FB",
+      "wave": "6",
+      "fab_title": "ForgeBridge \u2014 Blender Batch Exporter Add-On (UE/Unity/Godot) + 60 2K Sculpt Alpha Brushes",
+      "primary_category": "Tools & Plugins / Modeling",
+      "price_personal_usd": 24.99,
+      "price_pro_usd": 69.99,
+      "features": [
+        "Blender Batch Exporter Add-On with target presets for Unreal Engine (UCX_), Unity (_col), and Godot 4 (-col)",
+        "Automatic LOD0 / LOD1 / LOD2 mesh decimation, bounding collision box generation, FBX + GLB dual export, and JSON manifest output",
+        "Unity C# ForgeBridgeAssetPostprocessor.cs editor helper for hands-free texture/LOD/collider setup",
+        "60 Seamless Radial 2K Sculpt Alphas (16-bit PNG + EXR + packed .blend): 20 Rock/Cliff, 20 Hard-Surface Bolts/Vents, 20 Wood/Bark/Fabric."
+      ],
+      "paid_edition": "ForgeBridge"
     }
   ]
 }
