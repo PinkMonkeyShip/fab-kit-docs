@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="True-to-scale 2D floorplan-to-3D modular building generator for Blender 4.2-5.2+ paired with 40 metric architectural modules, 6 pre-baked enterable hero buildings (FBX LOD0-2, GLB PBR, Blender Asset Library), 4K PBR atlas, 8 floorplans, and Unity importer.">
+  <title>PlanForge — 2D Floorplan-to-3D Modular Building Generator &amp; 40-Piece Kit | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>PlanForge</h1>
+      <p>PlanForge — 2D Floorplan-to-3D Modular Building Generator &amp; 40-Piece Kit</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#reference">Command and asset reference</a>
+        <a href="#details">Technical details</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Immediate Drop-In 3D Assets: Import any of the 40 modular pieces or 6 complete enterable hero buildings from PlanForge_FBX_LODs_And_Buildings.zip (Unreal/Unity) or PlanForge_GLB_PBR.zip (Godot/Three.js) with embedded LOD0/LOD1/LOD2 and collision.</li>
+          <li>Blender Asset Library: Unzip PlanForge_Blender_Generator_And_Kit.zip and register its folder under Edit -&gt; Preferences -&gt; File Paths -&gt; Asset Libraries to drag and drop all 40 modules and 6 buildings from PlanForge_ModularKit_Complete.blend.</li>
+          <li>2D-Floorplan-to-3D Generator: Copy the unpacked planforge_builder/ folder into your Blender scripts/addons directory, open View3D -&gt; N-panel -&gt; PlanForge, pick any bundled 2D floorplan JSON (or a selected 2D Blender polygon), choose one of 4 architectural Style Presets, toggle Enterable Interior Shell, and click Generate &amp; Bake Building.</li>
+          <li>Standalone CLI &amp; Unity Importer: Run python3 planforge_cli floorplans/01_EuropeanCornerBakery.json out.obj --style EuropeanCorner --lod 0 for headless OBJ export, or drop Unity/Editor/PlanForgeBuildingImporter.cs into Assets/Editor/ to automatically wire LODGroups, convex colliders, and linear Normal/ORM textures on imported PlanForge FBXs.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>Unpacked Blender 4.2-5.2+ 2D-Floorplan-to-3D Generator supporting orthogonal and angled footprints, courtyards, multi-story setbacks, 4 architectural Style Presets (EuropeanCorner, IndustrialLoft, MediterraneanCourtyard, ModernCommercial), bring-your-own kit overrides, enterable interior shells with doorway cutouts and stairwells, and one-click LOD0-2 + collision bake</li>
+          <li>40 Metric Modular Architectural Pieces (10 Ground Storefronts, 10 Upper Facades &amp; Windows, 10 Roofs &amp; Rooftop Modules, 10 Walkable Interior &amp; Stair Modules) snapped to 1m/2m/4m pivots</li>
+          <li>6 Pre-Baked Enterable Hero Buildings (European Corner Bakery, Industrial Loft Warehouse, Mediterranean Courtyard Townhouse, Civic Clocktower Hall, Market Hall Arcade, Rowhouse Terrace Block) with walkable interiors and LOD0/LOD1/LOD2</li>
+          <li>Cohesive 4096x4096 16-Surface Architectural PBR Atlas (BaseColor, Normal_GL, Normal_DX, Roughness, Metallic, AO, ORM)</li>
+          <li>8 Editable 2D Floorplan JSON/SVG Blueprints, standalone Python floorplan CLI, and Unity Editor auto-importer.</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PlanForge Complete</th><td>69.99</td><td>179.99</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="reference">
+        <h2>Command and asset reference</h2>
+        <table>
+          <thead><tr><th scope="col">Entry point / Asset</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>PF_Mod_01 .. PF_Mod_40</code></th><td>40 metric grid-snapping modular facade, roof, and walkable interior meshes (FBX LOD0-2 + GLB + .blend).</td></tr>
+            <tr><th scope="row"><code>PF_Hero_01 .. PF_Hero_06</code></th><td>6 pre-baked complete enterable hero buildings generated directly from the bundled floorplan JSONs.</td></tr>
+            <tr><th scope="row"><code>planforge_builder/ (Blender N-panel)</code></th><td>Generates custom multi-story buildings with enterable interiors, LOD0-2, and collision from 2D polygons or JSON.</td></tr>
+            <tr><th scope="row"><code>PF_ArchAtlas_* (4096x4096)</code></th><td>16-quadrant cohesive architectural PBR atlas in BaseColor, Normal GL/DX, Roughness, Metallic, AO, and ORM.</td></tr>
+            <tr><th scope="row"><code>Unity/Editor/PlanForgeBuildingImporter.cs</code></th><td>Automated Unity AssetPostprocessor configuring LODGroups, colliders, and PBR maps.</td></tr>
+          </tbody>
+        </table>
+        <h3>Gallery showcase and sample fixtures</h3>
+        <p>All 6 hero buildings, cutaway enterable interior views, and all 40 modular pieces shown in the Fab gallery are literally bundled in the FBX, GLB, and Blender release archives. Only the neutral studio floor plane is render-only.</p>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>3D Models / Environments / Towns &amp; Villages</td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>PF</code></td></tr>
+            <tr><th scope="row">Engine compatibility</th><td>Unreal Engine, Unity, Godot 4, Three.js, and Blender 4.2 - 5.2+</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+        <h3>Included formats</h3>
+        <ul>
+          <li>Blender Asset Library &amp; Generator (PlanForge_Blender_Generator_And_Kit.zip) — Unpacked planforge_builder/ Blender 4.2-5.2+ Extension + PlanForge_ModularKit_Complete.blend (40 modules + 6 hero buildings)</li>
+          <li>FBX with LOD0/LOD1/LOD2 + Collision (PlanForge_FBX_LODs_And_Buildings.zip) — 40 modular FBX pieces + 6 pre-baked enterable hero buildings + 4K PBR Architectural Atlas (BaseColor, Normal GL/DX, Roughness, Metallic, AO, ORM)</li>
+          <li>Self-Contained PBR GLB (PlanForge_GLB_PBR.zip) — All 40 modular pieces + 6 enterable hero buildings as ready-to-drop GLBs</li>
+          <li>Additional Files (PlanForge_Floorplans_Presets_And_Unity.zip) — 8 editable 2D floorplan JSON/SVG blueprints, 4 style presets, standalone Python CLI, and Unity Editor PlanForgeBuildingImporter.cs</li>
+        </ul>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can PlanForge be used across multiple engines and pipelines?</summary><p>Yes. All bundled tools, scripts, and 3D assets use clean open or standard interchange formats without proprietary lock-in.</p></details>
+        <details><summary>Are the 6 pre-baked hero buildings actually enterable?</summary><p>Yes. Every hero building includes walkable interior floor slabs, room partitions, doorway cutouts, and staircase shafts, and you can toggle Enterable Interior Shell on or off when generating new buildings from custom 2D floorplans.</p></details>
+      </section>
+      <footer class="review"><p>If you have used PlanForge, an honest Fab review helps other creators decide whether it fits their project. Need help? Contact support@tiercel.com.au.</p></footer>
+    </div>
+  </main>
+</body>
+</html>

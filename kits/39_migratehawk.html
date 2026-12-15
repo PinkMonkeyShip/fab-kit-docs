@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pre-flight version migration auditor and safe autofixer for Unreal Engine 5.4 to 5.8 and Unity 2022 to Unity 6 LTS projects, with Unity Editor Window, 100+ JSON rules, zero-dependency Python CLI, and SARIF 2.1.0 CI gates.">
+  <title>MigrateHawk — UE 5.4-5.8 &amp; Unity Upgrade Migration &amp; Deprecation Auditor | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>MigrateHawk</h1>
+      <p>MigrateHawk — UE 5.4-5.8 &amp; Unity Upgrade Migration &amp; Deprecation Auditor</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#reference">Command and asset reference</a>
+        <a href="#details">Technical details</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Unity Editor: Import MigrateHawk_Unity_MigrationAuditor.unitypackage into any Unity 2021.3+ or Unity 6 project, then open Tools -&gt; Tiercel -&gt; MigrateHawk Upgrade Auditor.</li>
+          <li>Select either your current Unity project or an external Unreal Engine 5.4-5.8 project folder (or test immediately on Assets/Tiercel/MigrateHawk/Samples/DemoMigrationProject), pick target profile (UE_5_8, UE_5_7, or Unity_6_0_LTS), and click Run Audit.</li>
+          <li>Review Blocker, Warning, and PerfRisk findings; click Preview Safe Autofix (Dry Run) before applying safe automated fixes with automatic .bak backups, or export Interactive HTML / Markdown / JSON reports.</li>
+          <li>CLI &amp; CI/CD: Unzip MigrateHawk_CLI_And_UE5_RulePacks.zip and run: python3 -m migratehawk_cli ./path/to/project --profile UE_5_8 --out ./audit --ci (writes HTML, Markdown, JSON, and SARIF 2.1.0 reports).</li>
+          <li>Safe Autofix &amp; Rollback via CLI: Run python3 -m migratehawk_cli ./path/to/project --profile UE_5_8 --fix --dry-run to inspect unified diffs, then --fix --apply (which writes a rollback manifest for one-command --rollback &lt;manifest.json&gt;).</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>60+ curated Unreal Engine 5.4 to 5.8 upgrade rules covering .uplugin descriptors, .uproject manifests, .Build.cs IncludeOrderVersion and DefaultBuildSettings, strict MSVC/IWYU headers, UHT Category specifiers, deprecated Physics/Input APIs, DefaultEngine.ini Lumen/Nanite/VSM/Substrate CVar shifts, and .uasset header deprecation checks</li>
+          <li>40+ curated Unity 2022 to Unity 6 LTS rules covering URP RenderGraph ScriptableRenderPass migration, FindFirstObjectByType, Rigidbody linearVelocity, Physics.simulationMode, InputSystem transitions, and Android Vulkan/IL2CPP checks</li>
+          <li>Non-destructive Safe Autofixer with unified diff dry-run preview, automatic backup directory, and deterministic JSON rollback manifest</li>
+          <li>CI/CD Ready: Exports Interactive HTML Dashboard, Markdown upgrade checklists, JSON telemetry, and SARIF 2.1.0 for GitHub Code Scanning plus Unity batchmode MigrateHawkCiRunner.RunCiGate</li>
+          <li>Includes complete DemoMigrationProject sample fixture so you can test scanning, autofixing, and report generation in under 30 seconds.</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MigrateHawk Complete</th><td>49.99</td><td>129.99</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="reference">
+        <h2>Command and asset reference</h2>
+        <table>
+          <thead><tr><th scope="col">Entry point / Asset</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>Tools -&gt; Tiercel -&gt; MigrateHawk Upgrade Auditor</code></th><td>Opens the interactive Unity Editor audit, dry-run autofix, and report export window.</td></tr>
+            <tr><th scope="row"><code>MigrateHawkCiRunner.RunCiGate</code></th><td>Unity batchmode CI entry point returning exit code 1 when Blocker issues are found.</td></tr>
+            <tr><th scope="row"><code>python3 -m migratehawk_cli &lt;dir&gt; --profile UE_5_8 --out audit --ci</code></th><td>Scans an Unreal Engine or Unity project and writes HTML, Markdown, JSON, and SARIF 2.1.0 reports.</td></tr>
+            <tr><th scope="row"><code>python3 -m migratehawk_cli &lt;dir&gt; --fix --dry-run / --apply</code></th><td>Previews unified diffs or applies safe automated updates with rollback manifest creation.</td></tr>
+            <tr><th scope="row"><code>python3 -m migratehawk_cli --rollback &lt;manifest.json&gt;</code></th><td>Restores every modified file back to its pre-autofix backup state.</td></tr>
+          </tbody>
+        </table>
+        <h3>Gallery showcase and sample fixtures</h3>
+        <p>Every chart, finding table, and unified diff displayed in the gallery images is generated directly by running MigrateHawk on the bundled DemoMigrationProject fixture included inside both the UnityPackage and CLI release archives.</p>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Tools &amp; Plugins / Engine Tools</td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>MH</code></td></tr>
+            <tr><th scope="row">Engine compatibility</th><td>Unity 2021.3 - Unity 6 LTS (Editor Window + Batchmode) &amp; Unreal Engine 5.4 - 5.8 (Python CLI + Rule Packs)</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+        <h3>Included formats</h3>
+        <ul>
+          <li>Native UnityPackage (MigrateHawk_Unity_MigrationAuditor.unitypackage) — Assets/Tiercel/MigrateHawk/Editor + JSON Rule Packs + DemoMigrationProject fixture</li>
+          <li>Cross-Engine Additional Files (MigrateHawk_CLI_And_UE5_RulePacks.zip) — Zero-dependency Python 3.10+ CLI, 100+ UE 5.4-5.8 and Unity 6 rules, GitHub Actions SARIF workflow, DemoMigrationProject fixture</li>
+        </ul>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can MigrateHawk be used across multiple engines and pipelines?</summary><p>Yes. All bundled tools, scripts, and 3D assets use clean open or standard interchange formats without proprietary lock-in.</p></details>
+        <details><summary>Does MigrateHawk modify project files without confirmation?</summary><p>No. Scans are strictly read-only, autofixes default to --dry-run unified diff preview, and --apply writes timestamped backups plus a rollback manifest so every edit can be reverted cleanly.</p></details>
+      </section>
+      <footer class="review"><p>If you have used MigrateHawk, an honest Fab review helps other creators decide whether it fits their project. Need help? Contact support@tiercel.com.au.</p></footer>
+    </div>
+  </main>
+</body>
+</html>

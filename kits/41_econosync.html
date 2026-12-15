@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two-way JSON/CSV/Google Sheets live-sync data pipeline, nested struct and GameplayTag validator, vectorized Monte Carlo economy simulator, UE5 DataTable exporter, and SHA-256 signed runtime hot-patch loader.">
+  <title>EconoSync — Live-Sync JSON/CSV DataTable &amp; Monte Carlo Economy Balancer | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>EconoSync</h1>
+      <p>EconoSync — Live-Sync JSON/CSV DataTable &amp; Monte Carlo Economy Balancer</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#reference">Command and asset reference</a>
+        <a href="#details">Technical details</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Unity Editor: Import EconoSync_Unity_EconomyBalancer.unitypackage and open Tools -&gt; Tiercel -&gt; EconoSync Live-Sync &amp; Balancer.</li>
+          <li>Point the FileSystemWatcher at Assets/Tiercel/EconoSync/Samples/RPG_Economy (or a Google Sheets CSV export URL) to validate nested structs, GameplayTags, numeric bounds, and foreign-key item IDs with instant Play Mode hot-reload.</li>
+          <li>Open the Monte Carlo Balancer tab to run 1,000 to 50,000 simulated player progression/loot/sink ticks on a background thread and inspect P5/P50/P95 wealth curves, inflation alerts, soft-lock detection, and DPS-per-cost Pareto outliers.</li>
+          <li>UE5 &amp; Cross-Engine Bridge: Click Export UE5 DataTable JSON/CSV in Unity, or run python3 -m econosync_engine convert to convert validated tables cleanly into Unreal UDataTable JSON and CSV files.</li>
+          <li>Runtime Hot-Patching: Sign balance override bundles with python3 -m econosync_engine sign and verify with verify, then load them safely at runtime via EconoSyncHotPatchLoader without recooking asset bundles.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>Zero-restart Play Mode Live Sync watching local JSON, CSV, and Google Sheets CSV export endpoints into EconoSyncDatabase ScriptableObjects</li>
+          <li>Strict Schema &amp; GameplayTag Validator catching broken enums, unregistered hierarchical tags, out-of-range floats, duplicate keys, and broken loot/recipe item references before import</li>
+          <li>Headless Vectorized Monte Carlo Economy Engine (Unity background threads + Python/NumPy/Colab GPU notebook) computing P5/P25/P50/P75/P95 progression quantiles, Gini inequality, inflation rate, soft-lock rate, and Z-score DPS/cost Pareto outliers</li>
+          <li>UE5 DataTable JSON/CSV round-trip exporter formatting Name row keys and nested struct columns cleanly for Unreal Engine import</li>
+          <li>Lightweight SHA-256 signed Runtime Hot-Patch Loader with zero UnityEditor dependencies in Assets/Tiercel/EconoSync/Runtime/</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">EconoSync Complete</th><td>59.99</td><td>149.99</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="reference">
+        <h2>Command and asset reference</h2>
+        <table>
+          <thead><tr><th scope="col">Entry point / Asset</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>Assets/Tiercel/EconoSync/Runtime/EconoSyncDatabase.cs</code></th><td>ScriptableObject data store with O(1) lookup and OnEconomyHotReloaded live Play Mode events.</td></tr>
+            <tr><th scope="row"><code>Assets/Tiercel/EconoSync/Runtime/EconoSyncHotPatchLoader.cs</code></th><td>Signed JSON/CSV runtime override loader with SHA-256 manifest tamper verification.</td></tr>
+            <tr><th scope="row"><code>Tools -&gt; Tiercel -&gt; EconoSync Live-Sync &amp; Balancer</code></th><td>Editor watcher, diff preview, schema validator, UE5 DataTable exporter, and Monte Carlo curve inspector.</td></tr>
+            <tr><th scope="row"><code>python3 -m econosync_engine simulate ...</code></th><td>Runs vectorized Monte Carlo economy trajectories and exports interactive HTML + JSON reports.</td></tr>
+            <tr><th scope="row"><code>python3 -m econosync_engine convert ...</code></th><td>Converts validated economy tables between JSON, CSV, and Unreal Engine UDataTable JSON/CSV.</td></tr>
+          </tbody>
+        </table>
+        <h3>Gallery showcase and sample fixtures</h3>
+        <p>Every progression fan curve, DPS-per-cost Pareto outlier scatter plot, and schema diagnostics view shown in the gallery is generated directly from the bundled RPG_Economy and Survival_CityBuilder sample datasets.</p>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Tools &amp; Plugins / Engine Tools</td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>ES</code></td></tr>
+            <tr><th scope="row">Engine compatibility</th><td>Unity 2021.3 - Unity 6 LTS (Runtime + Editor), Unreal Engine 5 DataTable JSON/CSV Bridge, Python/Colab Vectorized Simulator</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+        <h3>Included formats</h3>
+        <ul>
+          <li>Native UnityPackage (EconoSync_Unity_EconomyBalancer.unitypackage) — Assets/Tiercel/EconoSync/Runtime + Editor + RPG_Economy and Survival_CityBuilder sample datasets</li>
+          <li>Cross-Engine Additional Files (EconoSync_Python_Colab_And_UE5_Bridge.zip) — Vectorized NumPy Monte Carlo engine, File Watcher + UE5 DataTable CLI, EconoSync_Colab_Simulator.ipynb, and sample datasets</li>
+        </ul>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can EconoSync be used across multiple engines and pipelines?</summary><p>Yes. All bundled tools, scripts, and 3D assets use clean open or standard interchange formats without proprietary lock-in.</p></details>
+        <details><summary>Can shipped builds load balance tweaks without a full engine rebuild?</summary><p>Yes. EconoSyncHotPatchLoader resides in the Runtime folder (zero UnityEditor dependencies) and verifies SHA-256 manifests before applying hot-patch JSON overrides.</p></details>
+      </section>
+      <footer class="review"><p>If you have used EconoSync, an honest Fab review helps other creators decide whether it fits their project. Need help? Contact support@tiercel.com.au.</p></footer>
+    </div>
+  </main>
+</body>
+</html>

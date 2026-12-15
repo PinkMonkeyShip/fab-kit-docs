@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unified platform budget auditor, batch LOD and collision generator, ASTC/BC texture sweeper, and Before/After VRAM delta ledger for Android, iOS, Steam Deck, and Desktop 60fps across Unity, Blender 4.2-5.2+, Unreal, and Godot.">
+  <title>MobilePulse — Batch Asset, LOD &amp; Mobile Budget Optimizer (Unity + Blender) | Tiercel Studio documentation</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
+  <main class="shell" id="main">
+    <header class="kit-heading">
+      <h1>MobilePulse</h1>
+      <p>MobilePulse — Batch Asset, LOD &amp; Mobile Budget Optimizer (Unity + Blender)</p>
+      <nav aria-label="On this page">
+        <a href="#quickstart">Quickstart</a>
+        <a href="#contents">Contents and pricing</a>
+        <a href="#reference">Command and asset reference</a>
+        <a href="#details">Technical details</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <div class="kit-content">
+      <section id="quickstart">
+        <h2>Quickstart</h2>
+        <ol>
+          <li>Unity Editor: Import MobilePulse_Unity_MobileOptimizer.unitypackage and open Tools -&gt; Tiercel -&gt; MobilePulse Budget Optimizer.</li>
+          <li>Choose a target budget profile (Mid-Tier Android ES3.1/Vulkan, iOS Metal, Steam Deck 720p/60fps, or Desktop 60fps), click Scan Project &amp; Scene, review over-budget meshes/textures/materials, preview savings with Dry Run, then apply ASTC/BC overrides and export the Before/After Delta Ledger.</li>
+          <li>Blender 4.2-5.2+ Extension: Unzip MobilePulse_Blender_And_CLI_Optimizer.zip and copy the unpacked mobilepulse_blender/ folder into your Blender scripts/addons directory (or zip that single folder locally to install via Preferences -&gt; Add-ons). Open View3D -&gt; N-panel -&gt; MobilePulse to batch-generate LOD0/LOD1/LOD2, collision cages (UCX_, _col, -col), and budget reports.</li>
+          <li>Cross-Engine CLI: Run python3 -m mobilepulse_cli ./Assets --preset android --out ./budget_report --dry-run to detect 4K uncompressed maps, NPOT UI textures, and missing ORM channel packs, or pass --apply to generate resized PNG copies and packed ORM textures.</li>
+        </ol>
+      </section>
+      <section id="contents">
+        <h2>Contents and pricing</h2>
+        <ul>
+          <li>4 built-in target platform budget profiles: Mid-Tier Android (ES3.1/Vulkan), iOS (Metal), Steam Deck (720p/60fps), and Desktop 60fps</li>
+          <li>Unity Editor Asset Sweeper automating ASTC 6x6/8x8 (Android/iOS) and BC7 (Desktop) texture overrides, MaxTextureSize clamping, NPOT UI detection, mipmap fixes, ModelImporter mesh compression/LODGroup wiring, and AudioImporter mobile sample-rate cuts</li>
+          <li>Unpacked Blender 4.2-5.2+ Extension generating clean UV-preserving LOD0/LOD1/LOD2/LOD3 meshes, box/capsule/convex collision meshes with Unreal/Unity/Godot prefixes, material slot audits, and FBX/GLB batch export</li>
+          <li>Before/After Delta Ledger exporting measurable VRAM MB saved, triangle reduction percentages, and material draw-call recommendations in HTML, CSV, and JSON plus Unity CI batchmode gate (MobilePulseCiGate.RunBudgetGate)</li>
+          <li>Includes bundled DemoAssets (MP_Demo_RelicColumn FBX/GLB + sample high-res and NPOT test textures) for immediate testing.</li>
+        </ul>
+        <table>
+          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MobilePulse Complete</th><td>44.99</td><td>119.99</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="reference">
+        <h2>Command and asset reference</h2>
+        <table>
+          <thead><tr><th scope="col">Entry point / Asset</th><th scope="col">Purpose</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>Tools -&gt; Tiercel -&gt; MobilePulse Budget Optimizer</code></th><td>Opens the sortable Unity audit table, overdraw/material slot heatmap, dry-run preview, and batch sweeper.</td></tr>
+            <tr><th scope="row"><code>MobilePulseCiGate.RunBudgetGate</code></th><td>Batchmode CI budget gate failing automated builds that exceed target MB or triangle caps.</td></tr>
+            <tr><th scope="row"><code>Blender View3D -&gt; N -&gt; MobilePulse</code></th><td>Batch-generates LOD0-LOD3, UCX_/_col/-col collision hulls, and prunes unused material slots.</td></tr>
+            <tr><th scope="row"><code>python3 -m mobilepulse_cli &lt;dir&gt; --preset android --out out --dry-run</code></th><td>Audits any Unity, Unreal, or Godot folder for 4K textures, NPOT UI images, and ASTC/BC VRAM cost.</td></tr>
+            <tr><th scope="row"><code>python3 -m mobilepulse_cli &lt;dir&gt; --preset android --out out --apply</code></th><td>Writes optimized resized PNG copies, ORM-packed masks, and HTML/CSV/JSON delta ledgers.</td></tr>
+          </tbody>
+        </table>
+        <h3>Gallery showcase and sample fixtures</h3>
+        <p>The LOD0/LOD1/LOD2 and collision renders shown in the gallery showcase the bundled MP_Demo_RelicColumn sample mesh processed directly by mobilepulse_blender. Only the studio ground plane is render-only.</p>
+      </section>
+      <section id="details">
+        <h2>Technical details</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Fab category</th><td>Tools &amp; Plugins / Engine Tools</td></tr>
+            <tr><th scope="row">Asset prefix</th><td><code>MP</code></td></tr>
+            <tr><th scope="row">Engine compatibility</th><td>Unity 2021.3 - Unity 6 LTS, Blender 4.2 - 5.2+ Extension, plus cross-engine Python CLI for Unreal Engine and Godot</td></tr>
+            <tr><th scope="row">Support</th><td><a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></td></tr>
+          </tbody>
+        </table>
+        <h3>Included formats</h3>
+        <ul>
+          <li>Native UnityPackage (MobilePulse_Unity_MobileOptimizer.unitypackage) — Assets/Tiercel/MobilePulse/Editor + Platform Budget Profiles + DemoAssets (textures + MP_Demo_RelicColumn)</li>
+          <li>Cross-Engine Additional Files (MobilePulse_Blender_And_CLI_Optimizer.zip) — Unpacked Blender 4.2-5.2+ Extension (mobilepulse_blender/), Python Texture/VRAM Budget CLI (mobilepulse_cli/), and bundled DemoAssets</li>
+        </ul>
+      </section>
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Can MobilePulse be used across multiple engines and pipelines?</summary><p>Yes. All bundled tools, scripts, and 3D assets use clean open or standard interchange formats without proprietary lock-in.</p></details>
+        <details><summary>Are Unity Editor scripts safely excluded from player builds?</summary><p>Yes. Every script referencing UnityEditor is placed inside Assets/Tiercel/MobilePulse/Editor/ and wrapped in #if UNITY_EDITOR guards so Android, iOS, and desktop builds compile without errors.</p></details>
+      </section>
+      <footer class="review"><p>If you have used MobilePulse, an honest Fab review helps other creators decide whether it fits their project. Need help? Contact support@tiercel.com.au.</p></footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -768,6 +768,82 @@
         "60 Seamless Radial 2K Sculpt Alphas (16-bit PNG + EXR + packed .blend): 20 Rock/Cliff, 20 Hard-Surface Bolts/Vents, 20 Wood/Bark/Fabric."
       ],
       "paid_edition": "ForgeBridge"
+    },
+    {
+      "slug": "39_migratehawk",
+      "kit_prefix": "MigrateHawk",
+      "kit_upper": "MIGRATEHAWK",
+      "short_prefix": "MH",
+      "wave": "7",
+      "fab_title": "MigrateHawk \u2014 UE 5.4-5.8 & Unity Upgrade Migration & Deprecation Auditor",
+      "primary_category": "Tools & Plugins / Engine Tools",
+      "price_personal_usd": 49.99,
+      "price_pro_usd": 129.99,
+      "features": [
+        "60+ curated Unreal Engine 5.4 to 5.8 upgrade rules covering .uplugin descriptors, .uproject manifests, .Build.cs IncludeOrderVersion and DefaultBuildSettings, strict MSVC/IWYU headers, UHT Category specifiers, deprecated Physics/Input APIs, DefaultEngine.ini Lumen/Nanite/VSM/Substrate CVar shifts, and .uasset header deprecation checks",
+        "40+ curated Unity 2022 to Unity 6 LTS rules covering URP RenderGraph ScriptableRenderPass migration, FindFirstObjectByType, Rigidbody linearVelocity, Physics.simulationMode, InputSystem transitions, and Android Vulkan/IL2CPP checks",
+        "Non-destructive Safe Autofixer with unified diff dry-run preview, automatic backup directory, and deterministic JSON rollback manifest",
+        "CI/CD Ready: Exports Interactive HTML Dashboard, Markdown upgrade checklists, JSON telemetry, and SARIF 2.1.0 for GitHub Code Scanning plus Unity batchmode MigrateHawkCiRunner.RunCiGate",
+        "Includes complete DemoMigrationProject sample fixture so you can test scanning, autofixing, and report generation in under 30 seconds."
+      ],
+      "paid_edition": "MigrateHawk"
+    },
+    {
+      "slug": "40_mobilepulse",
+      "kit_prefix": "MobilePulse",
+      "kit_upper": "MOBILEPULSE",
+      "short_prefix": "MP",
+      "wave": "7",
+      "fab_title": "MobilePulse \u2014 Batch Asset, LOD & Mobile Budget Optimizer (Unity + Blender)",
+      "primary_category": "Tools & Plugins / Engine Tools",
+      "price_personal_usd": 44.99,
+      "price_pro_usd": 119.99,
+      "features": [
+        "4 built-in target platform budget profiles: Mid-Tier Android (ES3.1/Vulkan), iOS (Metal), Steam Deck (720p/60fps), and Desktop 60fps",
+        "Unity Editor Asset Sweeper automating ASTC 6x6/8x8 (Android/iOS) and BC7 (Desktop) texture overrides, MaxTextureSize clamping, NPOT UI detection, mipmap fixes, ModelImporter mesh compression/LODGroup wiring, and AudioImporter mobile sample-rate cuts",
+        "Unpacked Blender 4.2-5.2+ Extension generating clean UV-preserving LOD0/LOD1/LOD2/LOD3 meshes, box/capsule/convex collision meshes with Unreal/Unity/Godot prefixes, material slot audits, and FBX/GLB batch export",
+        "Before/After Delta Ledger exporting measurable VRAM MB saved, triangle reduction percentages, and material draw-call recommendations in HTML, CSV, and JSON plus Unity CI batchmode gate (MobilePulseCiGate.RunBudgetGate)",
+        "Includes bundled DemoAssets (MP_Demo_RelicColumn FBX/GLB + sample high-res and NPOT test textures) for immediate testing."
+      ],
+      "paid_edition": "MobilePulse"
+    },
+    {
+      "slug": "41_econosync",
+      "kit_prefix": "EconoSync",
+      "kit_upper": "ECONOSYNC",
+      "short_prefix": "ES",
+      "wave": "7",
+      "fab_title": "EconoSync \u2014 Live-Sync JSON/CSV DataTable & Monte Carlo Economy Balancer",
+      "primary_category": "Tools & Plugins / Engine Tools",
+      "price_personal_usd": 59.99,
+      "price_pro_usd": 149.99,
+      "features": [
+        "Zero-restart Play Mode Live Sync watching local JSON, CSV, and Google Sheets CSV export endpoints into EconoSyncDatabase ScriptableObjects",
+        "Strict Schema & GameplayTag Validator catching broken enums, unregistered hierarchical tags, out-of-range floats, duplicate keys, and broken loot/recipe item references before import",
+        "Headless Vectorized Monte Carlo Economy Engine (Unity background threads + Python/NumPy/Colab GPU notebook) computing P5/P25/P50/P75/P95 progression quantiles, Gini inequality, inflation rate, soft-lock rate, and Z-score DPS/cost Pareto outliers",
+        "UE5 DataTable JSON/CSV round-trip exporter formatting Name row keys and nested struct columns cleanly for Unreal Engine import",
+        "Lightweight SHA-256 signed Runtime Hot-Patch Loader with zero UnityEditor dependencies in Assets/Tiercel/EconoSync/Runtime/"
+      ],
+      "paid_edition": "EconoSync"
+    },
+    {
+      "slug": "42_planforge",
+      "kit_prefix": "PlanForge",
+      "kit_upper": "PLANFORGE",
+      "short_prefix": "PF",
+      "wave": "7",
+      "fab_title": "PlanForge \u2014 2D Floorplan-to-3D Modular Building Generator & 40-Piece Kit",
+      "primary_category": "3D Models / Environments / Towns & Villages",
+      "price_personal_usd": 69.99,
+      "price_pro_usd": 179.99,
+      "features": [
+        "Unpacked Blender 4.2-5.2+ 2D-Floorplan-to-3D Generator supporting orthogonal and angled footprints, courtyards, multi-story setbacks, 4 architectural Style Presets (EuropeanCorner, IndustrialLoft, MediterraneanCourtyard, ModernCommercial), bring-your-own kit overrides, enterable interior shells with doorway cutouts and stairwells, and one-click LOD0-2 + collision bake",
+        "40 Metric Modular Architectural Pieces (10 Ground Storefronts, 10 Upper Facades & Windows, 10 Roofs & Rooftop Modules, 10 Walkable Interior & Stair Modules) snapped to 1m/2m/4m pivots",
+        "6 Pre-Baked Enterable Hero Buildings (European Corner Bakery, Industrial Loft Warehouse, Mediterranean Courtyard Townhouse, Civic Clocktower Hall, Market Hall Arcade, Rowhouse Terrace Block) with walkable interiors and LOD0/LOD1/LOD2",
+        "Cohesive 4096x4096 16-Surface Architectural PBR Atlas (BaseColor, Normal_GL, Normal_DX, Roughness, Metallic, AO, ORM)",
+        "8 Editable 2D Floorplan JSON/SVG Blueprints, standalone Python floorplan CLI, and Unity Editor auto-importer."
+      ],
+      "paid_edition": "PlanForge"
     }
   ]
 }
