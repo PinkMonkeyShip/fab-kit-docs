@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HexRealm 3D — 60 Modular Hex Strategy Terrain, Castles, Miniatures &amp; Map UI — Tiercel Studio Documentation</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">&larr; Back to Tiercel Fab Kit Docs</a></p>
+    <h1>HexRealm 3D — 60 Modular Hex Strategy Terrain, Castles, Miniatures &amp; Map UI</h1>
+    <p><strong>Listing Type:</strong> <code>3d-model</code> · <strong>Licensing:</strong> Personal US$39.99 / Professional US$99.99 · <strong>AI Disclosure:</strong> 100% original (<code>isAiGenerated: false</code>)</p>
+    <h2>Overview</h2>
+    <p>Build an island kingdom one tile at a time. Follow a mountain stream past wheat fields and towers to a striped lighthouse. Start with the 37-hex demo or create your own map.</p><p>Includes 24 pointy-top terrain tiles, 20 structures and 16 static miniatures and props. The FBX and GLB downloads include the assembled island. The additional download contains 32 transparent strategy icons, Unity grid and import scripts, a one-click Standard, URP and HDRP material and demo scene builder, and a Godot 4 GridMap helper and demo scene. Use the FBX download with Unity or the GLB download with Godot.</p><p>Studio backdrop plane &amp; lighting not bundled.</p><p>Browse 60 Blender assets with individual previews in Terrain, Structures and Miniatures catalogs.</p>
+    <h2>Bundled Release Packages</h2>
+    <table>
+      <thead><tr><th>Fab Format</th><th>Archive</th><th>Size</th></tr></thead>
+      <tbody><tr><td><code>blender</code></td><td><code>HexRealm3D_Blender_Library.zip</code></td><td>7.44 MB</td></tr><tr><td><code>fbx</code></td><td><code>HexRealm3D_FBX_LODs.zip</code></td><td>9.36 MB</td></tr><tr><td><code>glb</code></td><td><code>HexRealm3D_GLB_PBR.zip</code></td><td>42.02 MB</td></tr><tr><td><code>additional-files</code></td><td><code>HexRealm3D_Unity_And_MapUI.zip</code></td><td>0.64 MB</td></tr></tbody>
+    </table>
+    <h2>Quick-Start &amp; Integration Guide</h2>
+    <p>Open SM_HexRealm_DemoKingdom.blend for the island. To browse the individual pieces, add the extracted folder in Blender Preferences → File Paths → Asset Libraries. Drag an object from HexRealm_Library.blend into the scene. Keep Textures and blender_assets.cats.txt beside both files. Browse Terrain, Structures and Miniatures for individually previewed objects.</p>
+    <h2>Placing pieces</h2>
+    <p>1. Place terrain at X = √3 (q + r/2), Y = 1.5 r, Z = 0 metres for integer axial coordinates q,r. Pointy ends face ±Y. Rotate in 60° steps. The full-radius rim meets at the shared edge. The bevel sits below it.</p>
+    <p>2. Place a building or plinth over a clear tile at Z = 0.45 m. Raise to 0.52 for coastal grass. Check clearance on hills. The pieces use multiple sealed solids and are designed for rendering, not fused for 3D printing.</p>
+    <p>3. Number sides counterclockwise from east, 0 through 5. Straight river connects 0 and 3, bend 0 and 2, fork 0, 2 and 4, delta 0, 2, 3 and 4. Rotate the bridge across the channel. The mountain stream exits side 5. Sea-facing cuts are CoastalBeach 0, CoastalCurve 0/1, CoastalBay 0/1/2 and Peninsula 0/1/2/3/4. A turn of +60° adds one to each side modulo six. In Y-up space, Blender +Y becomes −Z.</p>
+    <p>4. FBX includes separate LOD files. Set up distance thresholds in the destination engine. Use BaseColor in sRGB and the other maps as data. ORM packs occlusion, roughness and metallic in R, G and B. Use one normal convention, GL (+Y) or DX (−Y). Atlas islands intentionally reuse each paint swatch. Generate unique lightmap UVs for baked lighting.</p>
+    <p>5. GLB models embed 1024 × 1024 base color, ORM and GL normals. FBX and Blender use 2048 × 2048 textures. All models are static. Studio backdrop plane &amp; lighting not bundled.</p>
+    <h2>Support &amp; Storefront</h2>
+    <p><strong>Support:</strong> <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> · <strong>Storefront:</strong> <a href="https://www.fab.com/sellers/tiercel">fab.com/sellers/tiercel</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MetroPixel — 16x16 &amp; 32x32 Modern Interiors, Exteriors &amp; Dual-Grid 2D Tileset — Tiercel Studio Documentation</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">&larr; Back to Tiercel Fab Kit Docs</a></p>
+    <h1>MetroPixel — 16x16 &amp; 32x32 Modern Interiors, Exteriors &amp; Dual-Grid 2D Tileset</h1>
+    <p><strong>Listing Type:</strong> <code>sprites-and-flipbooks</code> · <strong>Licensing:</strong> Personal US$24.99 / Professional US$69.99 · <strong>AI Disclosure:</strong> 100% original (<code>isAiGenerated: false</code>)</p>
+    <h2>Overview</h2>
+    <p>Furnish a studio apartment, set up an office or build a café terrace beside a city park. MetroPixel uses a shared 32-color palette across two matching grids.</p><ul><li>8 terrain families in 16×16 and 32×32. Each of the 16 sheets contains 16 corner masks, including the empty state.</li><li>128 modular props across apartment, office, café and street collections. Both sizes include 32 props per collection, for 8 atlases and 256 individual sprite PNGs.</li><li>8 animated flipbooks per grid, with four directions for the walking citizen and seven animated props. Each grid includes 11 four-frame strips.</li><li>Godot 4.3+ includes a standalone project, 2 TileSets with collisions, movement speeds and corner terrains, a Y-sorted demo and a dual-grid helper.</li><li>Tiled includes 24 TSX tilesets, 16 corner Wang sets for the Terrain Brush and a TMX map with 15 tile layers and a spawn point.</li><li>Unity includes all PNGs, runtime and editor .asmdef files, a sprite auto-slicer, flipbook animator, corner resolver and a one-click playable demo scene builder.</li></ul><p><strong>Media Notice</strong> The gallery shows the included sprites and tiles at integer scale. Presentation labels and the title graphic are for the gallery only. The arrow-key controller is included in the Unity demo only.</p><p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/44_metropixel_tiles.html">Read the documentation</a> or contact support@tiercel.com.au.</p>
+    <h2>Bundled Release Packages</h2>
+    <table>
+      <thead><tr><th>Fab Format</th><th>Archive</th><th>Size</th></tr></thead>
+      <tbody><tr><td><code>unity</code></td><td><code>MetroPixel_Unity_2D_Tilesets.unitypackage</code></td><td>0.25 MB</td></tr><tr><td><code>additional-files</code></td><td><code>MetroPixel_CrossEngine_Godot_Tiled_PNG.zip</code></td><td>0.27 MB</td></tr></tbody>
+    </table>
+    <h2>Quick-Start &amp; Integration Guide</h2>
+    <p>1. Extract the entire ZIP. Keep folder names and capitalization intact.</p>
+    <p>2. In Tiled open tiled/demo_modern_block.tmx. Choose a terrain sheet, select its color in the Terrains panel and paint with the Terrain Brush on a separate layer per material. Empty corners reveal the ground below. Stamp furniture by its bottom-left cell. For gameplay use Spawns/PlayerStart and read the TSX collision rectangles.</p>
+    <p>3. Import project.godot in Godot 4.3 or newer. Wait for PNG import and press F5. The 960 × 448 scene uses native TileMapLayer nodes and nearest sampling. For a 16 px map assign godot4/MetroPixel_16x16.tres to a new layer. Read get_cell_tile_data(cell).get_custom_data(&quot;move_speed&quot;) on the highest occupied ground layer after checking for an empty cell. The map provides collision on physics layer 1 for your own controller.</p>
+    <p>4. For animation in Godot, create an AnimatedSprite2D and a SpriteFrames resource. Add frames from a Flipbooks sheet with 4 horizontal and 1 vertical division. Select all frames in order, enable looping and set FPS from tile_catalog.json. In other engines disable smoothing and mipmaps.</p>
+    <p>The separate Unity package includes a playable scene builder, sliced artwork and C# components.</p>
+    <h2>Support &amp; Storefront</h2>
+    <p><strong>Support:</strong> <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> · <strong>Storefront:</strong> <a href="https://www.fab.com/sellers/tiercel">fab.com/sellers/tiercel</a></p>
+  </main>
+</body>
+</html>

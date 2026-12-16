@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BevelSmith Pro — Blender 5.2 Hard-Surface Add-On &amp; 80 Kitbash Inserts + Unity — Tiercel Studio Documentation</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">&larr; Back to Tiercel Fab Kit Docs</a></p>
+    <h1>BevelSmith Pro — Blender 5.2 Hard-Surface Add-On &amp; 80 Kitbash Inserts + Unity</h1>
+    <p><strong>Listing Type:</strong> <code>tool-and-plugin</code> · <strong>Licensing:</strong> Personal US$49.99 / Professional US$129.99 · <strong>AI Disclosure:</strong> 100% original (<code>isAiGenerated: false</code>)</p>
+    <h2>Overview</h2>
+    <p>Cut a service hatch, round its exposed edges and fit louvers to the face. Move the cutter to reshape the opening while keeping the bevel and weighted normals live.</p><ul><li>Four bevel presets, live cut, slice and inset, symmetry, mirror and stack application in the BevelSmith sidebar. Press Shift+Alt+B for the viewport pie menu.</li><li>80 UV-mapped inserts across fasteners, vents, handles, couplers and armor. Browse five Asset Browser catalogs, snap parts to faces and arrange linked fasteners in radial arrays.</li><li>Stage three detail levels and a box collider on a closed mesh for selected export.</li><li>Unity package with individual FBXs, a C# surface placement helper, import presets and eight 2048 × 2048 trim maps. Build a trim material and demo for Built-in, URP or HDRP from the Tools menu.</li></ul><p>Additional files include the unpacked extension, Blender 5.2 library, editable mech panel, trim textures and setup guide. The extension targets Blender 5.0–5.2. Use Blender 5.2 for the supplied blend files.</p><p>Studio backdrop &amp; lighting not bundled. Gallery labels are for presentation. The Unity demo is generated in your current scene.</p><p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/47_bevelsmith_pro.html">Documentation</a> · support@tiercel.com.au</p>
+    <h2>Bundled Release Packages</h2>
+    <table>
+      <thead><tr><th>Fab Format</th><th>Archive</th><th>Size</th></tr></thead>
+      <tbody><tr><td><code>unity</code></td><td><code>BevelSmithPro_Unity_HardSurfaceKit.unitypackage</code></td><td>17.78 MB</td></tr><tr><td><code>additional-files</code></td><td><code>BevelSmithPro_Blender52_Addon_And_Library.zip</code></td><td>22.90 MB</td></tr></tbody>
+    </table>
+    <h2>Quick-Start &amp; Integration Guide</h2>
+    <h2>Blender</h2>
+    <p>1. Extract the entire additional-files archive. Keep the library, blender_assets.cats.txt, Textures and bevelsmith_pro together. Open BevelSmith_Demo_MechPanel.blend in Blender 5.2 and select Port armor. Move a wire object in BevelSmith Cutters to change a live pocket. Studio backdrop &amp; lighting not bundled.</p>
+    <p>2. To install the unpacked extension, open a terminal in the extracted directory. Run <code>blender --command extension build --source-dir bevelsmith_pro</code> using your Blender executable. On macOS substitute <code>/Applications/Blender.app/Contents/MacOS/Blender</code> for blender. In Preferences → Get Extensions → menu → Install from Disk, select the newly built extension ZIP. Enable BevelSmith Pro. Alternatively add the extracted directory as a local extensions repository in Preferences and enable the extension there.</p>
+    <p>3. Press N in the 3D View and choose BevelSmith. In Library select the full path to BevelSmith_80_Kitbash_Library.blend. Save Preferences if auto-save is off. This preference survives File → New. If the path is empty or missing, BevelSmith checks beside the extension, beside the open file, then the roots in Preferences → File Paths → Asset Libraries. Add the extracted folder there to browse five catalogs of 16 assets each. The extension targets Blender 5.0–5.2. Use Blender 5.2 for the supplied library and demo.</p>
+    <p>4. Work in Object Mode with applied scale. Shift+Alt+B opens the viewport pie. Smart Bevel uses Machined there. Each sidebar preset smooths the mesh, including linked instances, and resets the width. F9 adjusts the current width in scene units. For a Boolean select one closed cutter then Shift-select the target last. Cut removes volume, Slice keeps a separate intersection, and Inset contracts that intersection along normals. Set a small gap in F9. Cutters move to a wire collection and are excluded from rendering. Keep them for live editing. Use dedicated cutter objects.</p>
+    <p>5. Symmetrize copies the negative half across the local origin. Auto Mirror bisects and mirrors live. Choose the axis in F9. Apply Visible Stack replaces the active mesh with evaluated geometry. Duplicate important work first. Resolve hidden modifiers and shape keys before applying.</p>
+    <h2>Inserts and game export</h2>
+    <p>Choose family and number 1–16. Shift-right-click near a face on the active mesh, then Snap near Cursor. Local Z aligns to the surface normal. At Cursor ignores the surface. Set uniform scale via F9. Each insert is one UV-mapped mesh made of closed component shells. Dimensions in the catalog are Blender units. The inserts are intended for rendering and game use. Fuse components before fabrication.</p>
+    <p>For a bolt circle, place one insert and put the 3D cursor at the hub center. Select the insert, click Radial Array and press F9 to set radius and total count. The first position moves the original along its local X axis. The others share its mesh and rotate around its local Z axis. For a vertical panel, snap the first bolt to the panel before moving the cursor. Use an unparented mesh without animation or constraints.</p>
+    <p>Preflight checks closed geometry and nonzero scale. The operator creates and selects an export collection with overlapping LOD0, LOD1 and LOD2 plus a wire UCX_SourceName_00 box. Isolate one level at a time. Inspect the live 50% and 20% decimation, especially thin details. Export selected FBX with Apply Modifiers on. Assign LOD thresholds and a box collider in your engine. The source and cutters stay editable.</p>
+    <h2>Trim and decals</h2>
+    <p>In Object or Mesh Edit Mode, Add Trim Material Slot builds a Principled shader from the Textures directory beside the library. Assign that slot to faces in Edit Mode. Map UVs to a chosen region, leaving padding. This is a separate opaque trim sheet. Inserts use their own material slots. For a raised label, fit a thin quad to a plate region and offset it slightly. The top 256 pixels contain fasteners, followed by 512 pixels of vents, 512 of control plates and four 192-pixel stencil and trim bands.</p>
+    <h2>Unity</h2>
+    <p>1. Import the unitypackage through Assets → Import Package → Custom Package. Keep the package folders together. The package includes texture and FBX import settings. At the default import location the postprocessor also sets up new source assets on first import. Reimports preserve your changes.</p>
+    <p>2. After compilation choose <strong>Tools → Tiercel → BevelSmith Pro → Build Trim Material &amp; Demo</strong>. BevelSmith detects Standard, Universal Render Pipeline/Lit or HDRP/Lit, saves a new material beside the kit folders, and selects an atlas and five sample inserts in your current scene. In Scene view press F to frame the group. Undo removes the demo objects. The material stays in the project. Each run creates a separate material so edits are preserved.</p>
+    <p>3. Use BaseColor as sRGB, Normal_GL as the Unity normal map and the other maps as linear data. The Mask packs metallic in red, AO in green, zero in blue and smoothness in alpha. For Standard or URP the builder uses it in both Metallic and Occlusion. HDRP uses Mask Map. Normal_DX is provided for tools expecting inverted green. ORM packs AO, roughness and metallic in RGB. The atlas is opaque. Map your UVs to the desired region before assigning the trim material.</p>
+    <p>Place a collider on the receiving surface. Use a Y-up insert or parent a decal quad to a Y-up transform. Exclude the moving object from the surface mask. From an existing component call</p>
+    <p><code>Tiercel.BevelSmith.BevelSmithDecalPlacer.TryPlace(insertTransform, cameraRay, 100f, surfaceMask, 0.001f)</code>.</p>
+    <p>The return value is false on a miss. Snap accepts an existing RaycastHit and a world-space heading. No render pipeline, input system or projector package is required.</p>
+    <p>The Blender extension code is licensed GPL-3.0-or-later. See https://www.gnu.org/licenses/gpl-3.0.html for terms. Contact support@tiercel.com.au for assistance.</p>
+    <h2>Support &amp; Storefront</h2>
+    <p><strong>Support:</strong> <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> · <strong>Storefront:</strong> <a href="https://www.fab.com/sellers/tiercel">fab.com/sellers/tiercel</a></p>
+  </main>
+</body>
+</html>

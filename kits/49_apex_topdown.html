@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ApexTopDown — Unity C# Action RPG &amp; Bullet-Heaven Survivors Framework + Arena — Tiercel Studio Documentation</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">&larr; Back to Tiercel Fab Kit Docs</a></p>
+    <h1>ApexTopDown — Unity C# Action RPG &amp; Bullet-Heaven Survivors Framework + Arena</h1>
+    <p><strong>Listing Type:</strong> <code>tool-and-plugin</code> · <strong>Licensing:</strong> Personal US$59.99 / Professional US$149.99 · <strong>AI Disclosure:</strong> 100% original (<code>isAiGenerated: false</code>)</p>
+    <h2>Overview</h2>
+    <p>Build a top-down action RPG or a bullet-heaven survival game in Unity. Create a playable demo scene from the Tools menu, then dash between enemies, switch aim modes, collect gems and draft upgrades. Combine Power and Tempo to unlock Supernova.</p><p>Customize five projectile patterns, elite waves, boss timing, shields, hit feedback and weighted card draws in C#. Includes a playable arena example, 12 static models, 24 icons, four sliced panels and 24 stereo effects.</p><p>Gallery images are Cycles renders and HUD concepts. Showcase arena lighting &amp; ground backdrop not bundled.</p>
+    <h2>Bundled Release Packages</h2>
+    <table>
+      <thead><tr><th>Fab Format</th><th>Archive</th><th>Size</th></tr></thead>
+      <tbody><tr><td><code>unity</code></td><td><code>ApexTopDown_Unity_Framework.unitypackage</code></td><td>10.69 MB</td></tr><tr><td><code>additional-files</code></td><td><code>ApexTopDown_Source_3D_Audio_Docs.zip</code></td><td>52.66 MB</td></tr></tbody>
+    </table>
+    <h2>Quick-Start &amp; Integration Guide</h2>
+    <h2>Run the arena</h2>
+    <p>1. Import <strong>ApexTopDown_Unity_Framework.unitypackage</strong> into a Unity 2021.3 LTS through Unity 6 project with Unity UI (uGUI). You can move the whole kit within Assets. Keep its internal folders together. Install only one copy of the scripts.</p>
+    <p>2. After compilation, choose <strong>Tools &gt; Tiercel &gt; ApexTopDown &gt; Create Playable Demo Scene</strong>. Save existing work when prompted. The command opens a fresh scene with a tagged camera, audio listener, directional light, arena and Canvas HUD. Save the scene anywhere. To add an arena to an existing scene instead, use <strong>Tools &gt; Tiercel &gt; ApexTopDown &gt; Setup</strong>. The wizard preserves existing Pulse, Assault and Draft presets.</p>
+    <p>3. Press Play and focus the Game view. WASD moves. Space dashes along the current or last movement direction, even after standing still. Before the first move it dashes up. Tab or the Aim button toggles between nearest-target fire and manual arrow-key aiming. Both Unity input backends are supported. With both active, the Input System keyboard takes priority.</p>
+    <p>4. Collect gems and click a card at each level. Power and Tempo together unlock Supernova in the next draft. Defeat the boss that enters at 120 seconds. <strong>Retry</strong> starts a fresh run after victory or defeat, even in an unsaved scene. Best kills, highest level and wins persist under the PlayerPrefs key Tiercel.ApexTopDown.best.</p>
+    <p>The arena creates its models on entering Play mode. An orthographic camera looks down the XZ plane. Movement stays within 8.7 m of the origin. Props are decorative. The Canvas shows vitals and progress. IMGUI handles buttons and supplies a fallback status display when no Canvas text is assigned. The sample uses six audio cues. Gallery images are Cycles renders with a concept HUD. Showcase arena lighting and ground backdrop are not bundled.</p>
+    <h2>Extend the runtime</h2>
+    <ul>
+    <li>Add ApexHealthComponent to a character. Call Tick once per scaled simulation step. Connect DamageNumber, Died and Respawned. Protect applies additional immunity. ApexTopDownMotor.Step returns displacement. Map its two coordinates to XY or XZ and pass through your own collision solver. Set eightWay or tune accelerate and brake in the inspector.</li>
+    <li>To use physical twin sticks, set externalInput on ApexArena and call Feed with two normalized stick vectors and a dash press. Set Pulse aim to TwinStick. For custom input without the example, supply a stick and a stable list of ApexTarget records to ApexWeaponController.Tick. Keep IDs unique for the full projectile lifetime. Handle ApexProjectileSim.Impact and defer target removal until after Tick. Substep large timesteps for curved paths. Straight shots can hit up to 16 distinct targets. Orbit shots last for their full lifetime and can hit each target again after orbitHitCooldown (default 0.4 seconds). A full pool drops new shots.</li>
+    <li>Change the Pulse pattern to Spread, Burst, Pierce, Nova or Orbit. Each ApexWeaponController owns a runtime clone of Pulse. Change controller.Weapon to modify a run and call controller.Dispose() on teardown. New instances of the wave and XP systems start fresh. Supply projected camera half extents to the wave director. The ring uses the corner distance plus clearance. The sample limits regular enemies to 128.</li>
+    <li>Provide at least three distinct cards with nonnegative weights. Use three or more positive weights for fully random draws. If all remaining weights are zero, the first unused card fills the next slot. Supernova is reserved. Keep settings stable during a run. Equal nonzero seeds and identical choices yield the same hands. Subscribe to Applied to wire effects. Magnet is handled internally. Consume each pending hand before resuming.</li>
+    <li>Use unscaled time for ApexFeedbackController.Tick. Its return value excludes the frozen part of the step. Apply Shake to a fresh camera baseline. Pass true for XY-only shake. Flash is a timer for your damage overlay. Unsubscribe handlers or clear the session bus during teardown.</li>
+    </ul>
+    <h2>Art and compatibility</h2>
+    <p>The runtime and editor have separate assemblies. The optional Input System adapter activates with com.unity.inputsystem 1.0+ and the new backend enabled. Legacy input works without that package.</p>
+    <p>The wizard creates and references an unlit material for Built-in, URP or HDRP. If you switch pipelines, recreate the demo or assign a compatible <strong>Override Material</strong> on Apex Arena. The arena copies the material at runtime and applies the atlas to every renderer slot. Clear the atlas to use the material&#x27;s own texture. For manually configured scenes without an override, include the active unlit shader in Graphics &gt; Always Included Shaders to protect the runtime lookup against stripping.</p>
+    <p>The Unity package ships FBXs. The source ZIP also contains 12 GLBs for interchange. The package includes import metadata for the UI, textures and audio. The postprocessor applies defaults only when import settings are missing. Your Inspector overrides survive reimports.</p>
+    <p>All 12 meshes are static, with a shared 2048 px swatch atlas, overlapping UVs and no animations, bones or colliders. The hero is an armored capsule silhouette. Use BaseColor as sRGB. Normal_GL is tangent space for Unity, Normal_DX reverses green. ORM is linear with occlusion, roughness and metallic in RGB. Repack for each lit shader and generate a second UV set for baked lighting. HUD icons are 256 px. Set panel Image type to Sliced with 24 px borders. Sound sources are stereo PCM at 48 kHz and 24 bits.</p>
+    <h2>Validation</h2>
+    <p>Runtime and editor sources were compiled offline against Unity API test doubles. See architecture_manifest.json for the checked modules. Verify import, input, appearance and shader inclusion in your target Unity version and player before distribution.</p>
+    <h2>Support &amp; Storefront</h2>
+    <p><strong>Support:</strong> <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> · <strong>Storefront:</strong> <a href="https://www.fab.com/sellers/tiercel">fab.com/sellers/tiercel</a></p>
+  </main>
+</body>
+</html>

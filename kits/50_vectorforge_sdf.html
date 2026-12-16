@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VectorForge SDF — Unity GPU Vector Shapes, Radial Gauges &amp; Diegetic HUD — Tiercel Studio Documentation</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">&larr; Back to Tiercel Fab Kit Docs</a></p>
+    <h1>VectorForge SDF — Unity GPU Vector Shapes, Radial Gauges &amp; Diegetic HUD</h1>
+    <p><strong>Listing Type:</strong> <code>tool-and-plugin</code> · <strong>Licensing:</strong> Personal US$49.99 / Professional US$129.99 · <strong>AI Disclosure:</strong> 100% original (<code>isAiGenerated: false</code>)</p>
+    <h2>Overview</h2>
+    <p>Draw scalable vector shapes and animated HUD elements in Unity. Adjust a health arc in the Inspector, animate a dashed path from C#, or build a compass with waypoint markers.</p><p>Five analytic shaders cover discs, rings, pies, rounded panels, lines, polygons, stars, radar charts and reticles. Style edges with derivative antialiasing, gradients, strokes and soft glow.</p><p>Includes six scene components, an animated HUD showcase scene generator, immediate drawing and CPU distance queries. Both downloads include source and setup instructions. Gallery images use an offline rendering of the equations. Demo grid and presentation text are excluded.</p>
+    <h2>Bundled Release Packages</h2>
+    <table>
+      <thead><tr><th>Fab Format</th><th>Archive</th><th>Size</th></tr></thead>
+      <tbody><tr><td><code>unity</code></td><td><code>VectorForgeSDF_Unity_Shaders_And_API.unitypackage</code></td><td>0.02 MB</td></tr><tr><td><code>additional-files</code></td><td><code>VectorForgeSDF_HLSL_CSharp_Docs.zip</code></td><td>0.03 MB</td></tr></tbody>
+    </table>
+    <h2>Quick-Start &amp; Integration Guide</h2>
+    <h2>First draw</h2>
+    <p>1. Import the complete Unity package in Unity 2021.3 LTS through Unity 6. For the source ZIP, copy the contents including .meta files to Assets/Tiercel/VectorForgeSDF. Keep the Runtime, Editor and Shaders folders together. Projects with their own assembly definitions should reference Tiercel.VectorForgeSDF.Runtime.</p>
+    <p>2. Choose <strong>Tools → Tiercel → VectorForge SDF → Create Playable HUD Showcase Scene</strong>. Save any modified scenes when prompted. The command creates an unsaved scene. Choose a landscape Game view, press Play and watch the compass cross north, the charge gauge drain and refill, and the reticle expand and flash. Disable VectorForgeShowcase on Flight console to drive the controls yourself.</p>
+    <p>3. For a new layout, aim a camera along +Z from (0, 0, -10). Choose GameObject → Tiercel VectorForge → RadialGauge. Set Width to 0.16. In Play mode lower Value from 1 to 0.4. The orange trail should follow the fill.</p>
+    <p>4. For an immediate draw, attach this script to another object at (2, 0, 0).</p>
+    <pre><code>
+    using UnityEngine;
+    using Tiercel.VectorForge;
+    
+    public sealed class SampleArc : MonoBehaviour
+    {
+        void LateUpdate()
+        {
+            var style = new VectorStyle {
+                Glow = 0.025f,
+                Dash = new Vector4(20, 0.75f, 0, 0.2f),
+                Ramp = Color.white, Gradient = 0.5f
+            };
+            var plane = new VectorDrawContext(transform.localToWorldMatrix);
+            VectorForgeDraw.Arc(Vector3.zero, 0.75f, 0.1f,
+                0f, Mathf.PI * 1.5f, Color.cyan, style, plane);
+        }
+    }
+    </code></pre>
+    <h2>Coordinates and styling</h2>
+    <p>Components draw on their local XY plane. Position, rotation and scale include the full parent hierarchy. Use positive dimensions and uniform scale for circular gauges. Parent a panel to a cockpit, wall or tracked rig and rotate the panel to orient the HUD. Components use the GameObject layer and the rendering camera&#x27;s culling mask. They submit per camera in Scene and Game views. Gameplay animation advances once per player update.</p>
+    <p>Immediate draws default to world XY on layer 0. Pass a VectorDrawContext for a local matrix, camera and layer. Supply equal Z at both ends of Line. ScreenLine takes a camera, lower-left pixel coordinates, positive camera depth and pixel width. It draws in the camera plane with ordinary depth testing. All draws use Graphics.DrawMesh outside Canvas layout.</p>
+    <p>Angles in the API and shaders are radians counterclockwise from +X. Inspector angles are degrees. A nonpositive sweep is empty. A sweep of at least one turn is full. Width in the drawing API is the full band thickness. Distance functions use half widths. The contour is zero, interior distance is negative. Use the functions in VectorForgeMath for hit testing, e.g. SdRing(localPoint, 1f, .08f) &lt;= 0. For a centred outline test the absolute distance against half the stroke width. Supply the local screen derivative width to AaStep for fractional coverage. The CPU and GPU implement the same formulas. Floating point precision, transcendental functions and hardware derivatives may differ.</p>
+    <p>VectorStyle supports an upper gradient color, a centred stroke, exponential glow and additive blending. Set StrokeColor explicitly when enabling a stroke. Use a transparent fill for an outline. Dash stores cycles, duty fraction, initial phase and speed in cycles per second. Zero cycles disables modulation. Positive polar counts round to whole cycles so the seam closes. The origin uses the average coverage. Rectangle dashes follow normalized angle. Line cycles are per unit of path length. ScreenLine uses pixels. Set Additive for luminous overlays. Manual materials expose source and destination blend factors. Leave enough padding in _Extent for the stroke and glow.</p>
+    <h2>Drawing and animation</h2>
+    <ul>
+    <li>Disc, Ring, Arc and Pie share one material family. RadialGauge uses three ordered transparent queues. Set VectorRadialGauge.Value in [0,1]. Response and GhostResponse are exponential rates per second. Call Snap to reset both layers instantly.</li>
+    <li>RoundedRect takes full size and corner radii in top right, top left, bottom left, bottom right order. Inner glow and shadow are distances. ShadowOpacity controls the independent shadow alpha. VectorRectComponent uses Width for its stroke.</li>
+    <li>Line supports an arrow end. Polyline accepts an existing Vector2 array, an optional world origin and a miter switch. Round joins use overlapping capsules. Miter joins use butt segments plus a bounded outer wedge. Use opaque color to avoid overlap brightening. ComputePolylineMesh allocates a separate butt-ended miter strip for baking or collider outlines. Remove coincident points and split reversing paths before baking. Take even vertices forward and odd vertices backward for the outline. Round caps, dash gaps and glow are excluded from the baked strip.</li>
+    <li>Polygon supports 3 to 12 sides. Set starRatio above zero for alternating radii. Rounding insets the base radius before expanding the contour. Radar takes five normalized axes, first at +Y and increasing counterclockwise.</li>
+    <li>VectorCompassBar consumes degree headings and waypoint bearings. TickDegrees must divide 360. Choose MajorEvery to divide the tick count for a continuous wrap. VectorReticleController.Expand adds spread and Hit starts a fading diagonal pulse. Crosshair patterns 0, 1 and 2 draw a cross, corner brackets and diagonal ticks.</li>
+    <li>Built-in draws share a quad and a MaterialPropertyBlock. SRP draws reuse a material pool sized to peak submissions per variant. Each segment and join is a draw call. Reuse path arrays. Caches reset at subsystem registration, quit and editor assembly reload. Call VectorForgeDraw.Release to free a large pool after unloading a scene.</li>
+    </ul>
+    <h2>Player builds and rendering</h2>
+    <p>Runtime/Resources/Tiercel/VectorForgeShaderRegistry.asset directly references all five shaders. The player loads it automatically. No Graphics settings changes are required. If a shader is missing, the affected family logs once and skips drawing. Reimport the registry and shaders together, then restart Play mode or call VectorForgeDraw.Release before retrying.</p>
+    <p>The Built-in pass uses UnityCG. URP uses SRPDefaultUnlit and HDRP uses ForwardOnly. Each SRP subshader requires the matching Unity pipeline package. The shared pass supports single-pass instanced stereo and uses transparent blending with depth testing and no depth writes. When stacking transparent panels, leave enough depth separation for back-to-front sorting.</p>
+    <p>Use VectorStyle.ExposureMultiplier for linear brightness. Zero selects neutral gain. ExposureWeight defaults to zero to keep HUD brightness independent of HDRP pre-exposure. Set it to one to follow scene exposure. Manual materials use _ExposureMultiplier and _ExposureWeight. Check the result with your project&#x27;s tone mapping and bloom.</p>
+    <h2>Before shipping</h2>
+    <p>1. Check both views while editing a parent transform. Verify culling with a camera that excludes the HUD layer.</p>
+    <p>2. Build a player with the chosen pipeline and inspect the showcase for missing shapes. In XR, check that both eyes see the panel at the same world depth.</p>
+    <p>3. Use the Frame Debugger to inspect transparent ordering and SRP batching. Profile after warming the desired styles.</p>
+    <p>Offline checks exercise Unity API doubles and isolated shader stages. They do not validate Unity import, pipeline packages, headset output or in-player performance. Gallery labels and the demonstration grid are presentation elements.</p>
+    <h2>Support &amp; Storefront</h2>
+    <p><strong>Support:</strong> <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> · <strong>Storefront:</strong> <a href="https://www.fab.com/sellers/tiercel">fab.com/sellers/tiercel</a></p>
+  </main>
+</body>
+</html>

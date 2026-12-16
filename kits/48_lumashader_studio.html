@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LumaShader Studio — 48 Blender 5.2 Procedural Shaders, Light Rig &amp; 2K PBR Pack — Tiercel Studio Documentation</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">&larr; Back to Tiercel Fab Kit Docs</a></p>
+    <h1>LumaShader Studio — 48 Blender 5.2 Procedural Shaders, Light Rig &amp; 2K PBR Pack</h1>
+    <p><strong>Listing Type:</strong> <code>material</code> · <strong>Licensing:</strong> Personal US$39.99 / Professional US$99.99 · <strong>AI Disclosure:</strong> 100% original (<code>isAiGenerated: false</code>)</p>
+    <h2>Overview</h2>
+    <p>Explore hammered copper under a rim light, quilted leather in a softbox or jade in golden light. LumaShader Studio pairs 48 editable Blender materials with matching seamless 2K texture sets.</p><ul><li>Eight designs per family across metals, masonry, wood and organic surfaces, fabrics and leather, science fiction and stylized finishes.</li><li>Change scale, both colors, roughness, wear and bump strength on each material. Export six maps at 1K or 2K, plus an optional Unity Mask.</li><li>Light your subject with six studio rigs and a Venetian gobo.</li><li>Build materials for Unity Standard, URP Lit or HDRP Lit with automatic pipeline detection and a 48-material showcase scene.</li></ul><p>The Unity package contains the textures and C# tools. The Blender ZIP includes six preview catalogs, a studio scene and the unpacked extension. The cross-engine ZIP includes 48 baked sets and Godot 4 materials. Maps capture the surface channels. Blender-specific sheen, thin film and emission remain in the node materials.</p><p>Lookdev shader balls &amp; studio sweep are presentation props (not bundled).</p><p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/48_lumashader_studio.html">Quickstart</a> · support@tiercel.com.au</p>
+    <h2>Bundled Release Packages</h2>
+    <table>
+      <thead><tr><th>Fab Format</th><th>Archive</th><th>Size</th></tr></thead>
+      <tbody><tr><td><code>unity</code></td><td><code>LumaShaderStudio_Unity_48PBR.unitypackage</code></td><td>539.97 MB</td></tr><tr><td><code>additional-files</code></td><td><code>LumaShaderStudio_Blender52_Shaders_And_LightRig.zip</code></td><td>7.44 MB</td></tr><tr><td><code>additional-files</code></td><td><code>LumaShaderStudio_2K_PBR_CrossEngine.zip</code></td><td>746.19 MB</td></tr></tbody>
+    </table>
+    <h2>Quick-Start &amp; Integration Guide</h2>
+    <p>Choose the download for your workflow. Each works independently.</p>
+    <h2>Blender 5.2 · Shaders and Light Rig</h2>
+    <p>1. Extract the Blender ZIP. Keep blender_assets.cats.txt beside LumaShader_48_Library.blend. Add that folder under Preferences → File Paths → Asset Libraries. Browse its six catalogs and drag a preview onto a UV-mapped mesh. You can also append from the library’s Material folder.</p>
+    <p>2. Open LumaShader_LookDev_Studio.blend for an orthographic camera and three softboxes. Add your mesh at the origin. The studio includes local copies of the materials.</p>
+    <p>3. In the Shader Editor duplicate shared materials before adjusting their inputs. Scale sets UV repeats. Use whole numbers to tile seamlessly. ColorA and ColorB set the endpoints. Wear/EdgeDamage breaks up the finish, Roughness controls highlights and BumpStrength controls relief.</p>
+    <p>4. To install the optional extension, ZIP the contents of lumashader_studio with blender_manifest.toml at the ZIP root. Choose Preferences → Add-ons → Install from Disk and enable LumaShader Studio.</p>
+    <p>5. In the 3D View press N → LumaShader. Place the 3D cursor at the subject and click a rig. Adjust Rig Scale in Adjust Last Operation. Hide earlier collections for comparisons. In Object Mode select a rig’s first light or use the latest rig and click Add Venetian Gobo. Wireframe blinds appear between key and subject. For distinct shadows reduce the area light size and render in Cycles.</p>
+    <h3>Export custom maps</h3>
+    <p>Select an object with an active LumaShader material. Click Export LumaShader PBR Maps. Choose 1024 or 2048 in the file browser options and select a fresh writable directory. The material folder receives BaseColor, both normals, Roughness, Metallic and ORM. Enable Include Unity Mask for a seventh PNG.</p>
+    <p>The CPU baker evaluates the six unlinked inputs of the original UV recipe. Internal node edits, linked controls, geometry, lighting, sheen, thin film and emission stay in Blender. Relief depends on UV density. Cavity AO estimates small recesses from surface height and excludes scene shadows.</p>
+    <h2>Unity · 48 PBR</h2>
+    <p>Import the unitypackage and let the scripts and textures finish importing. Keep Editor, Runtime and Textures together. Choose Tools → LumaShader → Build 48 → Auto-Detect Pipeline or select Standard, URP Lit or HDRP Lit manually. Materials appear beside Textures in Materials_BuiltIn, Materials_URP or Materials_HDRP. Existing materials are preserved. Choose Create 48-Material LookDev Showcase Scene for a lit grid using the current pipeline. Save your work when prompted.</p>
+    <p>Runtime code can call Tiercel.LumaShaderStudio.LumaShaderPresetTable.Apply with a material using ShaderName for the selected pipeline, the Pipeline enum, a preset from All, BaseColor, Normal_GL and Mask. Keep references to generated materials in your build for shader variants. Preset.Path returns a kit-relative texture path.</p>
+    <h2>Cross-engine · 2K PBR</h2>
+    <p>Extract the cross-engine ZIP. Each folder contains four 2048 × 2048 PNGs and a Godot material.</p>
+    <ul>
+    <li>Godot 4 — Copy the entire LumaShaderStudio folder into the project root so paths start with res://LumaShaderStudio/. After import, drag a .tres StandardMaterial3D onto a mesh.</li>
+    <li>Unreal — Use BaseColor as sRGB, Normal_DX with normal compression and ORM with Masks compression and sRGB disabled. Connect red to Ambient Occlusion, green to Roughness and blue to Metallic.</li>
+    <li>Blender — Use BaseColor as sRGB. Set Normal_GL and ORM to Non-Color. Feed Normal_GL through a tangent-space Normal Map node. Split ORM with Separate Color and connect green and blue to Principled Roughness and Metallic.</li>
+    </ul>
+    <h2>Channel reference</h2>
+    <p>BaseColor uses sRGB. Tangent normals are RGB8 with opposite green directions for GL and DX. Unity and Godot use GL. Linear ORM packs cavity AO, roughness and metallic. Unity uses a linear RGBA Mask with metallic, cavity AO, white detail weight and smoothness. Metallic is constant per recipe. Standalone Roughness and Metallic are available from the Blender exporter.</p>
+    <p>Gallery inspection balls and sweep are presentation props. Extension code is licensed GPL-3.0-or-later. Support is available from support@tiercel.com.au.</p>
+    <h2>Support &amp; Storefront</h2>
+    <p><strong>Support:</strong> <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> · <strong>Storefront:</strong> <a href="https://www.fab.com/sellers/tiercel">fab.com/sellers/tiercel</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GlyphPulse &amp; TweenCore — Unity Rich Text Animator &amp; Zero-Alloc Tween Engine — Tiercel Studio Documentation</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">&larr; Back to Tiercel Fab Kit Docs</a></p>
+    <h1>GlyphPulse &amp; TweenCore — Unity Rich Text Animator &amp; Zero-Alloc Tween Engine</h1>
+    <p><strong>Listing Type:</strong> <code>tool-and-plugin</code> · <strong>Licensing:</strong> Personal US$44.99 / Professional US$119.99 · <strong>AI Disclosure:</strong> 100% original (<code>isAiGenerated: false</code>)</p>
+    <h2>Overview</h2>
+    <p>Give dialogue a rhythm. Nest eight animated text effects inside TextMesh Pro markup, pause at punctuation and trigger audio cues as characters appear.</p><p>Coordinate panels, transforms, materials, cameras and audio with fluent C# tweens. Choose from 31 easing curves or supply an AnimationCurve. Combine parallel tracks, intervals and callbacks in a sequence.</p><p>The editor window builds inline tags, previews easing and inspects live tweens. Create a playable demo scene with three interactive dialogue examples from the Tools menu. Includes editable runtime and editor source, a quick start and an API manifest.</p><p>Gallery images use illustrative UI layouts and sampled motion data. The package contains code and documentation. No scene art or sound effects are included.</p>
+    <h2>Bundled Release Packages</h2>
+    <table>
+      <thead><tr><th>Fab Format</th><th>Archive</th><th>Size</th></tr></thead>
+      <tbody><tr><td><code>unity</code></td><td><code>GlyphPulseTweenCore_Unity.unitypackage</code></td><td>0.02 MB</td></tr><tr><td><code>additional-files</code></td><td><code>GlyphPulseTweenCore_Source_And_Docs.zip</code></td><td>0.03 MB</td></tr></tbody>
+    </table>
+    <h2>Quick-Start &amp; Integration Guide</h2>
+    <h2>Install</h2>
+    <p>Import GlyphPulseTweenCore_Unity.unitypackage via Assets &gt; Import Package &gt; Custom Package.</p>
+    <p>Alternatively copy the source folder contents under Assets/Tiercel/GlyphPulseTweenCore.</p>
+    <p>Install only one copy. Keep Editor separate from Runtime. Use Unity 2021.3 LTS through</p>
+    <p>Unity 6 with Unity UI and TextMesh Pro available. Import TMP Essential Resources when</p>
+    <p>prompted. No third-party plugin, shader or network service is required. The scripts</p>
+    <p>work with Built-in, URP and HDRP. Choose a material property supported by your shader.</p>
+    <h2>Play the sample</h2>
+    <p>1. Import TMP Essential Resources and set a default font in TMP Settings.</p>
+    <p>2. Choose <strong>Tools &gt; Tiercel &gt; GlyphPulse &amp; TweenCore &gt; Create Playable Demo Scene</strong>.</p>
+    <p>Save open work when prompted. The builder creates a uniquely named scene under Assets.</p>
+    <p>3. Enter Play Mode. The beacon moves and rotates on entry, then pulses on a text cue.</p>
+    <p>Use <strong>Skip</strong> to settle the line immediately, <strong>Replay</strong> to restart and <strong>Next line</strong></p>
+    <p>to cycle through all eight effects. The scene uses the current project&#x27;s UI input module.</p>
+    <p>If you use custom assembly definitions, reference Tiercel.GlyphPulseTweenCore.Runtime</p>
+    <p>from your gameplay assembly. Keep Tiercel.GlyphPulseTweenCore.Editor editor-only.</p>
+    <h2>Speak a line</h2>
+    <p>Add GlyphPulseTextAnimator beside a TextMeshProUGUI or TextMeshPro component with</p>
+    <p>rich text enabled automatically on Play. Leave Target blank for automatic lookup. Enter this in Source and play.</p>
+    <p>&lt;b&gt;&lt;wave amp=6 freq=4&gt;Look!&lt;/wave&gt;&lt;/b&gt; &lt;wait=0.4&gt;&lt;event=sfx_gasp&gt;&lt;rainbow speed=2&gt;Stars.&lt;/rainbow&gt;</p>
+    <p>The bold word rises and falls. After punctuation and the inline wait, the event fires</p>
+    <p>before the first coloured glyph. To drive the same component from a script:</p>
+    <pre><code>
+    using Tiercel.GlyphPulse;
+    using Tiercel.TweenCore;
+    using UnityEngine;
+    
+    public sealed class DialogueDemo : MonoBehaviour
+    {
+        public GlyphPulseTextAnimator line;
+        public AudioSource voice;
+        public AudioClip tick, gasp;
+        public CanvasGroup panel;
+        private TweenSequence entrance;
+    
+        void Start()
+        {
+            line.CharacterRevealed += Beep;
+            line.EventFired += Cue;
+            line.Play(&quot;&lt;fade&gt;Ready?&lt;/fade&gt;&lt;wait=0.4&gt;&lt;event=sfx_gasp&gt;&lt;bounce&gt; Go!&lt;/bounce&gt;&quot;);
+            entrance = TweenManager.Sequence()
+                .Append(panel.TweenFade(1f, 0.3f))
+                .Join(panel.transform.TweenLocalMove(Vector3.zero, 0.5f).SetEase(Ease.OutBack))
+                .AppendInterval(0.15f)
+                .AppendCallback(Ready)
+                .UnscaledTime();
+        }
+    
+        void Beep(int index, string glyph)
+        {
+            if (!string.IsNullOrWhiteSpace(glyph)) voice.PlayOneShot(tick);
+        }
+        void Cue(string key) { if (key == &quot;sfx_gasp&quot;) voice.PlayOneShot(gasp); }
+        void Ready() { Debug.Log(&quot;Panel ready&quot;); }
+        public void Skip() { line.SkipToEnd(); }
+        void OnDestroy()
+        {
+            entrance.Kill();
+            if (!line) return;
+            line.CharacterRevealed -= Beep;
+            line.EventFired -= Cue;
+        }
+    }
+    </code></pre>
+    <p>Assign both clips and start the panel offset with alpha zero. Connect a Button to</p>
+    <p>Skip. Skipping dispatches the remaining cues and character callbacks once in order.</p>
+    <p>Mute your tick handler while skipping if you want a silent fast-forward.</p>
+    <h2>Tag guide</h2>
+    <p>Wrap text in matching pairs. Tags nest in stack order. Numbers use a decimal point.</p>
+    <p>Standard TMP markup is passed through. Use valid TMP syntax. Unknown tags and comparisons</p>
+    <p>such as <code>x &lt; y and a &gt; b</code> count as visible text. CRLF is normalised to LF.</p>
+    <p>Use <code>&lt;noparse&gt;</code> around literal markup. A sprite tag counts as one glyph. A Unicode surrogate pair</p>
+    <p>counts as one reveal. Combining marks and multi-codepoint emoji can reveal in steps.</p>
+    <p>Use a literal newline or <code>&lt;br&gt;</code> for a line break.</p>
+    <p>| Opening tag | Effect | Units |</p>
+    <p>| --- | --- | --- |</p>
+    <p>| <code>&lt;wave amp=6 freq=4&gt;</code> | Vertical sine | Mesh units, radians per second |</p>
+    <p>| <code>&lt;shake mag=3 freq=22&gt;</code> | Seeded displacement | Mesh units, samples per second |</p>
+    <p>| <code>&lt;bounce amp=10 freq=5&gt;</code> | Upward arcs | Mesh units, radians per second |</p>
+    <p>| <code>&lt;rainbow speed=2&gt;</code> | Hue cycling | Rate multiplier |</p>
+    <p>| <code>&lt;swing amp=16 freq=5&gt;</code> | Centre rotation | Degrees, radians per second |</p>
+    <p>| <code>&lt;fade&gt;</code> | Reveal alpha | One third of a second |</p>
+    <p>| <code>&lt;scale amp=0.55&gt;</code> | Pop to original size | Fractional excursion |</p>
+    <p>| <code>&lt;glitch amp=7 freq=14&gt;</code> | Colour and position bursts | Mesh units, samples per second |</p>
+    <p>All effects accept speed as a multiplier. Use <code>&lt;speed=0.5&gt;slow&lt;/speed&gt;</code> for half</p>
+    <p>the reveal rate. The first glyph is due at time zero. A normal interval plus</p>
+    <p>CommaPause or SentencePause follows punctuation. Standalone <code>&lt;wait=0.4&gt;</code> adds</p>
+    <p>seconds at the next reveal boundary. Standalone <code>&lt;event=sfx_gasp&gt;</code> dispatches a</p>
+    <p>case-sensitive key there. Use Writer after Play to tune punctuation or observe</p>
+    <p>Finished. The component owns richText, text and maxVisibleCharacters and uses</p>
+    <p>unscaled time by default. It caches original quads across animation frames.</p>
+    <p>Fade and scale finish after the reveal unless skipped. Skipping settles both,</p>
+    <p>including glyphs already revealed. Looping effects keep playing. Avoid concurrent vertex</p>
+    <p>modifiers on the same label. Profile long paragraphs on the target device.</p>
+    <p>For CPU use call GlyphTagParser.Parse, then create GlyphTypewriterController,</p>
+    <p>call Advance with elapsed seconds and evaluate GlyphEffectEvaluator.Evaluate</p>
+    <p>with the glyph style, index, clock and reveal age. Apply modifies four consecutive</p>
+    <p>vertices and colours. Supply an undeformed quad on each frame.</p>
+    <h2>Tween timing</h2>
+    <p>Use Tools &gt; Tiercel &gt; GlyphPulse and TweenCore for tag composition, a sampled</p>
+    <p>curve with a time cursor and the shared pool profiler in Play Mode.</p>
+    <pre><code>
+    TweenHandle h = transform.TweenMove(Vector3.right, 0.6f)
+        .SetEase(Ease.InOutSine).Delay(0.1f).Loops(2, LoopType.Yoyo);
+    h.Pause();
+    h.Resume();
+    // Call h.Kill() to cancel without firing OnComplete.
+    </code></pre>
+    <p>SetEase also accepts an AnimationCurve sampled over 0 to 1. OnUpdate receives</p>
+    <p>eased progress including overshoot. Loop counts include the first traversal.</p>
+    <p>Restart repeats from zero, Yoyo alternates direction and Incremental adds one</p>
+    <p>unit of progress per pass. Use Restart for punch and shake. A completed or</p>
+    <p>killed handle cannot control a reused slot. Kill leaves the last value in place except for shake, which removes its last offset.</p>
+    <p>Punch and shake use normalised time independent of easing. Shake preserves additive</p>
+    <p>motion from other systems. Avoid simultaneous absolute writes to position.</p>
+    <pre><code>
+    panelRect.TweenAnchorPos(new Vector2(0, 80), 0.4f).SetEase(Ease.OutBack);
+    transform.TweenRotate(new Vector3(0, 180, 0), 1f);
+    icon.TweenLocalRotate(new Vector3(0, 0, 360), 1f);
+    spriteRenderer.TweenColor(Color.cyan, 0.5f);
+    material.TweenColor(Color.white, 0.5f);
+    material.TweenColor(&quot;_EmissionColor&quot;, Color.blue, 0.5f);
+    material.TweenFloat(&quot;_Smoothness&quot;, 0.8f, 0.5f);
+    </code></pre>
+    <p>Rotations interpolate Euler degrees per axis from the first sample. Choose the</p>
+    <p>end angle explicitly for full turns. Use a material instance and properties your</p>
+    <p>shader exposes. Named properties are resolved once when the tween is created.</p>
+    <p>Create and configure each child before attaching it to one sequence, before</p>
+    <p>the first tick. Append starts after the longest existing track. Join shares the</p>
+    <p>latest append anchor. Intervals advance the cursor. Callbacks occupy zero time.</p>
+    <p>A sequence owns its children&#x27;s clock. Pause, resume and select unscaled time</p>
+    <p>on the sequence. Target values are captured on first sample after any delay.</p>
+    <p>Use one writer per property at a time. Kill sequences when their owner unloads.</p>
+    <p>TweenManager creates a persistent driver and a 512-slot pool on first use.</p>
+    <p>Call TweenManager.Configure(1024) before scheduling to preallocate more space.</p>
+    <p>The shared pool doubles when full. Use Configure(1024, false) for fixed capacity.</p>
+    <p>Reconfiguration requires an empty pool. Read TweenManager.Shared during loading</p>
+    <p>to warm the driver. For manual clocks use</p>
+    <p>new TweenPool(capacity), pool.To(duration, cachedAction) and pool.Tick(delta,</p>
+    <p>unscaledDelta) on the main thread. Never tick the shared pool manually in play.</p>
+    <p>Each tween, sequence and callback reserves one slot. Children remain reserved</p>
+    <p>until the sequence ends. Intervals cost no slots. Manual pools default to fixed capacity.</p>
+    <p>Fixed capacity overflow throws InvalidOperationException. Pass true as the second</p>
+    <p>constructor argument to enable growth. A throwing callback logs its exception and</p>
+    <p>ends that tween. Other tracks and callbacks continue. Check Used, ActiveCount and Peak when sizing.</p>
+    <p>The zero-allocation claim covers warmed tween scheduling and ticking with</p>
+    <p>reused delegates. It excludes startup, resizing, exceptions, user-created closures, string formatting,</p>
+    <p>tag parsing, TMP internals, editor tooling and platform-specific Unity calls.</p>
+    <p>The offline harness measures managed allocations on .NET with Unity stubs.</p>
+    <p>Validate scene layout, frame budget and player builds in your Unity project.</p>
+    <h2>Support &amp; Storefront</h2>
+    <p><strong>Support:</strong> <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> · <strong>Storefront:</strong> <a href="https://www.fab.com/sellers/tiercel">fab.com/sellers/tiercel</a></p>
+  </main>
+</body>
+</html>
