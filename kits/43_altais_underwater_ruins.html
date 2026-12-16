@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Altais Underwater Ruins Starter Kit — Tiercel Studio Documentation</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="../index.html">&larr; Back to Tiercel Fab Kit Docs</a></p>
+    <h1>Altais Underwater Ruins Starter Kit &amp; Free Sampler</h1>
+    <p>Original modular underwater sandstone ruins built for <strong>Unreal Engine 5, Unity, Godot, and Blender 4.2–5.2+</strong>. All 15 modular meshes snap cleanly on a <strong>1 m / 2 m / 4 m metric grid</strong> with bottom-center pivots (<code>Z_min = 0</code>), 3 FBX LODs (<code>LOD0 / LOD1 / LOD2</code>), self-contained PBR GLBs, Blender Asset Browser library, and <strong>2K CC0-1.0 PBR</strong> textures (OpenGL + DirectX normals and packed ORM).</p>
+
+    <h2>Editions</h2>
+    <ul>
+      <li><strong>Free 3-Piece Sampler (US$0):</strong> <code>SM_Altais_Arch_Ruined_4m</code>, <code>SM_Altais_Wall_Straight_4m</code>, and <code>SM_Altais_Pillar_Coral_4m</code> + 3-piece demo scene + 2K CC0 PBR maps (Blender, FBX LOD0–2, GLB).</li>
+      <li><strong>Paid Starter Kit (US$19.99 Personal / US$49.99 Pro):</strong> All 15 compatible modular pieces + full sunken aqueduct courtyard demo diorama + 2K CC0 PBR maps + Quick-Start Guide.</li>
+    </ul>
+
+    <h2>Quickstart Import Guide</h2>
+    <ol>
+      <li><strong>Unreal Engine 5:</strong> Import <code>FBX/LOD0/*.fbx</code> (or drag the <code>GLB</code> files directly). Set <code>_BaseColor.png</code> to <strong>sRGB</strong>, <code>_Normal_DX.png</code> to <strong>Normalmap</strong> (DirectX Y-), and <code>_ORM.png</code> to <strong>Masks (Linear / sRGB OFF)</strong> where <code>R = AO</code>, <code>G = Roughness</code>, <code>B = Metallic</code>.</li>
+      <li><strong>Unity (Built-in / URP / HDRP):</strong> Import <code>FBX</code> or <code>GLB</code>; use <code>_Normal_GL.png</code> (OpenGL Y+) or <code>_Normal_DX.png</code> as needed and assign <code>_BaseColor</code>, <code>_Roughness</code>, <code>_AO</code>, and <code>_Metallic</code>.</li>
+      <li><strong>Godot 4 &amp; Blender 4.2–5.2+:</strong> Drag self-contained <code>.glb</code> files directly into Godot 4 (OpenGL normals native) or add the unpacked Blender folder as a Blender Asset Library to browse all pieces with packed 2K CC0 textures.</li>
+      <li><strong>Grid Snapping:</strong> Snap straight walls and arches at <code>4.0 m</code> intervals along X; rotate <code>SM_Altais_Wall_Corner90_2m</code> in <code>90°</code> increments; place pillars at wall junctions on the <code>1 m / 2 m</code> grid.</li>
+    </ol>
+
+    <h2>Exact 15-Piece Asset Catalog</h2>
+    <table>
+      <thead><tr><th>Mesh Name</th><th>Edition</th><th>Metric Envelope (X × Y × Z)</th><th>Triangles (LOD0 / LOD1 / LOD2)</th></tr></thead>
+      <tbody>
+        <tr><td><code>SM_Altais_Arch_Ruined_4m</code></td><td>Free Sampler + Paid</td><td>4 m × 0.9 m × 4.2 m</td><td>11,664 / 6,414 / 2,916</td></tr><tr><td><code>SM_Altais_Wall_Straight_4m</code></td><td>Free Sampler + Paid</td><td>4 m × 0.7 m × 3 m</td><td>3,696 / 2,032 / 924</td></tr><tr><td><code>SM_Altais_Pillar_Coral_4m</code></td><td>Free Sampler + Paid</td><td>1 m × 1 m × 4 m</td><td>36,676 / 20,170 / 9,168</td></tr><tr><td><code>SM_Altais_Wall_Damaged_4m</code></td><td>Paid Starter Kit</td><td>4 m × 0.7 m × 2.4 m</td><td>2,184 / 1,200 / 546</td></tr><tr><td><code>SM_Altais_Wall_Corner90_2m</code></td><td>Paid Starter Kit</td><td>2 m × 2 m × 3 m</td><td>3,192 / 1,754 / 798</td></tr><tr><td><code>SM_Altais_Wall_Buttress_2m</code></td><td>Paid Starter Kit</td><td>1.4 m × 1.6 m × 3.2 m</td><td>924 / 508 / 230</td></tr><tr><td><code>SM_Altais_Pillar_Broken_2m</code></td><td>Paid Starter Kit</td><td>1 m × 1 m × 2.1 m</td><td>2,616 / 1,438 / 654</td></tr><tr><td><code>SM_Altais_Pillar_Intact_4m</code></td><td>Paid Starter Kit</td><td>1 m × 1 m × 4 m</td><td>5,224 / 2,872 / 1,306</td></tr><tr><td><code>SM_Altais_Stairs_4m</code></td><td>Paid Starter Kit</td><td>4 m × 4 m × 2 m</td><td>5,796 / 3,186 / 1,448</td></tr><tr><td><code>SM_Altais_Floor_Slab_4m</code></td><td>Paid Starter Kit</td><td>4 m × 4 m × 0.35 m</td><td>1,512 / 830 / 378</td></tr><tr><td><code>SM_Altais_Plinth_Curb_2m</code></td><td>Paid Starter Kit</td><td>2 m × 0.8 m × 0.5 m</td><td>756 / 414 / 188</td></tr><tr><td><code>SM_Altais_Brazier_Bronze</code></td><td>Paid Starter Kit</td><td>1.1 m × 1.1 m × 0.65 m</td><td>4,060 / 2,232 / 1,014</td></tr><tr><td><code>SM_Altais_Altar_Pedestal</code></td><td>Paid Starter Kit</td><td>1.8 m × 1.2 m × 1.15 m</td><td>2,660 / 1,462 / 664</td></tr><tr><td><code>SM_Altais_Rubble_Cluster</code></td><td>Paid Starter Kit</td><td>2.2 m × 1.8 m × 0.85 m</td><td>2,028 / 1,114 / 506</td></tr><tr><td><code>SM_Altais_Coral_Reef_Cluster</code></td><td>Paid Starter Kit</td><td>2 m × 1.8 m × 1.2 m</td><td>45,046 / 24,774 / 11,260</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Texture &amp; Licensing Provenance</h2>
+    <p>All surface materials (<code>Sandstone</code>, <code>AshlarWall</code>, <code>MossyStone</code>, <code>CoralReef</code>, <code>SeabedSand</code>, <code>VerdigrisBronze</code>) are sourced from verified <strong>CC0-1.0</strong> Poly Haven and ambientCG PBR textures, packed at <code>2048×2048</code> with both OpenGL (<code>_Normal_GL</code>) and DirectX (<code>_Normal_DX</code>) normal conventions plus ORM maps.</p>
+    <p><strong>Note:</strong> The seabed plane and underwater lighting shown in preview renders are render-only context and are not bundled as assets.</p>
+    <p><strong>Support:</strong> <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> · Storefront: <a href="https://www.fab.com/sellers/tiercel">fab.com/sellers/tiercel</a></p>
+  </main>
+</body>
+</html>
