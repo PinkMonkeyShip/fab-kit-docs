@@ -2,7 +2,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AsylumProps3D</title><style>body{max-width:46rem;margin:auto;padding:2rem;font:18px/1.55 system-ui;color:#222c35;background:#faf9f4}h2{color:#185b55}</style></head><body>
 <h1>AsylumProps3D</h1>
-<p>Ward 17 contains 75 static models for abandoned hospitals and bunker interiors. Each of five collections has 15 props. The Blender library and Godot project include an example ward with a tiled wall and floor. The room shell is scenery for the example.</p>
+<p>Ward 17 contains 75 static models for abandoned hospitals and bunker interiors. Each of five collections has 15 props.</p>
+<h2>Media Notice</h2>
+<p>The room shell with a tiled wall and floor appears in the previews and Godot demo only. The Blender library, FBX and GLB files contain the individual props without the room shell, studio lighting or backdrops.</p>
 <h2>Files and placement</h2>
 <p>Extract Blender Library for editable assets, FBX Meshes for loose textures and meshes, GLB PBR for self-contained models and CrossEngine Helpers for scripts, documentation and the Godot example. Additional/props_manifest.json records dimensions in metres, surface assignments and the example layout. Blender uses Z up with the front toward negative Y.</p>
 <p>All props have their lowest point at local height zero. Snap furniture to the floor, raise wall fixtures to the mounting height and subtract the height of a hanging lamp from the ceiling height. Each mesh consists of closed parts. Separate loose parts in Blender to edit a handle or leaf. Doors, wheels, dials and switches are static. Add collision, interaction and physics to fit your game.</p>
@@ -17,7 +19,7 @@
 <h2>Survival Clues</h2>
 <p>Flashlight, Battery Pack, Handheld Radio, Key Ring, Folded Note Page, Medical Folder, Tape Recorder, Cassette Tape, Medkit Box, Bandage Roll, Crowbar, Wrench, Portable Generator, Fuel Jerrycan, Warning Floor Sign.</p>
 <h2>Blender</h2>
-<p>Open AsylumProps3D_Library.blend in Blender 5.2.2 to inspect the ward. Register the containing folder under Preferences, File Paths, Asset Libraries to browse individual assets. Keep blender_assets.cats.txt next to the library. Append a prop to edit it locally.</p>
+<p>AsylumProps3D_Library.blend opens to an empty scene in Blender 5.2.2. Choose Current File in the Asset Browser to inspect the props. Register the containing folder under Preferences, File Paths, Asset Libraries to browse individual assets in other projects. Keep blender_assets.cats.txt next to the library. Append a prop to edit it locally.</p>
 <h2>Unity 6</h2>
 <p>Copy Unity/Assets/Tiercel into Assets. Import the FBX files with their textures folder. Select model prefabs in the Project window and choose Tools, Tiercel, AsylumProps3D, Scatter Selected Prefabs. The command places one instance per selection on a three metre grid with repeatable yaw variation. Move the Ward Props parent to position the group. Undo removes the placement.</p>
 <p>Add AsylumProps3DFlickerLight to a Light beside a fluorescent tube. Depth controls the fraction of intensity lost, Rate controls speed and Phase separates adjacent lamps. Set Depth to zero for constant light. Disabling the component restores the original intensity. AsylumProps3DLibrary provides optional asset lookup by name.</p>
