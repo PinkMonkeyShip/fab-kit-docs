@@ -47,8 +47,10 @@ spring.Impulse(4);
 float offset = spring.Step(1f / 60f);</code></pre>
 <p>Core contains the unit-mass SpringDamper and SpringDamper3 structs, seeded ShakeNoise, FeedbackTimeline and HitstopArbiter. Use one timeline slot per channel and a monotonic unscaled clock. Call Step with seconds. The default solver is analytical. SemiImplicit subdivides large steps and switches to the analytical solution for very long gaps.</p>
 <h2>Flash setup and troubleshooting</h2>
-<ul><li>Keep the base material. Append a material using Tiercel/FeelPulsePro/HitFlash to the same single-submesh renderer. Add FeelPulseMaterialFlash there and assign Flash. The overlay adds light, so placing it alone leaves a dark object invisible between hits.</li><li>Set _FlashAmount to zero at rest. Tint drives _FlashColor. Raise _RimPower for a narrower edge. The component saves the renderer property block and restores it after each flash. Avoid simultaneous property block writers.</li><li>In a custom render pipeline provide an overlay compatible with that pipeline and the same property names. If nothing moves, check the preset override, target assignments, listener range and nonzero durations. Test controls require Play Mode.</li></ul>
+<ul><li>Keep the base material. Create a child with the same mesh and identity local transform. Give its renderer a single material using Tiercel/FeelPulsePro/HitFlash. Add FeelPulseMaterialFlash there and assign Flash. The overlay adds light, so placing it alone leaves a dark object invisible between hits.</li><li>Set _FlashAmount to zero at rest. Tint drives _FlashColor. Raise _RimPower for a narrower edge. The component saves the renderer property block and restores it after each flash. Avoid simultaneous property block writers.</li><li>In a custom render pipeline provide an overlay compatible with that pipeline and the same property names. If nothing moves, check the preset override, target assignments, listener range and nonzero durations. Test controls require Play Mode.</li></ul>
 <p>The source includes a scene builder and uses Unity primitives. No audio clips, controller driver or third-party assets are required for the visual demo.</p>
-<h2>Gallery</h2>
+<h2>Support</h2>
+<p>Contact support@tiercel.com.au for help.</p>
+<h2>Media Notice</h2>
 <p>Unity 6 C# Framework — UI mockups &amp; diagrams visualize included tools/APIs; zero third-party demo meshes included</p>
 </main></body></html>

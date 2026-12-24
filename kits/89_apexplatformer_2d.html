@@ -6,8 +6,8 @@
 <p>Tune a kinematic 2D character in Unity 6. A fixed-step C# solver drives both the controller and the jump preview. The kit includes a course builder, moving platforms, checkpoints and hazards.</p>
 <h2>Install and play</h2>
 <p>Copy Unity/Assets/Tiercel/ApexPlatformer2D from the extracted archive into Assets/Tiercel in a Unity 6 project with the built-in 2D physics module enabled. Keep Core, Runtime and Editor together. For custom assemblies reference Tiercel.ApexPlatformer2D.Core and Tiercel.ApexPlatformer2D.Runtime.</p>
-<p>Open Tools &gt; Tiercel &gt; ApexPlatformer2D &gt; Physics Tuner and choose Build Demo Course. The builder creates an unsaved additive scene. Start from an empty scene to avoid overlapping cameras or terrain. Save the course separately to keep it.</p>
-<p>Enter Play mode and focus the Game view. Run with the left and right arrows, jump with Space and dash with X. Hold two arrows to dash diagonally. Release Space early for a short hop. Hold down and press Space on a one-way ledge to drop. Hold toward the tall wall while falling to slide, then jump away. Touch the narrow checkpoint post before falling into the reset zone.</p>
+<p>Open Tools &gt; Tiercel &gt; ApexPlatformer2D &gt; Physics Tuner and choose Build Demo Course. The builder prompts you to save modified scenes, then replaces the open scenes with one unsaved demo scene. Cancel to keep your current setup. Save the course separately to keep it.</p>
+<p>Enter Play mode and focus the Game view. Move with the arrow keys or WASD, jump with Space and dash with X. Hold two directions to dash diagonally. Release Space early for a short hop. Hold Down Arrow or S and press Space on a one-way ledge to drop. Hold toward the tall wall while falling to slide, then jump away. Touch the narrow checkpoint post before falling into the reset zone.</p>
 <h2>Tune the jump</h2>
 <p>Select Runner and open the Physics Tuner. Choose Precision Celeste-Style for a light jump with extra hang time, Snappy Metroidvania for quick acceleration and a higher launch, or Heavy Action for slower turns and a faster descent. Apply to local settings to replace the controller values. Undo restores the previous settings.</p>
 <p>For shared tuning, use Create &gt; Tiercel &gt; ApexPlatformer2D &gt; Movement Preset. Select the asset in Preset to edit and assign it to your controller. Apply to shared preset changes every controller using that asset. Choose Use local settings after clearing the asset field to return to local values.</p>
@@ -21,4 +21,8 @@
 <p>Use solid colliders for slopes. MaxSlopeAngle sets the steepest walkable surface in degrees. Add ApexOneWayPlatform2D to a horizontal solid BoxCollider2D for upward passage. DropThroughTime temporarily ignores one-way ledges. Leave enough space below the ledge for the character to clear it before the timer ends.</p>
 <p>For moving ground, add ApexMovingPlatform2D to a solid box. Enter LocalOffsets in world-axis units from the starting center, beginning with zero. The platform follows each segment at Speed and closes the loop. Carry gives the current step offset. VelocityDelta reports the change in support velocity. The controller applies carry before its own movement. Use translating platforms with clear headroom.</p>
 <p>Use trigger boxes with ApexCheckpoint2D or ApexHazardZone2D. Set SpawnOffset so the player center clears the floor. A hazard or a fall below KillY returns the character to the last checkpoint, or to the starting position before the first checkpoint. The controller checks overlaps at the end of each step. Make trigger zones thick enough for the fastest dash and keep local overlap counts below 16. Movement casts use 32 hits per query.</p>
+<h2>Support</h2>
+<p>Contact support@tiercel.com.au for help.</p>
+<h2>Media Notice</h2>
+<p>Unity 6 C# Framework — UI mockups &amp; diagrams visualize included tools/APIs; zero third-party demo meshes included</p>
 </main></body></html>

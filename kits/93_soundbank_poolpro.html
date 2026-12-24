@@ -23,4 +23,8 @@
 <h2>Pool prefabs</h2>
 <p>Assign an inactive template and Capacity to PrefabPoolManager. Call pool.Rent(position, rotation) and later pool.Return(item). The manager caches IPoolable components in the hierarchy during Awake. OnSpawned runs after activation and OnDespawned runs before deactivation, including forced recycling. Reset timers and references in these callbacks. Avoid reentering the pool from callbacks and cancel delayed returns when a rental ends.</p>
 <p>The generic ZeroAllocPool class preallocates its full capacity. Rent and Return reuse the same slots. User callbacks, editor meters and Unity component internals have separate allocation costs. Keep pooled objects alive for the lifetime of the manager.</p>
+<h2>Support</h2>
+<p>Contact support@tiercel.com.au for help.</p>
+<h2>Media Notice</h2>
+<p>Unity 6 C# Framework — UI mockups &amp; diagrams visualize included tools/APIs; zero third-party demo meshes included</p>
 </main></body></html>

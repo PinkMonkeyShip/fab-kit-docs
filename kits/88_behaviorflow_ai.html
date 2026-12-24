@@ -6,7 +6,7 @@
 <p>Build a guard that patrols, remembers a target and gives chase. Watch the guard make each decision in the Live Tree Debugger. The kit includes C# source for Unity 6, a scene builder and a pure C# decision engine.</p>
 <h2>Install and run</h2>
 <p>Copy Unity/Assets/Tiercel/BehaviorFlowAI from the extracted archive into Assets/Tiercel in a Unity 6 project. Keep the Core, Runtime and Editor folders together. Enable the built-in 3D physics module. Projects with custom assembly definitions should reference Tiercel.BehaviorFlowAI.Core and Tiercel.BehaviorFlowAI.Runtime.</p>
-<p>Open Tools &gt; Tiercel &gt; BehaviorFlowAI &gt; Live Tree Debugger and choose Build Patrol / Combat Guard Scene. The builder opens an unsaved additive scene. Start from an empty scene to avoid overlapping cameras and obstacles. Save the new scene if you want to keep it.</p>
+<p>Open Tools &gt; Tiercel &gt; BehaviorFlowAI &gt; Live Tree Debugger and choose Build Patrol / Combat Guard Scene. The builder prompts you to save modified scenes, then replaces the open scenes with one unsaved demo scene. Cancel to keep your current setup. Save the new scene if you want to keep it.</p>
 <p>Enter Play mode and select Guard. Move the target sphere beyond sight range. The guard follows its last known position for up to three seconds and resumes patrol. Move the sphere back into the cyan cone to reacquire it. Select the guard in Scene view to see the cone, hearing radius and a line to the preferred cover point.</p>
 <p>The graph highlights Running in cyan, Success in green and Failure in red. Gray nodes did not run on the latest tick. The blackboard shows the most recent position, alert strength and age in seconds. The five most recent results appear below the graph. Read Engine.Recent with offset zero for the newest entry in the 256-entry ring.</p>
 <h2>Author a tree</h2>
@@ -22,4 +22,8 @@
 <h2>Hierarchical states</h2>
 <p>Create a HierarchicalFsm, create a parent State and pass it to child State constructors. Assign Enter, Tick and Exit callbacks. Set a state&#x27;s Tree to a BehaviorTreeEngine to tick it after the state callback. Use Add with source, destination, guard, priority and cooldown seconds. Set the initial leaf and call Tick with increasing time in seconds. Use a separate engine from any automatically scheduled agent.</p>
 <p>Each tick takes at most one transition. The highest eligible priority wins, with earlier registrations first for ties. Parent guards apply to descendants. Sibling changes keep their shared parent active. Set null to exit the entire path and interrupt running actions.</p>
+<h2>Support</h2>
+<p>Contact support@tiercel.com.au for help.</p>
+<h2>Media Notice</h2>
+<p>Unity 6 C# Framework — UI mockups &amp; diagrams visualize included tools/APIs; zero third-party demo meshes included</p>
 </main></body></html>
