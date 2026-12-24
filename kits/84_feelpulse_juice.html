@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FeelPulsePro · Unity 6 guide</title>
+<style>
+body{margin:auto;padding:4vw;max-width:54rem;font:17px/1.6 system-ui;color:#203041}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;border-top:7px solid #ec793e;padding-top:1rem}
+h2{margin-top:2rem;line-height:1.25}table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #bccad8;padding:.55rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eaf0f5}pre{overflow:auto;padding:1rem;color:#fff;background:#101925;border-left:5px solid #ec793e}
+li{margin:.4rem 0}p:last-child{border-top:1px solid #bccad8;padding-top:1rem;color:#465971}
+</style></head><body><main>
+<h1>FeelPulsePro</h1>
+<p>Build an impact from timed channels. A single PlayFeedbacks call can freeze the action, shake a camera, flash a surface and ease a model back into shape. Use Unity 6.0 LTS, C# 9 and the .NET Standard 2.1 API profile. The included overlay targets the Built-in Render Pipeline.</p>
+<h2>First impact</h2>
+<ul><li>Extract the source archive and copy Unity/Assets/Tiercel/FeelPulsePro into Assets/Tiercel under your Unity project. Keep Core, Runtime, Shaders and Editor together. Let Unity import the files.</li><li>Save your work. Choose Tools &gt; Tiercel &gt; FeelPulsePro &gt; Create Demo Scene. This opens a new scene with a sphere and camera, and creates a uniquely named overlay material in Assets. Save the scene if you want to keep it.</li><li>Enter Play Mode and click Play impact. Look for a brief pause, a white rim and a camera kick. Try Stop during the pulse. The sphere, lens and game speed should return to their starting values.</li><li>Select the sphere. The Inspector shows the active channel badges, delays, lengths and gains. Use Play Test and Stop in Play Mode. Export Preset saves a copy of the effective channel array. Assign the preset on another player to override its local array.</li></ul>
+<h2>Wiring a player</h2>
+<p>Attach FeelPulsePlayer to the impact source. Assign only the targets you need. Use one player per set of visual and audio targets. Separate players can share global hitstop. Put a moving camera controller on the parent and FeelPulseCameraRig on a dedicated child with a Camera. Keep the child pose and lens free of other writers while a pulse plays. Use a separate visual child for FeelPulseSquashStretch to avoid scaling colliders.</p>
+<table>
+<tr><th>Channel</th><th>Target and gain</th></tr>
+<tr><td>CameraShake</td><td>Rig receives trauma from 0 to 1. The seed fixes the noise pattern at each time sample. Translation uses local units and rotation uses degrees.</td></tr>
+<tr><td>Hitstop</td><td>TimeScale of 0 pauses simulation at full gain. Lower gains blend from 1. Higher Priority wins. Equal priorities use the lowest scale.</td></tr>
+<tr><td>SquashStretch</td><td>Squash compresses local Y and expands X and Z. Start at 0.3 for a small rebound.</td></tr>
+<tr><td>MaterialFlash</td><td>Flash sets the renderer property block. Gain scales the additive overlay brightness.</td></tr>
+<tr><td>FovPunch</td><td>Rig widens a perspective lens by the gain in degrees. Orthographic size stays fixed.</td></tr>
+<tr><td>WeaponRecoil</td><td>Rig gets one backward velocity impulse per start. The spring can settle beyond the channel duration.</td></tr>
+<tr><td>AudioPitchJitter</td><td>Voice is an existing AudioSource. Gain limits the random pitch offset. Supply and play your own clip.</td></tr>
+<tr><td>GamepadHapticsStub</td><td>Connect Haptics to your device adapter. It receives a normalized envelope and returns to zero. Hardware output requires that adapter.</td></tr>
+</table>
+<h2>Timing and distance</h2>
+<p>Delay, Duration and Cooldown use unscaled seconds. Give each channel a positive Duration and Intensity. A retrigger replaces only eligible tracks. Cooldown starts when the trigger is accepted. A rejected trigger leaves the prior pulse running. Play intensity multiplies channel Intensity and distance attenuation. Continuous effects ease out quadratically. Set Listener to measure world distance at trigger time. Gain stays full through Near and falls linearly to zero at Far. Leave Far at zero to disable distance filtering.</p>
+<p>Hitstop holds run on the unscaled clock, even at zero game speed. Each release reveals the next winning hold. The last release restores the pre-impact scale, including slow motion. Avoid changing Time.timeScale externally while holds are active. StopFeedbacks clears cooldowns, holds and offsets. Disabling a player also stops it.</p>
+<h2>Trigger from a script</h2>
+<p>Reference Tiercel.FeelPulsePro.Runtime and Tiercel.FeelPulsePro.Core in your assembly definition. Assign the player in the Inspector and call Hit with a positive strength.</p>
+<pre><code>using Tiercel.FeelPulsePro;
+using UnityEngine;
+public sealed class ImpactExample : MonoBehaviour
+{
+    public FeelPulsePlayer Player;
+    public void Hit(float strength) =&gt; Player.PlayFeedbacks(strength);
+    public void Cancel() =&gt; Player.StopFeedbacks();
+}</code></pre>
+<h2>Spring and trauma tuning</h2>
+<p>Open Tools &gt; Tiercel &gt; FeelPulsePro &gt; Feedback Studio. Adjust stiffness, damping, impulse, solver and clamp to see two seconds of orange response. Vary seed and trauma for the cyan shake trace. Values outside the plot range of minus one to one clip at the border. Copy chosen settings to the rig before enabling it. At stiffness 100, damping 20 gives critical damping. Reduce damping for bounce. ClampOvershoot arrests the spring when it crosses the target. Half trauma produces one quarter of the shake amplitude.</p>
+<pre><code>var spring = new Tiercel.FeelPulsePro.Core.SpringDamper(100, 20);
+spring.Impulse(4);
+float offset = spring.Step(1f / 60f);</code></pre>
+<p>Core contains the unit-mass SpringDamper and SpringDamper3 structs, seeded ShakeNoise, FeedbackTimeline and HitstopArbiter. Use one timeline slot per channel and a monotonic unscaled clock. Call Step with seconds. The default solver is analytical. SemiImplicit subdivides large steps and switches to the analytical solution for very long gaps.</p>
+<h2>Flash setup and troubleshooting</h2>
+<ul><li>Keep the base material. Append a material using Tiercel/FeelPulsePro/HitFlash to the same single-submesh renderer. Add FeelPulseMaterialFlash there and assign Flash. The overlay adds light, so placing it alone leaves a dark object invisible between hits.</li><li>Set _FlashAmount to zero at rest. Tint drives _FlashColor. Raise _RimPower for a narrower edge. The component saves the renderer property block and restores it after each flash. Avoid simultaneous property block writers.</li><li>In a custom render pipeline provide an overlay compatible with that pipeline and the same property names. If nothing moves, check the preset override, target assignments, listener range and nonzero durations. Test controls require Play Mode.</li></ul>
+<p>The source includes a scene builder and uses Unity primitives. No audio clips, controller driver or third-party assets are required for the visual demo.</p>
+<h2>Gallery</h2>
+<p>Unity 6 C# Framework — UI mockups &amp; diagrams visualize included tools/APIs; zero third-party demo meshes included</p>
+</main></body></html>

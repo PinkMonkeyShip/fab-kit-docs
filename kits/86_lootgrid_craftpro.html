@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LootGridCraftPro</title>
+<style>body{font:18px/1.6 system-ui;background:#101925;color:#e9f2fa;max-width:46em;margin:4% auto;padding:0 5%;overflow-wrap:anywhere}h1,h2{line-height:1.2;color:#f8c66a}h2{margin-top:1.7em}</style></head><body><main>
+<h1>LootGridCraftPro</h1>
+<p>Build a spatial backpack, craft items from several containers and connect a merchant in Unity 6. The kit includes C# source, an editor studio and a playable example built with Unity IMGUI. No third-party packages are required.</p>
+<h2>Install and try the field forge</h2>
+<p>Copy the Tiercel folder from Unity/Assets into your project’s Assets folder. Wait for script compilation. If your project uses assembly definitions, reference Tiercel.LootGridCraftPro.Core for the data model and Tiercel.LootGridCraftPro.Runtime for components and assets. Keep Editor code in its editor assembly.</p>
+<p>Open Tools &gt; Tiercel &gt; LootGridCraftPro &gt; Item &amp; Loot Studio. Choose Create runnable demo scene and save any open work when prompted. The tool creates a new Field Forge folder under Assets and opens its scene. Enter Play mode with a Game view at least 460 by 380 pixels.</p>
+<p>Buy two ore for six coins, forge one blade, sell it and buy it back. The blade occupies two cells. With the starting balance of 100, the final balance should be 94 coins and the blade should be back in your grid. Stop Play mode to reset the example.</p>
+<h2>Define items and containers</h2>
+<p>Choose Create &gt; Tiercel &gt; LootGridCraftPro &gt; Item in the Project window. Assign each definition a unique, stable Id. Width and Height are in cells. Weight and Weight Limit use the same whole units. Max Stack applies to each footprint. Items stack when their identifiers, dimensions, stack limits and weights match.</p>
+<p>Add InventoryContainerBehaviour to a GameObject. Set Columns, Rows and Weight Limit before first access, then add every possible item and equipment asset to Catalog. Give adds a quantity. Changed fires on successful component edits. For direct Grid changes, invoke Changed after success to refresh subscribers.</p>
+<p>For example, create a SpatialInventoryGrid with new SpatialInventoryGrid(7, 4, 100) and an item with new Item(&quot;Ore&quot;, maxStack: 20). Call TryAdd with the item and 12, then TrySplit(0, 4, 1, 0). The first stack now has eight ore and the adjacent stack has four.</p>
+<h2>Place, rotate and exchange</h2>
+<p>Coordinates start at zero. TryPlace uses the top left cell. TryAdd fills matching stacks in insertion order and scans rows from left to right, trying the original orientation before a quarter turn at each cell. Packing is greedy. Move items by hand when another arrangement would fit better.</p>
+<p>Find returns a stack index or minus one. Recheck indices after removal or merging. TryRotate keeps the top left fixed. TryMoveOrSwap exchanges anchors with the stack under the drop cell only if both footprints fit. Merge returns the amount moved and leaves any surplus in the source. Failed placement, packing and swaps leave the grid unchanged.</p>
+<p>Attach InventoryGridSlotView per cell, set Inventory, X and Y, then read Label on change. Pass the source view to the destination’s DropFrom and connect Rotate to a button. The bridge exchanges items within one grid. Your UI supplies pointer events and visuals.</p>
+<h2>Apply equipment bonuses</h2>
+<p>Call Equip with a slot and definition, or pass null to clear it. Slots are Head, Chest, MainHand, OffHand, Ring1, Ring2 and Trinket. This tracks stat sources separately from backpack ownership. Apply game-specific slot restrictions and inventory transfers in your game.</p>
+<p>Equipment.Calculate adds all Flat amounts to the base, applies the sum of PercentAdd once and then multiplies each PercentMult factor in slot order. Ten means ten percent. A base of 100 plus 20 Flat, 25 PercentAdd and 50 PercentMult yields 225. Keep modifier arrays unchanged while equipped. Stat queries use no temporary collections.</p>
+<h2>Craft across containers</h2>
+<p>Create a Recipe with a unique Id, a Forge, Alchemy or Workbench station, positive Ingredients, an Output and optional Byproducts. Use Validate crafting recipes in the studio to check references, quantities and duplicate recipe identifiers.</p>
+<p>Assign the recipe to a CraftingStationBehaviour, match Station and set Destination. Empty Sources uses Destination for ingredients. Otherwise supply containers in consumption order and include Destination explicitly if needed. Craft takes the recipe Id and batch count. The engine consumes ingredients in order and inserts the combined main output followed by each byproduct. A shortage, weight violation or failed insertion cancels the entire batch.</p>
+<h2>Roll loot and trade</h2>
+<p>Create a Loot Table and give each entry a positive relative weight. Provide a Drop with a quantity and rarity or assign a Sub Table instead. Avoid circular references. Select the demo Crate in the studio and simulate 1,000 rolls. Weights of nine and one give roughly one blade per ten rolls.</p>
+<p>Keep one CreateRoller(seed) result per sequence. Roll accepts a minimum rarity. Each level chooses among branches that can reach that floor. Set Pity After to zero to disable protection or to ten for a guaranteed drop at the root Pity Floor by the tenth roll since a qualifying drop. An impossible floor raises an exception.</p>
+<p>Set Customer, Starting Balance and Prices on MerchantShopBehaviour before first use. Buy and Sell take an item Id and count. Buyback uses a zero-based sale index and restores the complete lot at the original credit. Check Ledger.BuybackCount for available lots. The merchant has unlimited stock.</p>
+<h2>Save and restore</h2>
+<p>Store the string returned by SaveJson in your own save system. LoadJson checks the version, catalog identifiers, stack limits, positions, equipment and total weight before replacing state. A false result leaves current contents intact. On success, reacquire Grid and Equipment references in Changed or Loaded. Merchant history, currency and random sequences are separate session state and are outside the container snapshot.</p>
+</main></body></html>

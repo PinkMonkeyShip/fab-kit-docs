@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrimForge Studio</title><style>
+body{font:17px/1.58 system-ui,sans-serif;background:#10222f;color:#e5edf0;margin:0}
+main{max-width:62rem;margin:auto;padding:4vw}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.08}
+h2,th{color:#80dfc8}h2{margin-top:2em}section{overflow:auto}
+p{max-width:78ch}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.55em;border-bottom:1px solid #365666}tr:nth-child(even){background:#162e40}
+</style></head><body><main>
+<h1>TrimForge Studio</h1>
+<h2>Start in Blender 5.2</h2>
+<p>Extract the Blender library. Keep the catalog file beside the blend file. Add that folder in Preferences → File Paths → Asset Libraries and select it in the Asset Browser. To install the extension, open a terminal in tiercel_trimforge_studio and run python3 install_into_blender.py. Use --blender with the executable path if Blender is outside the default location. Choose Install from Disk in Blender Preferences, select the resulting archive and enable the extension.</p>
+<p>Open TrimForgeStudio_Library.blend. The Asset Browser includes 24 modules and 16 packed materials. Keep Sheets inside the extension directory when building the installer. It contains trim_sheets_manifest.json and one 1024 × 1024 map set per sheet.</p>
+<h2>UV Trim Mapper</h2>
+<p>In the 3D Viewport or Image Editor press N and choose TrimForge. Select a sheet. In mesh Edit Mode select planar faces, choose band 0–7 and click Map Selected Faces to Band. The active material slot is replaced. Use a separate slot first if other faces need the old material.</p>
+<p>The longest edge sets U. The mapper scales both axes equally in world units and reserves two pixels inside each V boundary. Keep horizontal repeat enabled. Split bent surfaces into planar faces and inspect distant mip levels for bleeding. Use Selected Sheet applies a specific surface. Next Trim Material advances through the catalog.</p>
+<p>In Object Mode click Create Trim Layout Guide. The eight 8 m × 1 m cards are parented at the cursor. Model relief in front of the cards facing negative Y and use the cards as low-poly bake targets.</p>
+<h2>Eight horizontal bands</h2>
+<section><table>
+<tr><th>Band</th><th>Rows from top</th><th>V min</th><th>V max</th></tr>
+<tr><td>0</td><td>0–127</td><td>0.875</td><td>1.000</td></tr>
+<tr><td>1</td><td>128–255</td><td>0.750</td><td>0.875</td></tr>
+<tr><td>2</td><td>256–383</td><td>0.625</td><td>0.750</td></tr>
+<tr><td>3</td><td>384–511</td><td>0.500</td><td>0.625</td></tr>
+<tr><td>4</td><td>512–639</td><td>0.375</td><td>0.500</td></tr>
+<tr><td>5</td><td>640–767</td><td>0.250</td><td>0.375</td></tr>
+<tr><td>6</td><td>768–895</td><td>0.125</td><td>0.250</td></tr>
+<tr><td>7</td><td>896–1023</td><td>0.000</td><td>0.125</td></tr>
+</table></section>
+<h2>Sixteen PBR sheets</h2>
+<p>Use albedo.png as sRGB. Treat all remaining maps as linear. Choose normal_gl.png for positive Y or normal_dx.png for negative Y. Use roughness.png, metallic.png and ao.png separately or read orm.png as R occlusion, G roughness and B metallic. All seven maps repeat across U.</p>
+<section><table>
+<tr><th>Sheet</th><th>Family</th><th>Detail</th></tr>
+<tr><td>01_Ashlar_Limestone</td><td>Architectural</td><td>ashlar</td></tr>
+<tr><td>02_Victorian_Brick</td><td>Architectural</td><td>brick</td></tr>
+<tr><td>03_Oak_Timber_Molding</td><td>Architectural</td><td>grain</td></tr>
+<tr><td>04_ArtDeco_Plaster</td><td>Architectural</td><td>fan</td></tr>
+<tr><td>05_Terrazzo_Marble</td><td>Architectural</td><td>fleck</td></tr>
+<tr><td>06_Brushed_Copper_Roof</td><td>Architectural</td><td>seam</td></tr>
+<tr><td>07_Starship_Hull</td><td>Sci-Fi</td><td>armor</td></tr>
+<tr><td>08_Industrial_Bulkhead</td><td>Sci-Fi</td><td>hazard</td></tr>
+<tr><td>09_Deck_Grating</td><td>Sci-Fi</td><td>grid</td></tr>
+<tr><td>10_Cyber_Neon_Conduit</td><td>Sci-Fi</td><td>light</td></tr>
+<tr><td>11_Cleanroom_Lab</td><td>Sci-Fi</td><td>inlay</td></tr>
+<tr><td>12_Fortress_Granite</td><td>Medieval</td><td>blocks</td></tr>
+<tr><td>13_Forged_Ironwork</td><td>Medieval</td><td>diamond</td></tr>
+<tr><td>14_HalfTimber_Beam</td><td>Medieval</td><td>knot</td></tr>
+<tr><td>15_Carved_Temple_Stone</td><td>Medieval</td><td>key</td></tr>
+<tr><td>16_Tavern_Plank_Trim</td><td>Medieval</td><td>plank</td></tr>
+</table></section>
+<h2>Twenty-four modules</h2>
+<section><table>
+<tr><th>Family</th><th>Module</th><th>Sheet</th></tr>
+<tr><td>Architectural</td><td>Fluted_Column</td><td>01_Ashlar_Limestone</td></tr>
+<tr><td>Architectural</td><td>Cornice_Wall</td><td>02_Victorian_Brick</td></tr>
+<tr><td>Architectural</td><td>Arched_Doorway</td><td>04_ArtDeco_Plaster</td></tr>
+<tr><td>Architectural</td><td>Window_Frame</td><td>03_Oak_Timber_Molding</td></tr>
+<tr><td>Architectural</td><td>Stair_Flight</td><td>05_Terrazzo_Marble</td></tr>
+<tr><td>Architectural</td><td>Balustrade</td><td>01_Ashlar_Limestone</td></tr>
+<tr><td>Architectural</td><td>Coffered_Ceiling</td><td>06_Brushed_Copper_Roof</td></tr>
+<tr><td>Architectural</td><td>Plinth</td><td>05_Terrazzo_Marble</td></tr>
+<tr><td>Sci-Fi</td><td>Corridor_Bulkhead</td><td>08_Industrial_Bulkhead</td></tr>
+<tr><td>Sci-Fi</td><td>Blast_Door_Frame</td><td>07_Starship_Hull</td></tr>
+<tr><td>Sci-Fi</td><td>Grating_Catwalk</td><td>09_Deck_Grating</td></tr>
+<tr><td>Sci-Fi</td><td>Wall_Panel_with_Trim_Ribs</td><td>10_Cyber_Neon_Conduit</td></tr>
+<tr><td>Sci-Fi</td><td>Overhead_Beam</td><td>11_Cleanroom_Lab</td></tr>
+<tr><td>Sci-Fi</td><td>Support_Strut</td><td>07_Starship_Hull</td></tr>
+<tr><td>Sci-Fi</td><td>Console_Desk</td><td>10_Cyber_Neon_Conduit</td></tr>
+<tr><td>Sci-Fi</td><td>Floor_Trim_Border</td><td>09_Deck_Grating</td></tr>
+<tr><td>Medieval</td><td>Fortress_Wall</td><td>12_Fortress_Granite</td></tr>
+<tr><td>Medieval</td><td>Timber_Arch</td><td>14_HalfTimber_Beam</td></tr>
+<tr><td>Medieval</td><td>Iron_Banded_Door</td><td>13_Forged_Ironwork</td></tr>
+<tr><td>Medieval</td><td>Stone_Pillar</td><td>12_Fortress_Granite</td></tr>
+<tr><td>Medieval</td><td>Battlement_Merlon</td><td>12_Fortress_Granite</td></tr>
+<tr><td>Medieval</td><td>Wooden_Beam_Truss</td><td>14_HalfTimber_Beam</td></tr>
+<tr><td>Medieval</td><td>Carved_Altar_Plinth</td><td>15_Carved_Temple_Stone</td></tr>
+<tr><td>Medieval</td><td>Tavern_Bar_Counter</td><td>16_Tavern_Plank_Trim</td></tr>
+</table></section>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel into Assets and import the FBX folders together with the textures. Build materials in catalog order using Repeat wrapping and Normal Map import for the GL normals. Convert roughness to smoothness for Unity shaders that require it.</p>
+<p>Add TrimForgeStudioTrimMapper to a Mesh Renderer and populate Sheets. Choose Tools → Tiercel → TrimForgeStudio → Catalog to switch surfaces. Use NextSheet at runtime. Leave Remap On Start off for mapped modules. For a readable mesh with full 0–1 UVs, set Band, Repeats and Offset and call ApplyBand in play mode. Geometry rotates when TrimForgeStudioTurntable is attached.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio.tscn. The portal cycles all 16 half-resolution previews every four seconds. Press Enter to advance early. Drag GLB modules into a scene for their original mapping. For full-resolution replacements use ORMMaterial3D with albedo, normal_gl and orm from Sheets. Enable texture repeat.</p>
+</main></body></html>

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiomeScatter GN</title>
+<style>body{font:17px/1.6 system-ui;color:#153344;background:#fafbf9;max-width:52rem;margin:auto;padding:4%}h2{margin-top:2em;color:#146455}table{border-collapse:collapse;width:100%}th,td{padding:.55em;text-align:left;vertical-align:top;border-bottom:1px solid #aacac5}th{background:#def2eb}tr:nth-child(even){background:#f0f5f3}main{overflow-wrap:anywhere}</style></head><body><main>
+<h1>BiomeScatter GN</h1>
+<p>Place 35 modular low-poly nature proxies individually or scatter a collection over a mesh. The Blender library includes an editable hillside and winding path. FBX and GLB downloads contain individual static meshes. The companion download includes textures and engine examples.</p>
+<h2>Blender installation</h2>
+<p>Extract your downloads first. Use Blender 5.2.2 LTS. From the tiercel_biomescatter_gn folder run python3 install_into_blender.py with Blender on your search path. If needed, append --blender followed by the quoted path to the Blender executable.</p>
+<p>The script builds an extension archive beside the folder. In Edit → Preferences → Get Extensions, open the menu, choose Install from Disk, select that new archive and enable the add-on. Alternatively append --install to build and enable in one step. Keep the unpacked source for future installs.</p>
+<p>Keep BiomeScatterGN_Library.blend beside blender_assets.cats.txt. Add their containing folder in Preferences → File Paths → Asset Libraries. Open the Asset Browser and drag a catalog entry onto your scene. Assets use metres, base pivots and Z up in Blender. Use Material Preview to see packed maps.</p>
+<p>Open the library and select Hillside. The live modifier works on its own. Press N in the 3D View and open BiomeScatter GN to choose a preset and Apply Preset. To start fresh, select a mesh with applied scale, choose Create Biome Scatter and set Collection in the modifier. Keep that collection separate from the terrain and path. Populate it with mesh objects, one per variant.</p>
+<h2>Geometry Nodes sockets</h2>
+<table>
+<tr><th>Socket</th><th>Meaning</th></tr>
+<tr><td>Geometry</td><td>Input terrain and output terrain with live instances. Use Realize Instances downstream if you need editable copies.</td></tr>
+<tr><td>Density</td><td>Random point candidates per square unit before filtering. Start below one for trees.</td></tr>
+<tr><td>Seed</td><td>Integer controlling placement and size variation.</td></tr>
+<tr><td>Min Scale</td><td>Smallest uniform size multiplier. Use a positive value.</td></tr>
+<tr><td>Max Scale</td><td>Largest multiplier. Keep it at least as large as Min Scale.</td></tr>
+<tr><td>Max Slope Deg</td><td>Rejects normals steeper than this angle from local up. Check flipped faces if areas are empty.</td></tr>
+<tr><td>Min Altitude</td><td>Lowest allowed local Z coordinate.</td></tr>
+<tr><td>Max Altitude</td><td>Highest allowed local Z coordinate.</td></tr>
+<tr><td>Path Object</td><td>Optional mesh ribbon with faces. Convert curves to a mesh with width first.</td></tr>
+<tr><td>Path Radius</td><td>Extra exclusion distance from the path surface in three dimensions. Zero disables the extra buffer.</td></tr>
+<tr><td>Align To Normal</td><td>Tilt instances onto the surface. Disable to keep trunks upright.</td></tr>
+<tr><td>Collection</td><td>Source children are picked individually with transforms reset. Apply intended scale to mesh data.</td></tr>
+</table>
+<p>Alpine Forest favors upright trees above the low ground. Meadow Clearing favors dense, gentle lowlands. Rocky Ridge opens steep upper slopes. Mossy Trail uses smaller specimens with a path buffer. Presets replace numeric controls and alignment while retaining object and collection choices. Match altitude ranges to your terrain before raising density.</p>
+<h2>Inventory</h2>
+<table>
+<tr><th>Family</th><th>Variant</th><th>Export stem</th></tr>
+<tr><td>Trees</td><td>Pine</td><td>Pine</td></tr>
+<tr><td>Trees</td><td>Oak</td><td>Oak</td></tr>
+<tr><td>Trees</td><td>Birch</td><td>Birch</td></tr>
+<tr><td>Trees</td><td>Cypress</td><td>Cypress</td></tr>
+<tr><td>Trees</td><td>Cedar</td><td>Cedar</td></tr>
+<tr><td>Trees</td><td>Autumn Maple</td><td>Autumn_Maple</td></tr>
+<tr><td>Trees</td><td>Dead Snag</td><td>Dead_Snag</td></tr>
+<tr><td>Trees</td><td>Sapling</td><td>Sapling</td></tr>
+<tr><td>Stone</td><td>Mossy Boulder S</td><td>Mossy_Boulder_S</td></tr>
+<tr><td>Stone</td><td>Mossy Boulder M</td><td>Mossy_Boulder_M</td></tr>
+<tr><td>Stone</td><td>Mossy Boulder L</td><td>Mossy_Boulder_L</td></tr>
+<tr><td>Stone</td><td>Flat Slate Slab</td><td>Flat_Slate_Slab</td></tr>
+<tr><td>Stone</td><td>Jagged Outcrop</td><td>Jagged_Outcrop</td></tr>
+<tr><td>Stone</td><td>Cairn Stack</td><td>Cairn_Stack</td></tr>
+<tr><td>Stone</td><td>Riverbed Rock</td><td>Riverbed_Rock</td></tr>
+<tr><td>Understory</td><td>Meadow Tuft</td><td>Meadow_Tuft</td></tr>
+<tr><td>Understory</td><td>Tall Reed</td><td>Tall_Reed</td></tr>
+<tr><td>Understory</td><td>Fern Frond Cluster</td><td>Fern_Frond_Cluster</td></tr>
+<tr><td>Understory</td><td>Juniper Bush</td><td>Juniper_Bush</td></tr>
+<tr><td>Understory</td><td>Berry Shrub</td><td>Berry_Shrub</td></tr>
+<tr><td>Understory</td><td>Clover Patch</td><td>Clover_Patch</td></tr>
+<tr><td>Understory</td><td>Bramble</td><td>Bramble</td></tr>
+<tr><td>Understory</td><td>Heath</td><td>Heath</td></tr>
+<tr><td>Forest Floor</td><td>Fallen Mossy Log</td><td>Fallen_Mossy_Log</td></tr>
+<tr><td>Forest Floor</td><td>Sawn Stump</td><td>Sawn_Stump</td></tr>
+<tr><td>Forest Floor</td><td>Hollow Stump</td><td>Hollow_Stump</td></tr>
+<tr><td>Forest Floor</td><td>Toadstool Cluster</td><td>Toadstool_Cluster</td></tr>
+<tr><td>Forest Floor</td><td>Shelf Fungus</td><td>Shelf_Fungus</td></tr>
+<tr><td>Forest Floor</td><td>Twig Scatter</td><td>Twig_Scatter</td></tr>
+<tr><td>Accents</td><td>Wildflower Cluster</td><td>Wildflower_Cluster</td></tr>
+<tr><td>Accents</td><td>Lavender Spike</td><td>Lavender_Spike</td></tr>
+<tr><td>Accents</td><td>Cattail Clump</td><td>Cattail_Clump</td></tr>
+<tr><td>Accents</td><td>Lilypad Cluster</td><td>Lilypad_Cluster</td></tr>
+<tr><td>Accents</td><td>Pebble Patch</td><td>Pebble_Patch</td></tr>
+<tr><td>Accents</td><td>Trail Marker Stone</td><td>Trail_Marker_Stone</td></tr>
+</table>
+<h2>Materials and interchange</h2>
+<p>Use GLB for embedded materials or keep FBX files beside their supplied image files. If an importer loses links, assign the corresponding Bark, Rock and Foliage sets from Additional/Textures. Each set has 1024 square albedo, roughness, metallic, AO, height, normal_gl, normal_dx and ORM maps. Use sRGB for albedo and linear data for masks. ORM stores occlusion, roughness and metallic in red, green and blue. Choose the normal convention for your renderer. Use solid material colors for petals and accents. Add game-specific collision and LODs as needed.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel into Assets. Import the desired meshes. Add BiomeScatterGNInstancer to an empty GameObject and assign Mesh and a Materials entry per submesh, in order. Enable GPU Instancing on each compatible material. The Area is a world-axis box relative to the component position. The X and Z extents define the sampling footprint. Assign Surface for Unity Terrain height and slope sampling or leave it empty for a flat preview at the box center.</p>
+<p>Select the component&#x27;s object and open Tools → Tiercel → BiomeScatterGN → Scatter. Pick a preset, then tune Attempts, Seed, scale, slope and world Y limits. Include zero in the altitude range for a flat plane at zero. Enter Play Mode to draw batches of up to 1023 instances. Use Rebuild Scatter from the component menu after moving it or editing values during play. Add BiomeScatterGNTurntable to an individual preview model to rotate it.</p>
+<p>For editable copies, assign a project prefab to Prefab and choose Bake prefab instances in Edit Mode. This creates a new group and disables the GPU component. Undo removes the bake. Placement is repeatable within Unity. Blender seeds and path masks do not transfer.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio. Scatter uses MultiMeshInstance3D for a seeded grove of cone proxies around a clear path. Adjust Seed Value and Attempts, then restart. Import a GLB, assign its mesh resource to Specimen and use a material that reads vertex color for per-instance tint.</p>
+<h2>Media disclaimer</h2>
+<p>Gallery frames and labels are for display only. Renders show Blender lighting. Engine companions provide independent previews and do not execute Geometry Nodes.</p>
+</main></body></html>

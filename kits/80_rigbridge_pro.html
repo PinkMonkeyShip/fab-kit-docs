@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RigBridge Studio | Character Rigging Pipeline for Blender</title>
+<style>body{margin:4% auto;padding:0 5%;max-width:84rem;color:#163446;
+            font:17px/1.62 system-ui;background:#fafbf9}h1{line-height:1.1;font-size:2.6rem}
+            h2{margin-top:2em;border-top:2px solid #2ba492;padding-top:.6em}
+            p{max-width:78ch}div{overflow:auto}table{border-collapse:collapse;width:100%;
+            font:14px/1.5 monospace}th,td{padding:.5rem;text-align:left;white-space:nowrap}
+            th{background:#163446;color:white}tr:nth-child(even){background:#e2f3ee}</style><main>
+<h1>RigBridge Studio</h1>
+<p>Build a humanoid or hound, inspect the joints and transfer bone names to another pipeline. The included Blender 5.2 demo uses original rigidly weighted mannequin parts. Fit and skin your own character separately.</p>
+<h2>Install and try a rig</h2>
+<p>Extract the package. In Blender/tiercel_rigbridge_pro run python3 install_into_blender.py with Python 3. Pass --blender followed by the Blender executable path if needed. In Blender Preferences use Install from Disk on the generated archive and enable RigBridge Studio. Open Blender/RigBridgeStudio_Demo.blend or start a new scene.</p>
+<p>In Object Mode, open the 3D Viewport sidebar with N and choose RigBridge. Build Humanoid creates a 54-bone T-pose including the jaw. Build Quadruped creates a 36-bone hound with a chest, four tail links and articulated paws. Each starts at the world origin in metres, facing negative Y. The single root does not deform.</p>
+<p>In Pose Mode select a lower arm or calf, or a front lower leg on the hound. Raise the two-link IK constraint influence from zero to one and move the corresponding target sphere in Object Mode. Move its pole sphere to steer the bend. These Empty controls are outside the bone count and are excluded from export. Use zero influence for FK.</p>
+<h2>Remap Bones</h2>
+<p>Select a local single-user armature in Object Mode. Choose To and click Remap Bones. The tool detects a complete preset by name and updates the existing bones in place, preserving rest geometry and weights. The armature object&#x27;s rigbridge_mapping_json custom property contains source, target, forward and reverse dictionaries for the last rename. Select the recorded source preset and remap to reverse it, or undo immediately.</p>
+<p>Use the exact names below. Keep bound meshes local and single-user and remove conflicting vertex groups. External scripts that refer to names need updating. The five conventions are naming aids. Custom anatomy, extra spine joints and quadruped parts use consistent extensions to these conventions. No engine avatar, Rigify control system or retargeted animation is generated.</p>
+<h2>Preflight checklist</h2>
+<p>1. Set the scene unit scale to 1.0. Use one root with its head at the local origin. Clear location and rotation on the demo rig before export. Its mesh follows the armature.</p>
+<p>2. Apply rotation and scale on the rig and meshes before binding. Check identity local and world transforms. Keep the rig and all bound meshes selectable and visible in the active view layer.</p>
+<p>3. Check every vertex has a positive deform weight and use normalized weights. Preflight and Export limits copies to four deform weights per vertex and normalizes trimmed groups. The source mesh stays intact.</p>
+<p>4. Choose FBX or GLB, click Preflight and Export and choose a new file path. FBX uses FBX_SCALE_ALL, no leaf bones and no animation bake. GLB uses the Blender glTF exporter. Import the result into a clean scene and check scale, root and joint bends before retargeting.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel into Assets. Import an FBX, select the model root and open Tools → Tiercel → RigBridgeStudio → Avatar Validator. Validate hierarchy checks required Humanoid names, missing ancestors, duplicate matches and local scale. Extra transforms include model wrappers and accessories. Resolve missing bones and check the model importer Rig tab, choose Humanoid and inspect Configure before applying the Avatar. Use Generic for a quadruped.</p>
+<p>Attach RigBridgeStudioBoneMap to a humanoid root. After Awake, FindBone accepts Unity names such as LeftHand. Read Diagnostics or call Rebuild after changing the hierarchy. Use RigBridgeStudioTurntable on a display parent to spin a model. Locate Assets highlights the installed folder.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio.tscn. The Skeleton3D inspector builds real bones from both rest tables. Use Left and Right to highlight a joint and read its parent, Tab to switch skeletons and Space to pause idle sway. For your character export GLB using Godot Skeleton3D names, inspect the imported Skeleton3D and set a humanoid bone map in Advanced Import Settings where appropriate.</p>
+<h2>Media disclaimer</h2>
+<p>Gallery renders, framing, captions and skeleton overlays demonstrate the Blender tools. Mannequins are examples in the demo scene. Unity and Godot companions run independently and do not execute the Blender extension. Gallery views are Blender renders, not engine captures.</p>
+<h2>Humanoid · 54 bones</h2><div><table>
+<tr><th>Tiercel/UE5 Mannequin</th><th>Unity Humanoid</th><th>Mixamo</th><th>Godot Skeleton3D</th><th>Blender Rigify Def</th><th>Parent (Tiercel)</th></tr>
+<tr><td>root</td><td>Root</td><td>mixamorig:Root</td><td>Root</td><td>DEF-root</td><td>—</td></tr>
+<tr><td>pelvis</td><td>Hips</td><td>mixamorig:Hips</td><td>Hips</td><td>DEF-spine</td><td>root</td></tr>
+<tr><td>spine_01</td><td>Spine</td><td>mixamorig:Spine</td><td>Spine</td><td>DEF-spine.001</td><td>pelvis</td></tr>
+<tr><td>spine_02</td><td>Chest</td><td>mixamorig:Spine1</td><td>Chest</td><td>DEF-spine.002</td><td>spine_01</td></tr>
+<tr><td>spine_03</td><td>UpperChest</td><td>mixamorig:Spine2</td><td>UpperChest</td><td>DEF-spine.003</td><td>spine_02</td></tr>
+<tr><td>neck_01</td><td>Neck</td><td>mixamorig:Neck</td><td>Neck</td><td>DEF-spine.004</td><td>spine_03</td></tr>
+<tr><td>head</td><td>Head</td><td>mixamorig:Head</td><td>Head</td><td>DEF-spine.006</td><td>neck_01</td></tr>
+<tr><td>jaw</td><td>Jaw</td><td>mixamorig:Jaw</td><td>Jaw</td><td>DEF-jaw</td><td>head</td></tr>
+<tr><td>thigh_l</td><td>LeftUpperLeg</td><td>mixamorig:LeftUpLeg</td><td>LeftUpperLeg</td><td>DEF-thigh.L</td><td>pelvis</td></tr>
+<tr><td>calf_l</td><td>LeftLowerLeg</td><td>mixamorig:LeftLeg</td><td>LeftLowerLeg</td><td>DEF-shin.L</td><td>thigh_l</td></tr>
+<tr><td>foot_l</td><td>LeftFoot</td><td>mixamorig:LeftFoot</td><td>LeftFoot</td><td>DEF-foot.L</td><td>calf_l</td></tr>
+<tr><td>ball_l</td><td>LeftToes</td><td>mixamorig:LeftToeBase</td><td>LeftToes</td><td>DEF-toe.L</td><td>foot_l</td></tr>
+<tr><td>clavicle_l</td><td>LeftShoulder</td><td>mixamorig:LeftShoulder</td><td>LeftShoulder</td><td>DEF-shoulder.L</td><td>spine_03</td></tr>
+<tr><td>upperarm_l</td><td>LeftUpperArm</td><td>mixamorig:LeftArm</td><td>LeftUpperArm</td><td>DEF-upper_arm.L</td><td>clavicle_l</td></tr>
+<tr><td>lowerarm_l</td><td>LeftLowerArm</td><td>mixamorig:LeftForeArm</td><td>LeftLowerArm</td><td>DEF-forearm.L</td><td>upperarm_l</td></tr>
+<tr><td>hand_l</td><td>LeftHand</td><td>mixamorig:LeftHand</td><td>LeftHand</td><td>DEF-hand.L</td><td>lowerarm_l</td></tr>
+<tr><td>thumb_01_l</td><td>LeftThumbProximal</td><td>mixamorig:LeftHandThumb1</td><td>LeftThumbMetacarpal</td><td>DEF-thumb.01.L</td><td>hand_l</td></tr>
+<tr><td>thumb_02_l</td><td>LeftThumbIntermediate</td><td>mixamorig:LeftHandThumb2</td><td>LeftThumbProximal</td><td>DEF-thumb.02.L</td><td>thumb_01_l</td></tr>
+<tr><td>thumb_03_l</td><td>LeftThumbDistal</td><td>mixamorig:LeftHandThumb3</td><td>LeftThumbDistal</td><td>DEF-thumb.03.L</td><td>thumb_02_l</td></tr>
+<tr><td>index_01_l</td><td>LeftIndexProximal</td><td>mixamorig:LeftHandIndex1</td><td>LeftIndexProximal</td><td>DEF-f_index.01.L</td><td>hand_l</td></tr>
+<tr><td>index_02_l</td><td>LeftIndexIntermediate</td><td>mixamorig:LeftHandIndex2</td><td>LeftIndexIntermediate</td><td>DEF-f_index.02.L</td><td>index_01_l</td></tr>
+<tr><td>index_03_l</td><td>LeftIndexDistal</td><td>mixamorig:LeftHandIndex3</td><td>LeftIndexDistal</td><td>DEF-f_index.03.L</td><td>index_02_l</td></tr>
+<tr><td>middle_01_l</td><td>LeftMiddleProximal</td><td>mixamorig:LeftHandMiddle1</td><td>LeftMiddleProximal</td><td>DEF-f_middle.01.L</td><td>hand_l</td></tr>
+<tr><td>middle_02_l</td><td>LeftMiddleIntermediate</td><td>mixamorig:LeftHandMiddle2</td><td>LeftMiddleIntermediate</td><td>DEF-f_middle.02.L</td><td>middle_01_l</td></tr>
+<tr><td>middle_03_l</td><td>LeftMiddleDistal</td><td>mixamorig:LeftHandMiddle3</td><td>LeftMiddleDistal</td><td>DEF-f_middle.03.L</td><td>middle_02_l</td></tr>
+<tr><td>ring_01_l</td><td>LeftRingProximal</td><td>mixamorig:LeftHandRing1</td><td>LeftRingProximal</td><td>DEF-f_ring.01.L</td><td>hand_l</td></tr>
+<tr><td>ring_02_l</td><td>LeftRingIntermediate</td><td>mixamorig:LeftHandRing2</td><td>LeftRingIntermediate</td><td>DEF-f_ring.02.L</td><td>ring_01_l</td></tr>
+<tr><td>ring_03_l</td><td>LeftRingDistal</td><td>mixamorig:LeftHandRing3</td><td>LeftRingDistal</td><td>DEF-f_ring.03.L</td><td>ring_02_l</td></tr>
+<tr><td>pinky_01_l</td><td>LeftLittleProximal</td><td>mixamorig:LeftHandPinky1</td><td>LeftLittleProximal</td><td>DEF-f_pinky.01.L</td><td>hand_l</td></tr>
+<tr><td>pinky_02_l</td><td>LeftLittleIntermediate</td><td>mixamorig:LeftHandPinky2</td><td>LeftLittleIntermediate</td><td>DEF-f_pinky.02.L</td><td>pinky_01_l</td></tr>
+<tr><td>pinky_03_l</td><td>LeftLittleDistal</td><td>mixamorig:LeftHandPinky3</td><td>LeftLittleDistal</td><td>DEF-f_pinky.03.L</td><td>pinky_02_l</td></tr>
+<tr><td>thigh_r</td><td>RightUpperLeg</td><td>mixamorig:RightUpLeg</td><td>RightUpperLeg</td><td>DEF-thigh.R</td><td>pelvis</td></tr>
+<tr><td>calf_r</td><td>RightLowerLeg</td><td>mixamorig:RightLeg</td><td>RightLowerLeg</td><td>DEF-shin.R</td><td>thigh_r</td></tr>
+<tr><td>foot_r</td><td>RightFoot</td><td>mixamorig:RightFoot</td><td>RightFoot</td><td>DEF-foot.R</td><td>calf_r</td></tr>
+<tr><td>ball_r</td><td>RightToes</td><td>mixamorig:RightToeBase</td><td>RightToes</td><td>DEF-toe.R</td><td>foot_r</td></tr>
+<tr><td>clavicle_r</td><td>RightShoulder</td><td>mixamorig:RightShoulder</td><td>RightShoulder</td><td>DEF-shoulder.R</td><td>spine_03</td></tr>
+<tr><td>upperarm_r</td><td>RightUpperArm</td><td>mixamorig:RightArm</td><td>RightUpperArm</td><td>DEF-upper_arm.R</td><td>clavicle_r</td></tr>
+<tr><td>lowerarm_r</td><td>RightLowerArm</td><td>mixamorig:RightForeArm</td><td>RightLowerArm</td><td>DEF-forearm.R</td><td>upperarm_r</td></tr>
+<tr><td>hand_r</td><td>RightHand</td><td>mixamorig:RightHand</td><td>RightHand</td><td>DEF-hand.R</td><td>lowerarm_r</td></tr>
+<tr><td>thumb_01_r</td><td>RightThumbProximal</td><td>mixamorig:RightHandThumb1</td><td>RightThumbMetacarpal</td><td>DEF-thumb.01.R</td><td>hand_r</td></tr>
+<tr><td>thumb_02_r</td><td>RightThumbIntermediate</td><td>mixamorig:RightHandThumb2</td><td>RightThumbProximal</td><td>DEF-thumb.02.R</td><td>thumb_01_r</td></tr>
+<tr><td>thumb_03_r</td><td>RightThumbDistal</td><td>mixamorig:RightHandThumb3</td><td>RightThumbDistal</td><td>DEF-thumb.03.R</td><td>thumb_02_r</td></tr>
+<tr><td>index_01_r</td><td>RightIndexProximal</td><td>mixamorig:RightHandIndex1</td><td>RightIndexProximal</td><td>DEF-f_index.01.R</td><td>hand_r</td></tr>
+<tr><td>index_02_r</td><td>RightIndexIntermediate</td><td>mixamorig:RightHandIndex2</td><td>RightIndexIntermediate</td><td>DEF-f_index.02.R</td><td>index_01_r</td></tr>
+<tr><td>index_03_r</td><td>RightIndexDistal</td><td>mixamorig:RightHandIndex3</td><td>RightIndexDistal</td><td>DEF-f_index.03.R</td><td>index_02_r</td></tr>
+<tr><td>middle_01_r</td><td>RightMiddleProximal</td><td>mixamorig:RightHandMiddle1</td><td>RightMiddleProximal</td><td>DEF-f_middle.01.R</td><td>hand_r</td></tr>
+<tr><td>middle_02_r</td><td>RightMiddleIntermediate</td><td>mixamorig:RightHandMiddle2</td><td>RightMiddleIntermediate</td><td>DEF-f_middle.02.R</td><td>middle_01_r</td></tr>
+<tr><td>middle_03_r</td><td>RightMiddleDistal</td><td>mixamorig:RightHandMiddle3</td><td>RightMiddleDistal</td><td>DEF-f_middle.03.R</td><td>middle_02_r</td></tr>
+<tr><td>ring_01_r</td><td>RightRingProximal</td><td>mixamorig:RightHandRing1</td><td>RightRingProximal</td><td>DEF-f_ring.01.R</td><td>hand_r</td></tr>
+<tr><td>ring_02_r</td><td>RightRingIntermediate</td><td>mixamorig:RightHandRing2</td><td>RightRingIntermediate</td><td>DEF-f_ring.02.R</td><td>ring_01_r</td></tr>
+<tr><td>ring_03_r</td><td>RightRingDistal</td><td>mixamorig:RightHandRing3</td><td>RightRingDistal</td><td>DEF-f_ring.03.R</td><td>ring_02_r</td></tr>
+<tr><td>pinky_01_r</td><td>RightLittleProximal</td><td>mixamorig:RightHandPinky1</td><td>RightLittleProximal</td><td>DEF-f_pinky.01.R</td><td>hand_r</td></tr>
+<tr><td>pinky_02_r</td><td>RightLittleIntermediate</td><td>mixamorig:RightHandPinky2</td><td>RightLittleIntermediate</td><td>DEF-f_pinky.02.R</td><td>pinky_01_r</td></tr>
+<tr><td>pinky_03_r</td><td>RightLittleDistal</td><td>mixamorig:RightHandPinky3</td><td>RightLittleDistal</td><td>DEF-f_pinky.03.R</td><td>pinky_02_r</td></tr>
+</table></div>
+<h2>Quadruped · 36 bones</h2><div><table>
+<tr><th>Tiercel/UE5 Mannequin</th><th>Unity Humanoid</th><th>Mixamo</th><th>Godot Skeleton3D</th><th>Blender Rigify Def</th><th>Parent (Tiercel)</th></tr>
+<tr><td>root</td><td>Root</td><td>mixamorig:Root</td><td>Root</td><td>DEF-root</td><td>—</td></tr>
+<tr><td>pelvis</td><td>Hips</td><td>mixamorig:Hips</td><td>Hips</td><td>DEF-spine</td><td>root</td></tr>
+<tr><td>spine_01</td><td>Spine</td><td>mixamorig:Spine</td><td>Spine</td><td>DEF-spine.001</td><td>pelvis</td></tr>
+<tr><td>spine_02</td><td>Chest</td><td>mixamorig:Spine1</td><td>Chest</td><td>DEF-spine.002</td><td>spine_01</td></tr>
+<tr><td>spine_03</td><td>UpperChest</td><td>mixamorig:Spine2</td><td>UpperChest</td><td>DEF-spine.003</td><td>spine_02</td></tr>
+<tr><td>chest</td><td>Withers</td><td>mixamorig:Withers</td><td>Withers</td><td>DEF-withers</td><td>spine_03</td></tr>
+<tr><td>neck_01</td><td>Neck</td><td>mixamorig:Neck</td><td>Neck</td><td>DEF-spine.004</td><td>chest</td></tr>
+<tr><td>neck_02</td><td>Neck2</td><td>mixamorig:Neck2</td><td>Neck2</td><td>DEF-spine.005</td><td>neck_01</td></tr>
+<tr><td>head</td><td>Head</td><td>mixamorig:Head</td><td>Head</td><td>DEF-spine.006</td><td>neck_02</td></tr>
+<tr><td>jaw</td><td>Jaw</td><td>mixamorig:Jaw</td><td>Jaw</td><td>DEF-jaw</td><td>head</td></tr>
+<tr><td>tail_01</td><td>Tail01</td><td>mixamorig:Tail01</td><td>Tail01</td><td>DEF-tail_01</td><td>pelvis</td></tr>
+<tr><td>tail_02</td><td>Tail02</td><td>mixamorig:Tail02</td><td>Tail02</td><td>DEF-tail_02</td><td>tail_01</td></tr>
+<tr><td>tail_03</td><td>Tail03</td><td>mixamorig:Tail03</td><td>Tail03</td><td>DEF-tail_03</td><td>tail_02</td></tr>
+<tr><td>tail_04</td><td>Tail04</td><td>mixamorig:Tail04</td><td>Tail04</td><td>DEF-tail_04</td><td>tail_03</td></tr>
+<tr><td>scapula_l</td><td>LeftScapula</td><td>mixamorig:LeftScapula</td><td>LeftScapula</td><td>DEF-scapula.L</td><td>chest</td></tr>
+<tr><td>front_upper_l</td><td>LeftFrontUpper</td><td>mixamorig:LeftFrontUpper</td><td>LeftFrontUpper</td><td>DEF-front_upper.L</td><td>scapula_l</td></tr>
+<tr><td>front_lower_l</td><td>LeftFrontLower</td><td>mixamorig:LeftFrontLower</td><td>LeftFrontLower</td><td>DEF-front_lower.L</td><td>front_upper_l</td></tr>
+<tr><td>front_paw_l</td><td>LeftFrontPaw</td><td>mixamorig:LeftFrontPaw</td><td>LeftFrontPaw</td><td>DEF-front_paw.L</td><td>front_lower_l</td></tr>
+<tr><td>front_toe_l</td><td>LeftFrontToe</td><td>mixamorig:LeftFrontToe</td><td>LeftFrontToe</td><td>DEF-front_toe.L</td><td>front_paw_l</td></tr>
+<tr><td>thigh_l</td><td>LeftUpperLeg</td><td>mixamorig:LeftUpLeg</td><td>LeftUpperLeg</td><td>DEF-thigh.L</td><td>pelvis</td></tr>
+<tr><td>calf_l</td><td>LeftLowerLeg</td><td>mixamorig:LeftLeg</td><td>LeftLowerLeg</td><td>DEF-shin.L</td><td>thigh_l</td></tr>
+<tr><td>hock_l</td><td>LeftHock</td><td>mixamorig:LeftHock</td><td>LeftHock</td><td>DEF-hock.L</td><td>calf_l</td></tr>
+<tr><td>pastern_l</td><td>LeftPastern</td><td>mixamorig:LeftPastern</td><td>LeftPastern</td><td>DEF-pastern.L</td><td>hock_l</td></tr>
+<tr><td>rear_paw_l</td><td>LeftRearPaw</td><td>mixamorig:LeftRearPaw</td><td>LeftRearPaw</td><td>DEF-rear_paw.L</td><td>pastern_l</td></tr>
+<tr><td>rear_toe_l</td><td>LeftRearToe</td><td>mixamorig:LeftRearToe</td><td>LeftRearToe</td><td>DEF-rear_toe.L</td><td>rear_paw_l</td></tr>
+<tr><td>scapula_r</td><td>RightScapula</td><td>mixamorig:RightScapula</td><td>RightScapula</td><td>DEF-scapula.R</td><td>chest</td></tr>
+<tr><td>front_upper_r</td><td>RightFrontUpper</td><td>mixamorig:RightFrontUpper</td><td>RightFrontUpper</td><td>DEF-front_upper.R</td><td>scapula_r</td></tr>
+<tr><td>front_lower_r</td><td>RightFrontLower</td><td>mixamorig:RightFrontLower</td><td>RightFrontLower</td><td>DEF-front_lower.R</td><td>front_upper_r</td></tr>
+<tr><td>front_paw_r</td><td>RightFrontPaw</td><td>mixamorig:RightFrontPaw</td><td>RightFrontPaw</td><td>DEF-front_paw.R</td><td>front_lower_r</td></tr>
+<tr><td>front_toe_r</td><td>RightFrontToe</td><td>mixamorig:RightFrontToe</td><td>RightFrontToe</td><td>DEF-front_toe.R</td><td>front_paw_r</td></tr>
+<tr><td>thigh_r</td><td>RightUpperLeg</td><td>mixamorig:RightUpLeg</td><td>RightUpperLeg</td><td>DEF-thigh.R</td><td>pelvis</td></tr>
+<tr><td>calf_r</td><td>RightLowerLeg</td><td>mixamorig:RightLeg</td><td>RightLowerLeg</td><td>DEF-shin.R</td><td>thigh_r</td></tr>
+<tr><td>hock_r</td><td>RightHock</td><td>mixamorig:RightHock</td><td>RightHock</td><td>DEF-hock.R</td><td>calf_r</td></tr>
+<tr><td>pastern_r</td><td>RightPastern</td><td>mixamorig:RightPastern</td><td>RightPastern</td><td>DEF-pastern.R</td><td>hock_r</td></tr>
+<tr><td>rear_paw_r</td><td>RightRearPaw</td><td>mixamorig:RightRearPaw</td><td>RightRearPaw</td><td>DEF-rear_paw.R</td><td>pastern_r</td></tr>
+<tr><td>rear_toe_r</td><td>RightRearToe</td><td>mixamorig:RightRearToe</td><td>RightRearToe</td><td>DEF-rear_toe.R</td><td>rear_paw_r</td></tr>
+</table></div>
+</main></html>

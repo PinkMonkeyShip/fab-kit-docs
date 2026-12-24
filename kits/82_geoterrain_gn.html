@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoTerrain GN</title><style>
+body{font:17px/1.58 system-ui,sans-serif;background:#10222f;color:#e5edf0;margin:0}
+main{max-width:62rem;margin:auto;padding:4vw}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.08}
+h2,th{color:#80dfc8}h2{margin-top:2em}section{overflow:auto}
+p{max-width:78ch}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.55em;border-bottom:1px solid #365666}tr:nth-child(even){background:#162e40}
+</style></head><body><main><h1>GeoTerrain GN</h1>
+<h2>Start in Blender 5.2</h2>
+<p>Extract the Blender library. Keep the catalog file beside the blend file. Add that folder in Preferences → File Paths → Asset Libraries and select it in the Asset Browser. To install the extension, open a terminal in tiercel_geoterrain_gn and run python3 install_into_blender.py. Use --blender with the executable path if Blender is outside the default location. Choose Install from Disk in Blender Preferences, select the resulting archive and enable the extension.</p>
+<p>Open GeoTerrainGN_Library.blend or drag a tile into your scene. All 12 meshes are 12 m squares with a common zero-height perimeter. Place their centers 12 m apart. The six transition meshes share the palette of the adjacent hero in the table.</p>
+<p>For a new editable landscape press N in the 3D Viewport, open GeoTerrain GN, choose a biome and click Create Terrain GN. Adjust the Tiercel_GeoTerrain_GN modifier. Apply Biome Preset resets the eight values and the material. The live noise generator creates new variations. Use the library for exact matches to the supplied maps.</p>
+<h2>Six biomes and twelve meshes</h2>
+<section><table>
+<tr><th>Hero / map folder</th><th>Transition</th><th>Height (m)</th><th>Seed</th></tr>
+<tr><td>01_Alpine_Ridge</td><td>Granite_Ridge</td><td>3.6</td><td>31</td></tr>
+<tr><td>02_Redrock_Canyon</td><td>Sandstone_Mesa</td><td>3.0</td><td>52</td></tr>
+<tr><td>03_Coastal_Island</td><td>Shore_Cliff</td><td>2.0</td><td>73</td></tr>
+<tr><td>04_Volcanic_Caldera</td><td>Basalt_Ridge</td><td>3.2</td><td>94</td></tr>
+<tr><td>05_River_Valley</td><td>River_Cliff</td><td>2.4</td><td>115</td></tr>
+<tr><td>06_Glacial_Plateau</td><td>Ice_Mesa</td><td>2.8</td><td>136</td></tr>
+</table></section>
+<h2>Geometry Nodes controls</h2>
+<section><table>
+<tr><th>Socket</th><th>Range</th><th>Effect</th></tr>
+<tr><td>Grid Resolution</td><td>3–1025</td><td>Vertices per side. Start at 193.</td></tr>
+<tr><td>Terrain Size</td><td>0.1–10000</td><td>Square width in metres.</td></tr>
+<tr><td>Height Scale</td><td>0.01–3000</td><td>Vertical range in metres.</td></tr>
+<tr><td>Noise Scale</td><td>0.01–150</td><td>Noise frequency across the tile.</td></tr>
+<tr><td>Ridge Factor</td><td>0–1</td><td>Blend toward folded ridges.</td></tr>
+<tr><td>Terrace Steps</td><td>0–100</td><td>Zero gives continuous slopes. Positive values quantize height.</td></tr>
+<tr><td>River Carve Depth</td><td>0–1</td><td>Fraction removed along the winding channel.</td></tr>
+<tr><td>Seed</td><td>0–10000</td><td>Fourth noise coordinate for repeatable variation.</td></tr>
+</table></section>
+<p>The shader uses point attributes altitude (normalized local height) and slope (one minus local normal Z) to mix lowlands, cliffs, summits and riverbeds. Three planar noise projections add rock detail. Library meshes use the baked weights.</p>
+<h2>Height and splat data</h2>
+<p>Find the 1024 × 1024 PNG sets and terrain_presets.json under Additional/Terrain in the cross-engine archive. Height and weights use linear data. A sample of 65535 reaches the specified height scale. Treat alpha as an independent layer. Each splat pixel sums to 255.</p>
+<section><table>
+<tr><th>File</th><th>Interpretation</th></tr>
+<tr><td>height_16bit.png</td><td>Single-channel unsigned 16-bit PNG, black to white</td></tr>
+<tr><td>splat_rgba.png</td><td>R = Valley/Grass, G = Cliff/Rock, B = Highland/Snow, A = Riverbed/Sand</td></tr>
+<tr><td>normal_gl.png</td><td>OpenGL tangent space, positive green</td></tr>
+<tr><td>normal_dx.png</td><td>DirectX tangent space, inverted green</td></tr>
+<tr><td>ao.png</td><td>Ambient occlusion, white is exposed</td></tr>
+<tr><td>albedo.png</td><td>sRGB color preview with subtle ambient shading</td></tr>
+</table></section>
+<p>For custom exports select the live terrain and choose Bake Height + Splat. Select a new folder. Two local top-down orthographic passes resample the evaluated grid to 1024 pixels. Bake before adding modifiers that change the grid. In UE5 use the DX normal and disable sRGB on weights. Resample elevation to your Landscape resolution before import.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel into Assets. Import height_16bit.png as Default, linear, uncompressed R16 with Read/Write on and mipmaps off. Select it in Project and open Tools → Tiercel → GeoTerrainGN → Import Heightmap. Enter width, height scale and length in metres.</p>
+<p>Create TerrainData resamples the grid to 1025 × 1025 and saves a new asset. Assign it to the Terrain and Terrain Collider. Create displaced mesh saves a Mesh with 1–254 cells per side. Assign it to a Mesh Filter with a Mesh Renderer. The corner is the local origin. Sample returns normalized elevation, Height returns metres and Normal accounts for unequal axis lengths. Attach GeoTerrainGNTurntable for rotation.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and press F6 on Studio.tscn or run the project. The Alpine preview loads alpine.r16 as a little-endian 1024-square height texture and builds a colored ArrayMesh. For another preset convert its PNG to unsigned little-endian raw 16-bit samples in top-down row order and replace alpine.r16. Adjust the 0.3 vertical ratio to height scale divided by width. For direct mesh import use GLB. Keep the FBX texture folders beside their meshes.</p>
+</main></body></html>

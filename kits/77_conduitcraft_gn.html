@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>ConduitCraft GN</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:17px/1.6 system-ui;color:#163543;margin:4% auto;max-width:48em;padding:1em}h2{color:#086964;margin-top:2em}table{border-collapse:collapse;width:100%}td,th{padding:.45em;border:1px solid #aac9cb;text-align:left}th{background:#def3ee}tr:nth-child(odd) td{background:#f3f8fa}</style><body><main>
+<h1>ConduitCraft GN</h1>
+<h2>Open the library</h2>
+<p>Extract the Blender library and keep blender_assets.cats.txt beside ConduitCraftGN_Library.blend. In Blender 5.2 Preferences → File Paths → Asset Libraries add that folder. Open the Asset Browser, select the library and drag a catalog item into the scene. The demonstration wall arranges a selection of parts. The library originals are stored at the origin in a separate collection. Units are metres.</p>
+<p>Use the GLB download for embedded materials or extract the FBX download with its textures. The meshes are static. The Blender extension creates new editable runs. The cross-engine archive includes documentation, texture maps, Unity scripts and a Godot project.</p>
+<h2>Install and route</h2>
+<p>In tiercel_conduitcraft_gn run python3 install_into_blender.py with Blender on PATH. Alternatively supply --blender followed by its executable path. In Preferences → Get Extensions choose Install from Disk and select the archive created beside the folder. Enable ConduitCraft GN. In the 3D View use Object Mode, press N and open ConduitCraft GN. Adjust exposed inputs on the Geometry Nodes modifier.</p>
+<p>Select two empties before choosing Catenary Cable or let the tool create anchors around the cursor. Move the empties to reroute. Keep the curve transform upright for local Z gravity. The live curve uses a normalized hyperbolic profile. The library bundles solve the level-span catenary to the specified depth.</p>
+<table>
+<tr><th>Cable input</th><th>Effect</th></tr>
+<tr><td>Gravity Sag</td><td>Midpoint drop below the anchor chord in metres</td></tr>
+<tr><td>Cable Radius</td><td>Radius of one core in metres</td></tr>
+<tr><td>Bundle Count</td><td>One centred core or up to sixteen strands</td></tr>
+<tr><td>Tie Spacing</td><td>Target interval along the run in metres</td></tr>
+<tr><td>Twist</td><td>Total strand rotation in radians</td></tr>
+</table>
+<p>Choose Flanged Pipe and edit its spline in Edit Mode. Subdivide and move points for bends. Round tight corners with additional points to avoid overlapping collars.</p>
+<table>
+<tr><th>Pipe input</th><th>Effect</th></tr>
+<tr><td>Pipe Radius</td><td>Main tube radius in metres</td></tr>
+<tr><td>Flange Interval</td><td>Target collar spacing in metres</td></tr>
+<tr><td>Flange Size</td><td>Outer radius as a multiple of pipe radius</td></tr>
+<tr><td>Bolt Detail</td><td>Number of hex bolts around each collar</td></tr>
+<tr><td>Wall Clamps</td><td>Toggle transverse supports</td></tr>
+</table>
+<p>Chain Links alternates link orientation. Industrial Fence adds upright pickets and three rails. Braided Rope twists three cores. Neon Tube + Mounts adds a cyan emitter and fixing rings. Edit their centre splines like the pipe. Duplicate a run before Object → Convert → Mesh to freeze its evaluated geometry for export.</p>
+<h2>Inventory of 40 meshes</h2>
+<table>
+<tr><th>Catalog</th><th>Mesh</th><th>Description</th></tr>
+<tr><td>Pipework</td><td>Straight1m</td><td>Straight pipe 1 m</td></tr>
+<tr><td>Pipework</td><td>Straight2m</td><td>Straight pipe 2 m</td></tr>
+<tr><td>Pipework</td><td>Straight4m</td><td>Straight pipe 4 m</td></tr>
+<tr><td>Pipework</td><td>Elbow90</td><td>90 degree elbow</td></tr>
+<tr><td>Pipework</td><td>Elbow45</td><td>45 degree elbow</td></tr>
+<tr><td>Pipework</td><td>Tee</td><td>T-junction</td></tr>
+<tr><td>Pipework</td><td>Cross</td><td>Cross junction</td></tr>
+<tr><td>Pipework</td><td>Reducer</td><td>Concentric reducer</td></tr>
+<tr><td>Pipework</td><td>UBend</td><td>U-bend</td></tr>
+<tr><td>Pipework</td><td>FlangedEndcap</td><td>Blind flanged endcap</td></tr>
+<tr><td>Controls</td><td>GateValve</td><td>Handwheel gate valve</td></tr>
+<tr><td>Controls</td><td>BallValve</td><td>Lever ball valve</td></tr>
+<tr><td>Controls</td><td>PressureGauge</td><td>Pressure gauge with dial</td></tr>
+<tr><td>Controls</td><td>FlowMeter</td><td>Inline flow meter</td></tr>
+<tr><td>Controls</td><td>Manifold</td><td>Four-port manifold block</td></tr>
+<tr><td>Controls</td><td>VentStack</td><td>Capped vent stack</td></tr>
+<tr><td>Controls</td><td>DrainTrap</td><td>Curved drain trap</td></tr>
+<tr><td>Controls</td><td>InsulatedCollar</td><td>Banded insulated collar</td></tr>
+<tr><td>Cable Management</td><td>StraightTray</td><td>Straight ladder tray</td></tr>
+<tr><td>Cable Management</td><td>CornerTray</td><td>Corner tray</td></tr>
+<tr><td>Cable Management</td><td>VerticalRiser</td><td>Vertical riser</td></tr>
+<tr><td>Cable Management</td><td>JunctionBox</td><td>Wall junction box</td></tr>
+<tr><td>Cable Management</td><td>BreakerCabinet</td><td>Breaker cabinet</td></tr>
+<tr><td>Cable Management</td><td>CableSpool</td><td>Wound cable spool</td></tr>
+<tr><td>Cable Management</td><td>CeilingHanger</td><td>Twin rod ceiling hanger</td></tr>
+<tr><td>Cable Management</td><td>FloorRamp</td><td>Floor conduit ramp</td></tr>
+<tr><td>Flexible</td><td>BundleShort</td><td>Short catenary bundle</td></tr>
+<tr><td>Flexible</td><td>BundleMedium</td><td>Medium catenary bundle</td></tr>
+<tr><td>Flexible</td><td>BundleLong</td><td>Long catenary bundle</td></tr>
+<tr><td>Flexible</td><td>BraidedRope</td><td>Braided rope span</td></tr>
+<tr><td>Flexible</td><td>AnchorChain</td><td>Heavy anchor chain</td></tr>
+<tr><td>Flexible</td><td>CoiledHose</td><td>Coiled hose</td></tr>
+<tr><td>Flexible</td><td>Harness</td><td>Zip-tied harness</td></tr>
+<tr><td>Flexible</td><td>PowerWhip</td><td>Power whip with connectors</td></tr>
+<tr><td>Fixtures</td><td>StraightRail</td><td>Straight safety railing</td></tr>
+<tr><td>Fixtures</td><td>CornerRail</td><td>Corner safety railing</td></tr>
+<tr><td>Fixtures</td><td>Stanchion</td><td>Caution stanchion</td></tr>
+<tr><td>Fixtures</td><td>NeonBar</td><td>Straight neon bar</td></tr>
+<tr><td>Fixtures</td><td>NeonFrame</td><td>Curved neon sign frame</td></tr>
+<tr><td>Fixtures</td><td>WallMount</td><td>Conduit wall mount</td></tr>
+</table>
+<h2>Finishes</h2>
+<p>Brushed steel, yellow and red painted metal, braided rubber and cyan neon include albedo, roughness, metallic, height, AO, OpenGL and DirectX normals and packed ORM. Use sRGB for colour and linear data for the other channels. ORM stores occlusion, roughness and metallic in RGB order. Use neon albedo as emission in engines that omit glow. Repeating UVs target tiling finishes. Generate separate lightmap UVs for baked lighting.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel into Assets. Use Tools → Tiercel → ConduitCraftGN → Locate Assets. Add ConduitCraftGNCableSpline to a new upright unit-scale object with an empty MeshFilter. Assign a material on the MeshRenderer and two Transform anchors. Enter Play Mode. Move either anchor and vary Sag, Radius and Segments. The open tube updates in local space. A vertical run stays straight. Use ConduitCraftGNTurntable on a separate imported part to inspect it.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio.tscn. Select Studio, adjust sag, radius or segments and restart to rebuild the ArrayMesh runs. The upper pipe uses zero sag. Add a GLB as a child of Turntable to preview a library mesh under the same lighting.</p>
+<h2>Media disclaimer</h2>
+<p>Gallery frames and labels are display graphics. Studio lighting and the assembled corridor illustrate placement. The 40 catalog meshes are supplied individually. Gallery renders show Blender views. The engine companions demonstrate separate runtime geometry and do not run Geometry Nodes.</p>
+</main></body></html>

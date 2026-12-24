@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UVSnap Texel Pro</title>
+<style>body{font:17px/1.6 system-ui;color:#153344;background:#fafbf9;max-width:52rem;margin:auto;padding:4%}h2{margin-top:2em;color:#146455}table{border-collapse:collapse;width:100%}th,td{padding:.55em;text-align:left;vertical-align:top;border-bottom:1px solid #aacac5}th{background:#def2eb}tr:nth-child(even){background:#f0f5f3}main{overflow-wrap:anywhere}</style></head><body><main>
+<h1>UVSnap Texel Pro</h1>
+<p>Use the same pixel scale on adjoining walls, trim and props. The Blender tools work on the active mesh. The Unity and Godot companions inspect meshes independently.</p>
+<h2>Install and try the checker</h2>
+<p>Extract your downloads first. Use Blender 5.2.2 LTS. From the Blender/tiercel_uvsnap_texelpro folder run python3 install_into_blender.py with Blender on your search path. If needed, append --blender followed by the quoted path to the Blender executable.</p>
+<p>The script builds an extension archive beside the folder. In Edit → Preferences → Get Extensions, open the menu, choose Install from Disk, select that new archive and enable the add-on. Alternatively append --install to build and enable in one step. Keep the unpacked source for future installs.</p>
+<p>Open Blender/UVSnapTexelPro_Demo.blend. Switch to Material Preview, select the wall and press N in the 3D View or UV Editor. Open UVSnap Pro, set Texture px to 1024 and choose Measure Texel Density. Set Target px/m to 192, equalize and measure again. Compare the squares with those on the pillar. Use Undo to restore the starting layout.</p>
+<p>Additional/Calibration includes uv_checker_1k.png and uv_trim_guide_1k.png. Both are 1024 square. Each major cell is 128 pixels with ticks every eight pixels. Arrows indicate increasing V. Circles reveal stretching. Row zero starts at the bottom.</p>
+<h2>Operators</h2>
+<table>
+<tr><th>Control</th><th>Scope and result</th></tr>
+<tr><td>Measure Texel Density</td><td>Reports pixel density across the active UV map, using the square root of total absolute UV triangle area divided by world surface area in square metres, multiplied by texture width. Texture px accepts 512 through 4096 for square textures.</td></tr>
+<tr><td>Equalize Texel Density</td><td>Uniformly scales each island about its area centroid to Target px/m. Centers stay fixed. Check for overlap or coordinates outside the tile afterward.</td></tr>
+<tr><td>Align and Pack</td><td>Turns the longest world edge of each island onto a UV axis. Dominant Z goes vertical and X or Y horizontal. Packs the selection into the unit tile with Gutter px between boxes and at the border. A common fit scale preserves relative density.</td></tr>
+<tr><td>Snap to Trim Band</td><td>Set Bands and a Band index from zero through Bands minus one. Fits the selection into that horizontal strip, preserving proportions and pixel gutters. Try eight bands and index two with the trim guide.</td></tr>
+<tr><td>Build UV2 Lightmap</td><td>Reprojects every polygon into its own chart, packs separate chart boxes and activates UVMap_Lightmap. Rebuilding replaces this named layout. The readout estimates tile coverage and multiply covered area at 512 by 512 sample centers.</td></tr>
+</table>
+<p>In Object Mode transforms use all visible islands. In Edit Mode select faces in the viewport or whole UV islands in the UV Editor. Keep connected faces visible. Packing only a selection can overlap unselected islands. Reduce the gutter if many charts cannot fit. Set the actual bake resolution before building a lightmap. Use planar faces or triangulate warped polygons first. Inspect small charts at bake size since sampled metrics may miss narrow overlaps.</p>
+<p>For export, start with one primary UV map and keep UVMap_Lightmap second in the channel list. Return to the primary channel for texture edits. The operator protects an occupied second slot. Back up its contents and rename that slot UVMap_Lightmap only if you intend to replace it. A nonzero overlap reading warrants checking folded faces before baking.</p>
+<h2>Unity 6.0 LTS UV2 Auditor</h2>
+<p>Copy Unity/Assets/Tiercel into the project&#x27;s Assets folder. Select one or more GameObjects with a MeshFilter. In Tools → Tiercel → UVSnapTexelPro → UV2 Auditor enter the texture width and click Audit selected meshes. Re-run after changes. Read the vertex count, triangle count, UV0 density and UV2 status. Enable Read/Write on the imported mesh for CPU inspection.</p>
+<p>Missing UV2 means the second channel needs authoring or Generate Lightmap UVs in the importer. Outside [0,1] means a coordinate crosses the tile border. An in-range result still needs a bake overlap check. UVSnapTexelProMetrics.Measure accepts a MeshFilter and pixel width. Add UVSnapTexelProTurntable to rotate a preview in Play Mode.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio. The spinning box uses the checker. Demo.gd reads triangle surfaces at startup and displays triangles, density and UV2 presence. To inspect your own mesh, replace Calibration&#x27;s mesh, set Resolution and restart. One world unit represents one metre.</p>
+<h2>Media disclaimer</h2>
+<p>Gallery labels and frames are for display only. The wall, crate, pillar and barrel demonstrate tool use. Unity and Godot previews do not run the Blender add-on.</p>
+</main></body></html>

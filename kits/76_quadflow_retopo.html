@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>QuadFlow Retopo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:17px/1.6 system-ui;color:#163543;margin:4% auto;max-width:48em;padding:1em}h2{color:#086964;margin-top:2em}table{border-collapse:collapse;width:100%}td,th{padding:.45em;border:1px solid #aac9cb;text-align:left}th{background:#def3ee}tr:nth-child(odd) td{background:#f3f8fa}</style><body><main>
+<h1>QuadFlow Retopo</h1>
+<h2>Install in Blender 5.2</h2>
+<p>Extract the cross-engine download. Inside Blender/tiercel_quadflow_retopo run python3 install_into_blender.py with Blender on PATH, or pass --blender followed by its executable path. Choose Preferences → Get Extensions → Install from Disk and select the archive generated beside the folder. Enable QuadFlow Retopo. In Object Mode open the 3D View sidebar with N and choose QuadFlow. Open QuadFlowRetopo_Demo.blend to inspect the armor reference, target, projection envelope and three reductions.</p>
+<p>The demo separates the meshes for inspection. To try a bake in a copy, set the locations of Sentinel_high and Sentinel_cage to zero so they overlap Sentinel_low. Disable the LOD collection and cage for rendering. Before exporting the three LODs, reset their locations to zero as well.</p>
+<h2>Build and refine the target</h2>
+<p>1. Work on a copy of a closed mesh. Apply scale, centre its origin for X symmetry and give it a short unique name such as Helm. Setup Retopo Cage renames it Helm_high and creates Helm_low with a UV-mapped quad shell. Nearest follows the closest surface. Project casts in both normal directions. Switch to Nearest if rays miss deep recesses.</p>
+<p>2. Enable Mirror X before setup for symmetrical shapes. In Edit Mode move loops around openings and bends. This is a starting shell. Inspect poles, folds and the silhouette manually. The tool activates solid object colours, in-front wire and the retopology overlay. Disable these in Viewport Shading, Object Properties and Overlays after editing.</p>
+<p>3. Apply the modifiers when satisfied. Unwrap the final low mesh into non-overlapping UV islands, especially after mirroring. Leave the high and low aligned. Keep both visible and renderable.</p>
+<h2>Project and bake</h2>
+<p>Select Helm_low. Cage offset starts at one percent of the local bounding diagonal. Set the clearance and choose Generate Bake Cage. Inspect Helm_cage in wire display. Its Displace strength pushes along vertex normals. Increase strength until the envelope clears the reference without crossing adjacent details. After topology edits rename or remove the stale cage and generate another.</p>
+<p>Hide unrelated geometry from render, including any LOD copies. Select a member of the three named meshes and choose 512, 1024, 2048 or 4096. Bake Normal + AO switches to Cycles and projects Helm_high onto an evaluated copy of Helm_low with Helm_cage. Find Helm_NORMAL and Helm_AO packed in the Image Editor. Save the project and use Image → Save As to export each map. Use Non-Color data and a tangent Normal Map node for the normal texture. Inspect seams and ray misses before reducing.</p>
+<h2>Triangle targets</h2>
+<p>Select the finished low and use Build LOD Chain. Expand Helm_LODs and isolate each overlapping mesh. Weighted normals preserve sharp shading after reduction. Object custom properties record target and evaluated triangles. Topology can shift the result. Rename the previous set before rebuilding.</p>
+<table>
+<tr><th>Suffix</th><th>Target</th><th>Example triangles</th><th>Unity screen height</th><th>Godot metres</th></tr>
+<tr><td>_LOD0</td><td>100%</td><td>10000</td><td>0.60</td><td>0 to 5</td></tr>
+<tr><td>_LOD1</td><td>50%</td><td>5000</td><td>0.25</td><td>5 to 9</td></tr>
+<tr><td>_LOD2</td><td>22%</td><td>2200</td><td>0.04</td><td>9 onward</td></tr>
+</table>
+<h2>Unity 6.0 LTS</h2>
+<p>Export the three aligned meshes with modifiers evaluated. Copy Unity/Assets/Tiercel into Assets. Place matching Helm_LOD0, Helm_LOD1 and Helm_LOD2 MeshRenderer objects beneath one scene parent. Select that parent and open Tools → Tiercel → QuadFlowRetopo → Build LOD Group. Choose descending screen heights and build. This replaces the parent LODGroup settings. Below the last threshold the group culls.</p>
+<p>Attach QuadFlowRetopoBudgetMonitor and assign a camera or tag the main camera. In Play Mode inspect Active Level and Active Triangles. The screen-height estimate includes quality bias and assumes automatic LOD selection without cross-fades or forced levels. Minus one means culled or missing camera. Re-enable after mesh changes. Add QuadFlowRetopoTurntable to rotate the parent.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio.tscn. The moving camera crosses 5 and 9 metres. The label shows the range and indexed triangle count. In Studio.gd replace each ring mesh with the corresponding imported mesh resource. Keep origins aligned, set visibility_range_begin and visibility_range_end to adjacent boundaries and keep the final end at zero for unlimited range.</p>
+<h2>Media disclaimer</h2>
+<p>Gallery labels and frames are presentation graphics. The armor and sample scenes demonstrate tool use only. Unity and Godot previews do not run the Blender add-on. Camera views are Blender renders.</p>
+</main></body></html>

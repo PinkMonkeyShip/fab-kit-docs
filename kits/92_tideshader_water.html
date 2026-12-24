@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TideShaderWater</title>
+<style>body{max-width:46rem;margin:3rem auto;padding:0 1.5rem;font:18px/1.6 system-ui;color:#203348}h2{margin-top:2em;color:#006c72}h1{line-height:1.15;overflow-wrap:anywhere}</style></head><body><main>
+<h1>TideShaderWater</h1>
+<p>Four directional waves drive the water mesh and the buoyancy sampler. The package includes C# source, Built-in and Universal Render Pipeline shaders, six water profiles and a scene builder for Unity 6.</p>
+<h2>Install</h2>
+<p>Open a Unity 6 project. Copy Unity/Assets/Tiercel/TideShaderWater into Assets/Tiercel. Keep the shared TideShaderWaves.hlsl beside the shader for your pipeline. For a Built-in project without the Universal Render Pipeline package, omit TideShaderWater_URP.shader before copying to avoid missing package includes. HDRP is unsupported.</p>
+<p>In URP, enable Depth Texture on the pipeline asset and allow the camera to use it. In Built-in, attach TideDepthCamera to each camera viewing the water. Opaque geometry below the water must write depth for shoreline foam, absorption and caustics.</p>
+<h2>Float your first buoy</h2>
+<p>Open Tools &gt; Tiercel &gt; TideShaderWater &gt; Water Studio. Pick a biome and watch the 20 metre cross section. Select Build Water + Floating Buoy Demo Scene. Save any open work when prompted. The builder creates a new scene, a grid asset and a water material. Save the scene and press Play. The cube should settle near half immersion in calm water and roll as crests pass.</p>
+<p>The biome indices are 0 Tropical Lagoon, 1 Stylized Ghibli Cove, 2 Deep Ocean Swell, 3 Murky Swamp, 4 Alpine Stream and 5 Arctic Icebay. Each supplies two tints, foam depth, caustic strength and four wave vectors.</p>
+<h2>Prepare another surface</h2>
+<p>Use a horizontal mesh with its pivot at water level, local Y zero across the mesh and room in its bounds for wave displacement. Aim for at least eight subdivisions per shortest wavelength. Choose Tiercel/TideShader/Water Built-in or Tiercel/TideShader/Water URP on the material. Attach TideWaterSurface to the MeshRenderer object.</p>
+<p>Choose Biome or use Create &gt; Tiercel &gt; TideShaderWater &gt; Water Preset. Assign the asset to Preset to override Biome, absorption and the realistic to stylized blend. The surface copies its material at startup. To preview a selected profile on a material from an editor script, call surface.ApplyTo(material).</p>
+<h2>Sample the surface</h2>
+<p>Use the Tiercel.TideShaderWater.Runtime namespace. Call surface.SampleHeightAndNormal(transform.position, Time.time) to read Height in world metres and Normal as a world direction. Use Time.fixedTime in FixedUpdate. The sampler describes the unbounded wave field, so check your own shoreline or mesh limits.</p>
+<p>The shader displaces a grid coordinate horizontally as well as vertically. The CPU solves backwards for the grid coordinate under the query, then evaluates the wave derivatives. Mesh interpolation, physics timing and GPU precision can still introduce small differences. Increase grid density for short waves.</p>
+<h2>Configure a hull</h2>
+<p>Add a Rigidbody and TideBuoyantBody. Assign Water and place Pontoon Bottoms in local space around the underside. Height is the vertical travel from dry to fully submerged in metres. Volume is the total displacement in cubic metres shared equally across all points. Use downward Y gravity.</p>
+<p>Fresh water supports 1000 kilograms per cubic metre at full immersion. For a 500 kilogram body with Volume 1 and Height 1, put the bottoms half a metre below the desired waterline. Spread points out for roll stability. Raise Linear Drag to slow drifting and Angular Drag to reduce spin. If the hull chatters, reduce drag or shorten the fixed timestep. The component applies the summed forces and moments at the centre of mass.</p>
+<h2>Troubleshooting</h2>
+<p>For a pink surface, check the pipeline and shader import. For a hard shore or a uniformly deep tint, inspect camera depth and the opaque bed. If the object sinks, compare mass to full displacement and confirm Water references the active surface.</p>
+</main></body></html>

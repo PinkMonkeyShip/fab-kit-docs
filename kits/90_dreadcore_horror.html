@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreadCoreFPS guide</title>
+<style>
+body{background:#101925;color:#f4f7fa;font:18px/1.6 system-ui;margin:auto;padding:2rem;max-width:70ch}
+h1,h2{color:#ff827f;line-height:1.2} h2{margin-top:2em} p{margin:1em 0}
+</style></head><body><main>
+<h1>DreadCoreFPS</h1>
+<p>Build a first-person encounter around a locked room, a readable clue and a failing flashlight. The included scene wizard assembles a playable example from Unity primitives.</p>
+<h2>Install in Unity 6</h2>
+<p>Copy the Tiercel folder from the archive&#x27;s Unity/Assets folder into your project&#x27;s Assets folder. Let Unity compile the Core, Runtime and Editor assemblies. The reference build targets Unity 6000.0.85f2 and C# 9.</p>
+<p>Use a desktop 3D project with Active Input Handling set to Input Manager (Old) or Both in Player Settings. Restart Unity if prompted. Keep the default Horizontal, Vertical, Mouse X and Mouse Y axes. The optional VHS camera effect uses the Built-in Render Pipeline.</p>
+<h2>Play the night shift</h2>
+<p>Choose Tools &gt; Tiercel &gt; DreadCoreFPS &gt; Horror Scene Wizard. Click Create demo room, save any open work when prompted, then save the new scene and press Play. Click the Game view to capture the mouse. Escape releases it or closes the active interaction.</p>
+<p>Move with WASD and look with the mouse. Hold left Shift to sprint or left Control to crouch. Sprinting drains stamina in five seconds. Recovery must reach 35 percent before sprinting resumes. F switches the flashlight.</p>
+<p>Look down at the desk. Aim the crosshair within 2.4 metres and press E on the brass key at the left, then on the night log beside it. Use J to revisit the journal. Inspect the prism with E, rotate it with the mouse and press E to put it back. The battery on the right refills the flashlight.</p>
+<p>Use E on the left door with the key. For the right door, use E on the keypad, click 0472 and press the hash button to submit. C clears the entry. Three failures lock the pad for eight seconds. Press E on the unlocked panel to slide it open. Crossing the threshold triggers the overhead light once.</p>
+<h2>Wire an encounter</h2>
+<p>Keep the player origin at floor height. Set the CharacterController centre to half its height and use a child camera as both the controller View and the raycaster View. Set Reach and Mask on DreadInteractionRaycaster. Put a collider on or below each IDreadInteractable component. Highlight and Unhighlight pass the focused GameObject to your listeners.</p>
+<p>Place DreadDoorInteractable on a hinge pivot with the panel as a child. Choose Hinged for local yaw or Sliding for an offset in parent space. Match KeyId exactly on DreadPickup and the door. Leave KeyId empty on a door to start unlocked, or on a pickup to recharge the battery. Assign a locked door to DreadPuzzleTrigger for a keypad. Lock.Jam freezes motion and Lock.Repair resumes the previous state.</p>
+<p>For a dial puzzle, construct RotaryDialPuzzle with the position count followed by the stop numbers. Call Turn once per committed movement using signed clicks, alternating positive and negative from zero. On a ten-position dial the stops 3, 9, 1 accept movements of 3, minus 4, then 2. A wrong stop resets the sequence and leaves the dial where it landed.</p>
+<p>Give each DreadReadableNote a unique Id. Collecting a note creates an unread entry and opening it marks it read. Journal.Find looks up clue tags without case sensitivity. Store the string from Journal.Save in your save system and pass it to RestoreJournal on the raycaster. This restores the journal only. Use static props with centred pivots and no dynamic rigidbodies for DreadInspectableItem.</p>
+<h2>Light and sound</h2>
+<p>Add DreadFlashlightRig to a child spotlight. Set the initial intensity on the Light and tune Drain Per Second on the rig. The beam dims as heat builds and flickers below a quarter charge. Switching it off cools the bulb. Use a separate lamp for DreadHorrorEventTrigger, a trigger collider and a kinematic Rigidbody. Connect Scare to your own effects. To add sound, assign an AudioSource with your clip and disable Play On Awake.</p>
+<p>For the optional overlay, create a material using Tiercel/DreadCoreFPS/VHS Overlay, add DreadVhsOverlay to the camera and assign the material to Overlay. Start with Tracking at zero and raise it to taste. Other render pipelines need their own full-screen pass. The example contains light flicker. Disable the threshold trigger and leave the overlay off for a steady scene, and keep the flashlight charged.</p>
+<h2>Scope</h2>
+<p>The source kit includes the room generator, logic, components and shader. Supply your own production art, sounds and save storage. The reference checks cover managed compilation, executable Core logic and shader structure. Verify rendering, input and target platform behaviour in your project.</p>
+</main></body></html>

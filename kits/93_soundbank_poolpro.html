@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoundBankPoolPro</title>
+<style>body{max-width:46rem;margin:3rem auto;padding:0 1.5rem;font:18px/1.6 system-ui;color:#203348}h2{margin-top:2em;color:#006c72}h1{line-height:1.15;overflow-wrap:anywhere}</style></head><body><main>
+<h1>SoundBankPoolPro</h1>
+<p>Manage one-shot effects, footstep variations, four synchronized music stems and reusable prefabs in Unity 6. This source kit includes a profiler and a demo scene builder. Supply your own audio clips.</p>
+<h2>Install and try the demo</h2>
+<p>Copy Unity/Assets/Tiercel/SoundBankPoolPro into Assets/Tiercel in a Unity 6 project. Open Tools &gt; Tiercel &gt; SoundBankPoolPro &gt; Audio &amp; Pool Profiler. Choose Build Audio + Pool Demo Scene and save any current changes when prompted. Save the new scene.</p>
+<p>The builder creates a bank, a default walking row, a music set and an inactive sphere template. In the Project window add one or more short clips to Demo Footstep under Variations. Set the four loops in Demo Stems if you want to audition music. Press Play with the profiler open.</p>
+<p>Click Test stone walk to hear the default row. Try Rent object six times. Five spheres can be active and the sixth rent moves the oldest. Return latest releases the last rental. Watch the voice counts, stem meters and pool peak. To inspect a different manager, drag it into the matching profiler field.</p>
+<h2>Set up a bank</h2>
+<p>Create assets under Create &gt; Tiercel &gt; SoundBankPoolPro. Add a SoundBankManager to a stationary object and fill Bank with Sound Cue assets. Use a separate bank entry per cue. Assign variations without empty slots, an optional Audio Mixer output, spatial blend and a priority. Set Max Voices and each bus limit before entering Play. Leave the bank, variation lists and capacity fixed during playback.</p>
+<p>Use Tiercel.SoundBankPoolPro.Runtime for components and Tiercel.SoundBankPoolPro.Core for enums. Call bank.Play(0, transform.position) to request the first cue after Awake. A false result indicates an unavailable cue, cooldown or voice limit. Cooldown is in DSP seconds per bank entry. The shuffle bag visits each variation once and avoids adjacent repeats when at least two choices exist.</p>
+<p>At its cap a bus replaces only its own voices. At the global cap the scheduler considers all buses. It chooses the lowest eligible priority and then the oldest voice, protecting higher priorities. Set a bus cap to zero to mute new requests. Stem sources are separate from this budget. Allow room for them in Unity audio settings.</p>
+<h2>Map footsteps</h2>
+<p>Assign a Footstep Matrix to Footsteps. Each row points to a zero-based bank index. Choose an ascending pitch range above zero up to 3 and a volume range from 0 through 1. Keep one row per surface and gait. Later duplicate rows replace earlier ones.</p>
+<p>Call bank.PlayFootstep(SurfaceTag.Stone, MovementGait.Walk, contact) from a gait event, where contact is the world position. Lookup checks the exact pair, the fallback surface with that gait, then the fallback walk row. An unresolved step stays silent. Seed controls the variation and jitter sequences.</p>
+<h2>Schedule music and reverb</h2>
+<p>Assign a Music Track Set to AdaptiveMusicController. Use preloaded loops with the same downbeat, tempo and whole-bar length. Set Bpm and Beats Per Bar to match the clips. The four sources share a scheduled DSP start, including silent stems. Missing clips stay silent.</p>
+<p>Call music.TransitionTo(MusicState.Combat) to start a fade at the next beat. Enable Quantize To Bar for a bar boundary. Fade Beats sets the length. A newer pending request replaces the earlier one. Exploration, Tension, Combat and Boss use equal-power gains updated once per frame. The meters show gains before Master Db. Leave headroom when stems share similar material.</p>
+<p>For a room, add ReverbZoneTrigger, enable Is Trigger on its BoxCollider and choose an AudioReverbZone preset and distances. Place a collider on the listener or its child and a Rigidbody on one side of the trigger pair. The listener must also be within the zone radius.</p>
+<h2>Pool prefabs</h2>
+<p>Assign an inactive template and Capacity to PrefabPoolManager. Call pool.Rent(position, rotation) and later pool.Return(item). The manager caches IPoolable components in the hierarchy during Awake. OnSpawned runs after activation and OnDespawned runs before deactivation, including forced recycling. Reset timers and references in these callbacks. Avoid reentering the pool from callbacks and cancel delayed returns when a rental ends.</p>
+<p>The generic ZeroAllocPool class preallocates its full capacity. Rent and Return reuse the same slots. User callbacks, editor meters and Unity component internals have separate allocation costs. Keep pooled objects alive for the lifetime of the manager.</p>
+</main></body></html>

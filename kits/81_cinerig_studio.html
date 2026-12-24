@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineRig Studio | Camera Rig and Turntable Tools for Blender</title>
+<style>body{margin:4% auto;padding:0 5%;max-width:84rem;color:#163446;
+            font:17px/1.62 system-ui;background:#fafbf9}h1{line-height:1.1;font-size:2.6rem}
+            h2{margin-top:2em;border-top:2px solid #2ba492;padding-top:.6em}
+            p{max-width:78ch}div{overflow:auto}table{border-collapse:collapse;width:100%;
+            font:14px/1.5 monospace}th,td{padding:.5rem;text-align:left;white-space:nowrap}
+            th{background:#163446;color:white}tr:nth-child(even){background:#e2f3ee}</style><main>
+<h1>CineRig Studio</h1>
+<p>Frame a subject from its bounds, compare two camera moves and inspect material and topology passes. The calibrator in Blender/CineRigStudio_Demo.blend gives you a subject to practise on.</p>
+<h2>Install and start</h2>
+<p>Extract the package. In Blender/tiercel_cinerig_studio run python3 install_into_blender.py with Python 3. If needed pass --blender followed by the full executable path. In Blender 5.2 Preferences use Install from Disk on the generated archive and enable CineRig Studio. In the 3D Viewport press N and open CineRig.</p>
+<p>Select only subject geometry. Set the render resolution, pixel aspect, frame range and Lens in millimetres before creating a camera. The tool uses evaluated world bounds at the current frame and sets AgX. The focus stays at that center. Rebuild for substantial changes to animated bounds. Turn off Add three lights to keep existing lighting without adding another key, fill and rim.</p>
+<h2>Create Turntable</h2>
+<p>Create Turntable fits the bounding sphere using the tighter field of view and adds a camera parented to Orbit Pivot. Press numeric keypad 0 to look through the active camera and play the timeline. The pivot turns 360° from start to end. For a seamless constant-speed loop leave Ease in/out off and omit the repeated final frame from delivery. Enable easing for a single move.</p>
+<h2>Create Camera Rail</h2>
+<p>Create Camera Rail places a Bezier path, a Focus target and a Dolly with Follow Path and Track To constraints. The camera rides the Dolly. Edit Camera Rail control points in Edit Mode and move Focus to recompose. Adjust the Dolly offset factor curve in the Graph Editor to change speed. Ease in/out slows both ends. Choose the desired scene camera before rendering or applying shake.</p>
+<h2>Apply / Tune Shake</h2>
+<p>Choose a motion preset and a strength multiplier, then Apply / Tune Shake. The active Euler camera receives six named Noise modifiers on delta rotation and delta location. Reapply to update them. Remove Shake removes the named modifiers and unchanged helper keys. Use a single-user action. Travel values assume metre-scale subjects. Reduce the multiplier for macro shots. Scale controls noise duration and phase offsets decorrelate the axes.</p>
+<h2>Render Beauty / Clay / Wire</h2>
+<p>Save the scene first. Set samples, resolution and current frame. Choose an empty writable Output directory. Render Beauty / Clay / Wire writes Beauty.png, Clay.png and Wireframe.png with Cycles for the active view layer. Existing names are overwritten. Enable Contact sheet for a labeled ContactSheet.png. The tool temporarily bypasses compositing and sequencing, then restores the original output settings and layer override.</p>
+<p>Compare reflections and exposure in Beauty, silhouette and lighting in Clay, then mesh density in Wireframe. The Wireframe shader displays render triangles, including triangulated quads. The demo includes a rail and softboxes. Choose Rail Camera or Orbit Camera in Scene Properties to compare their paths.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel into Assets. Add CineRigStudioCameraRig to a Camera, assign Subject and set Radius, Height and Seconds. For a rail, assign at least two ordered world-space transforms to Rail and enable Use Rail. Playback follows a Catmull-Rom spline forward and back. Damping smooths the move. Handheld and Frequency set Perlin motion amplitude and speed. Set Handheld to zero for a steady shot.</p>
+<p>Select that Camera and open Tools → Tiercel → CineRigStudio → Preview. Scrub Path to read the sample position and use Place camera at preview to position the camera before Play. Locate Assets selects the folder. Add CineRigStudioTurntable to a separate subject parent for independent model rotation.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio.tscn. Key 1 orbits the origin, 2 travels along a Curve3D rail, H toggles handheld motion, Space pauses and Up or Down changes speed. Replace the sample under Turntable, keep it centered and adjust radius, seconds and handheld strength on Studio to fit. The Camera3D follows the selected path.</p>
+<h2>Media disclaimer</h2>
+<p>Gallery renders, labels, rail visualization, lighting diagrams and split views demonstrate the Blender tool. The calibrator is a demonstration model. Unity and Godot companions are separate previews and do not run the Blender extension. Gallery views are Blender renders, not engine captures.</p>
+<h2>Handheld presets</h2><div><table>
+<tr><th>Motion</th><th>Strength (rad)</th><th>Scale (frames)</th><th>Phase</th><th>Travel (units)</th></tr>
+<tr><td>Studio Smooth</td><td>0.002</td><td>32</td><td>13</td><td>0.001</td></tr>
+<tr><td>Docu Handheld</td><td>0.016</td><td>9</td><td>37</td><td>0.008</td></tr>
+<tr><td>Action Sprint</td><td>0.045</td><td>4</td><td>79</td><td>0.024</td></tr>
+<tr><td>Drone Glide</td><td>0.005</td><td>48</td><td>101</td><td>0.004</td></tr>
+</table></div>
+</main></html>

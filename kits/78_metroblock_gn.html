@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetroBlock GN | Procedural City Blocks for Blender</title>
+<style>body{max-width:60rem;margin:auto;padding:2rem;font:17px/1.55 system-ui;color:#183345;background:#f6f8f9}h2{color:#00736b}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.5rem}tr:nth-child(even){background:#e0edee}th{background:#183345;color:white}</style><main>
+<h1>MetroBlock GN</h1>
+<p>Build a street from 45 modular meshes. The library includes nine storefronts, twelve upper bays, ten roof pieces and fourteen street props. Each facade spans 3 m and rises 3.2 m. Its origin sits at the bottom centre of the wall, with details facing negative Y in Blender. Use the FBX maps alongside the meshes or import the self-contained GLBs.</p>
+<h2>Blender 5.2</h2>
+<p>Open MetroBlockGN_Library.blend to inspect the three-building scene. Add its directory to Preferences → File Paths → Asset Libraries to browse the marked modules. Brick, concrete, dark steel, warm glass and asphalt have packed textures. Use the OpenGL normals in Blender. The ORM channels store occlusion, roughness and metallic.</p>
+<p>From the extracted tiercel_metroblock_gn directory run python3 install_into_blender.py. In Preferences choose Install from Disk and select the generated archive. Open the 3D View sidebar with N and select MetroBlock GN. In a new file set Library to MetroBlockGN_Library.blend. Place the cursor and choose Create GN building, then edit the Geometry Nodes modifier. Generate street block creates three to six buildings with a common sidewalk, curb and street lights. Move the cursor to an empty lot before generating another block.</p>
+<h2>Geometry Nodes sockets</h2>
+<p>Width Bays (4, range 2–20) controls front and rear counts. Depth Bays (3, range 2–16) sets the side count. Floors (5, range 2–40) includes the storefront level.</p>
+<p>Bay Size (3 m, range 2.5–6) sets horizontal spacing. Floor Height (3.2 m, range 2.6–5) sets vertical spacing. Balcony Density (0.24, range 0–1) sets the chance of replacing each upper bay with a balcony.</p>
+<p>Rooftop Props (on) places a seeded roof module above the deck. Corner Chamfer (0.45 m, range 0–1) trims both ends of each wall and inserts diagonal piers. Set it to zero for square corners. Seed (42, range 0–99999) selects the variations. Keep the source collections available for live editing.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel into Assets. Import the FBX meshes with metre scale. Wrap each as a prefab with an upright unit-scale root, base pivot and front facing local +Z. Put MetroBlockGNStacker on an empty object. Assign storefronts and upper bays to Storefronts and MidFloors, Stone Cornice to RoofEdges and a tower or chiller to RoofProps. Select it and open Tools → Tiercel → MetroBlockGN → Builder. Build new child creates a fresh perimeter. Remove that child before rebuilding in place. Alternatively let Generate On Start populate an empty parent at runtime. MetroBlockGNTurntable rotates a display object.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and press F5. The studio assembles a seeded perimeter from placeholder modules and a roof deck. To swap in library pieces, import GLBs into the project and assign their scenes on the Turntable node to Storefront, Upper and Cornice. Use +Z facing wrappers with the same base pivot and pitch. Adjust the camera distance for taller stacks.</p>
+<h2>Inventory</h2><table>
+<tr><th>Family</th><th>Module</th><th>FBX and GLB stem</th></tr>
+<tr><td>Storefront</td><td>Cafe</td><td>MB_Cafe</td></tr>
+<tr><td>Storefront</td><td>Corner Entry</td><td>MB_Corner_Entry</td></tr>
+<tr><td>Storefront</td><td>Glass Shopfront</td><td>MB_Glass_Shopfront</td></tr>
+<tr><td>Storefront</td><td>Brick Lobby</td><td>MB_Brick_Lobby</td></tr>
+<tr><td>Storefront</td><td>Garage Roll-up</td><td>MB_Garage_Roll-up</td></tr>
+<tr><td>Storefront</td><td>Awning Bay</td><td>MB_Awning_Bay</td></tr>
+<tr><td>Storefront</td><td>Subway Kiosk</td><td>MB_Subway_Kiosk</td></tr>
+<tr><td>Storefront</td><td>Arch Entry</td><td>MB_Arch_Entry</td></tr>
+<tr><td>Storefront</td><td>Stone Pilaster</td><td>MB_Stone_Pilaster</td></tr>
+<tr><td>Upper</td><td>Double Sash Window</td><td>MB_Double_Sash_Window</td></tr>
+<tr><td>Upper</td><td>Recessed Balcony</td><td>MB_Recessed_Balcony</td></tr>
+<tr><td>Upper</td><td>Bay Window</td><td>MB_Bay_Window</td></tr>
+<tr><td>Upper</td><td>Office Curtain Wall</td><td>MB_Office_Curtain_Wall</td></tr>
+<tr><td>Upper</td><td>Brick Corner</td><td>MB_Brick_Corner</td></tr>
+<tr><td>Upper</td><td>Art-Deco Pier</td><td>MB_Art-Deco_Pier</td></tr>
+<tr><td>Upper</td><td>Fire-Escape Landing</td><td>MB_Fire-Escape_Landing</td></tr>
+<tr><td>Upper</td><td>AC Window Unit</td><td>MB_AC_Window_Unit</td></tr>
+<tr><td>Upper</td><td>Shuttered Bay</td><td>MB_Shuttered_Bay</td></tr>
+<tr><td>Upper</td><td>Terracotta Lintel</td><td>MB_Terracotta_Lintel</td></tr>
+<tr><td>Upper</td><td>Concrete Panel</td><td>MB_Concrete_Panel</td></tr>
+<tr><td>Upper</td><td>Stairwell Glass</td><td>MB_Stairwell_Glass</td></tr>
+<tr><td>Roof</td><td>Stone Cornice</td><td>MB_Stone_Cornice</td></tr>
+<tr><td>Roof</td><td>Parapet Corner</td><td>MB_Parapet_Corner</td></tr>
+<tr><td>Roof</td><td>Skylight Dome</td><td>MB_Skylight_Dome</td></tr>
+<tr><td>Roof</td><td>Rooftop HVAC Chiller</td><td>MB_Rooftop_HVAC_Chiller</td></tr>
+<tr><td>Roof</td><td>Water Tower</td><td>MB_Water_Tower</td></tr>
+<tr><td>Roof</td><td>Elevator Penthouse</td><td>MB_Elevator_Penthouse</td></tr>
+<tr><td>Roof</td><td>Vent Turbine</td><td>MB_Vent_Turbine</td></tr>
+<tr><td>Roof</td><td>Solar Rack</td><td>MB_Solar_Rack</td></tr>
+<tr><td>Roof</td><td>Billboard Frame</td><td>MB_Billboard_Frame</td></tr>
+<tr><td>Roof</td><td>Satellite Mast</td><td>MB_Satellite_Mast</td></tr>
+<tr><td>Street</td><td>Curb Straight</td><td>MB_Curb_Straight</td></tr>
+<tr><td>Street</td><td>Curb Corner</td><td>MB_Curb_Corner</td></tr>
+<tr><td>Street</td><td>Crosswalk Slab</td><td>MB_Crosswalk_Slab</td></tr>
+<tr><td>Street</td><td>Vintage Streetlamp</td><td>MB_Vintage_Streetlamp</td></tr>
+<tr><td>Street</td><td>Modern Streetlamp</td><td>MB_Modern_Streetlamp</td></tr>
+<tr><td>Street</td><td>Bollard</td><td>MB_Bollard</td></tr>
+<tr><td>Street</td><td>Park Bench</td><td>MB_Park_Bench</td></tr>
+<tr><td>Street</td><td>Trash Bin</td><td>MB_Trash_Bin</td></tr>
+<tr><td>Street</td><td>Bus Shelter</td><td>MB_Bus_Shelter</td></tr>
+<tr><td>Street</td><td>Newspaper Box</td><td>MB_Newspaper_Box</td></tr>
+<tr><td>Street</td><td>Street Planter</td><td>MB_Street_Planter</td></tr>
+<tr><td>Street</td><td>Fire Hydrant</td><td>MB_Fire_Hydrant</td></tr>
+<tr><td>Street</td><td>Traffic Signal</td><td>MB_Traffic_Signal</td></tr>
+<tr><td>Street</td><td>Manhole Plate</td><td>MB_Manhole_Plate</td></tr>
+</table></main></html>
