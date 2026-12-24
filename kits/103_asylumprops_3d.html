@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsylumProps3D</title><style>body{max-width:46rem;margin:auto;padding:2rem;font:18px/1.55 system-ui;color:#222c35;background:#faf9f4}h2{color:#185b55}</style></head><body>
+<h1>AsylumProps3D</h1>
+<p>Ward 17 contains 75 static models for abandoned hospitals and bunker interiors. Each of five collections has 15 props. The Blender library and Godot project include an example ward with a tiled wall and floor. The room shell is scenery for the example.</p>
+<h2>Files and placement</h2>
+<p>Extract Blender Library for editable assets, FBX Meshes for loose textures and meshes, GLB PBR for self-contained models and CrossEngine Helpers for scripts, documentation and the Godot example. Additional/props_manifest.json records dimensions in metres, surface assignments and the example layout. Blender uses Z up with the front toward negative Y.</p>
+<p>All props have their lowest point at local height zero. Snap furniture to the floor, raise wall fixtures to the mounting height and subtract the height of a hanging lamp from the ceiling height. Each mesh consists of closed parts. Separate loose parts in Blender to edit a handle or leaf. Doors, wheels, dials and switches are static. Add collision, interaction and physics to fit your game.</p>
+<h2>Ward Medical</h2>
+<p>Steel Ward Bed, Wheeled Gurney, IVDrip Stand, Wheelchair, Operating Table, Overhead Surgical Lamp, Privacy Curtain Screen, Bedside Tray, Oxygen Cylinder, Stretcher Frame, Examination Stool, Privacy Divider, Crutch Pair, Footstool, Heart Monitor Cart.</p>
+<h2>Lab Diagnostics</h2>
+<p>CRTMonitor, Vintage Terminal, Oscilloscope, Centrifuge, Specimen Jar, Beaker Rack, Microscope, Chemical Bottle, Medicine Cabinet, Glass Vial Crate, Clipboard Stack, XRay Lightbox, Surgical Tray, Sample Fridge, Centrifuge Rack.</p>
+<h2>Storage Barricades</h2>
+<p>Tall Metal Locker, Double Locker, Filing Cabinet, Rusted Barrel, Biohazard Drum, Wooden Crate, Pallet Stack, Sandbag Wall, Plank Barricade, Heavy Shelving Unit, Supply Footlocker, Cardboard Archive Box, Caution Cone, Folding Chair, Metal Desk.</p>
+<h2>Doors Fixtures</h2>
+<p>Heavy Steel Bulkhead Door, Ward Double Door, Barred Cell Gate, Wall Breaker Panel, Junction Box, Hanging Fluorescent Tube, Caged Wall Sconce, Emergency Exit Sign, Wall Clock, Intercom Speaker, Radiator Heater, Ventilation Grille, Ceiling Pipe Bracket, Wall Switchbox, Padlock And Chain.</p>
+<h2>Survival Clues</h2>
+<p>Flashlight, Battery Pack, Handheld Radio, Key Ring, Folded Note Page, Medical Folder, Tape Recorder, Cassette Tape, Medkit Box, Bandage Roll, Crowbar, Wrench, Portable Generator, Fuel Jerrycan, Warning Floor Sign.</p>
+<h2>Blender</h2>
+<p>Open AsylumProps3D_Library.blend in Blender 5.2.2 to inspect the ward. Register the containing folder under Preferences, File Paths, Asset Libraries to browse individual assets. Keep blender_assets.cats.txt next to the library. Append a prop to edit it locally.</p>
+<h2>Unity 6</h2>
+<p>Copy Unity/Assets/Tiercel into Assets. Import the FBX files with their textures folder. Select model prefabs in the Project window and choose Tools, Tiercel, AsylumProps3D, Scatter Selected Prefabs. The command places one instance per selection on a three metre grid with repeatable yaw variation. Move the Ward Props parent to position the group. Undo removes the placement.</p>
+<p>Add AsylumProps3DFlickerLight to a Light beside a fluorescent tube. Depth controls the fraction of intensity lost, Rate controls speed and Phase separates adjacent lamps. Set Depth to zero for constant light. Disabling the component restores the original intensity. AsylumProps3DLibrary provides optional asset lookup by name.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run the main scene to see the ward under a cool key light and a varying overhead lamp. The demo reads a flat-colour version of the geometry from models.json. For full PBR surfaces, drag GLB files into your project and instance them. Add simple collision shapes to large furniture and doorways.</p>
+<h2>Unreal Engine 5</h2>
+<p>Import an FBX as a static mesh. Keep the default unit conversion and check a ward bed against a two metre reference. Use simple collision for furniture. Place lights separately at lamps. For a moving door, separate the leaf in Blender and move its origin to the hinge before export.</p>
+<h2>Materials and support</h2>
+<p>Keep textures beside the FBX models. The 512 by 512 PNG sets include chipped green paint, rusted iron, stained ceramic tile, worn linoleum, aged brass and yellowed paper. Read albedo as sRGB and all other maps as data. Use normal_gl for Blender and Godot or normal_dx for Unreal. ORM combines occlusion in red, roughness in green and metallic in blue. Separate channels and height are supplied. In Unity use one minus roughness for smoothness. If a texture is missing, relink by material name or import the GLB.</p>
+<p>For help email support@tiercel.com.au with the asset name, application version and import settings.</p>
+</body></html>

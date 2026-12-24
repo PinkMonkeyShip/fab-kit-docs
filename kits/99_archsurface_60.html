@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArchSurface60 | 60 Architectural PBR Materials</title>
+<style>
+body {background:#0b131e;color:#f8f6ec;font:18px/1.6 system-ui;margin:3rem auto;
+max-width:46rem;padding:0 1rem;overflow-wrap:anywhere}
+h1,h2 {line-height:1.15;color:#ffbe75} h2 {margin-top:2em} h3 {color:#bfd1da}
+</style></head><body><main>
+<h1>ArchSurface60 | 60 Architectural PBR Materials</h1>
+<p>Cover floors, walls and facades with seamless architectural textures. Includes 12 hero sets at 1024 × 1024 pixels and 48 sets at 512 × 512 pixels. Each seamless set has seven PNG maps including both normal orientations and packed ORM. Build materials in Unity 6 or preview them on a sphere in Godot 4.7.2.</p>
+<h2>Find a surface</h2>
+<p>Extract the entire archive. Open Unity/Assets/Tiercel/ArchSurface60/Content/materials for the 420 textures. The paths in materials_manifest.json start in that folder. Resolution gives the width and height in pixels. Use tiling_meters as a suggested side length for one square repeat. For a four meter wall with a two meter tile, repeat twice along the wall.</p>
+<h2>Connect the maps</h2>
+<p>Read albedo.png as sRGB base color. Read all other maps as linear data. Use normal_gl.png for positive Y in Blender, Godot and Unity. Choose normal_dx.png for negative Y in Unreal Engine 5. Connect one normal map at a time.</p>
+<p>Use roughness.png, metallic.png and ao.png separately or unpack orm.png. Red holds ambient occlusion, green holds roughness and blue holds metallic. Subtract roughness from one for smoothness. All seven maps are opaque textures. Add transparency or emission in your shader if the surface needs it.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel/ArchSurface60 into Assets/Tiercel in your project. Let Unity compile the scripts and finish importing. Use the Built-in Render Pipeline or Universal Render Pipeline. Choose Tools &gt; Tiercel &gt; ArchSurface60 &gt; Build Materials. This creates a material and a Unity_Mask.png with metallic in red and smoothness in alpha beside each set. Running the command again updates the same files. Duplicate materials before customizing them.</p>
+<h2>Godot 4.7.2</h2>
+<p>Keep Godot and Unity side by side. Import Godot/project.godot and run the main scene. Choose a surface in the menu or use the left and right arrow keys. Press Space to pause or resume the sphere. The preview reads the PNG files directly from the Unity folder.</p>
+<h2>Surface index</h2>
+<p>Each group contains ten sets. A star marks each 1024 × 1024 set. All unmarked sets are 512 × 512.</p>
+<h3>Concrete Industrial</h3>
+<p>Architectural Smooth Concrete · Board Formed Concrete ★ · Weathered Tarmac · Poured Terrazzo Concrete · Waffle Panel ★ · Aggregate Sidewalk · Industrial Epoxy Floor · Stained Warehouse Slab · Ribbed Facade Concrete · Exposed Rebar Wall</p>
+<h3>Plaster Stucco</h3>
+<p>Venetian Lime Plaster ★ · Warm Mediterranean Stucco · Painted Drywall · Acoustic Ceiling Tile · Distressed Limewash · Terracotta Render · Travertine Plaster · Sand Textured Wall · Art Deco Fluted Plaster ★ · Raw Clay Render</p>
+<h3>Hardwood Parquet</h3>
+<p>Herringbone Oak Parquet ★ · Chevron Walnut ★ · Wide Plank White Oak · Scandinavian Ash · Dark Espresso Flooring · Reclaimed Barnwood · Mahogany Paneling · Cork Tiles · Bamboo Strip Flooring · Teak Decking</p>
+<h3>Marble Terrazzo Tile</h3>
+<p>Carrara Veined Marble ★ · Nero Marquina Marble · Pastel Terrazzo · Travertine Slabs · Subway Ceramic Tile · Hex Mosaic Bathroom Tile · Slate Floor Tiles · Moroccan Geometric Tile ★ · Granite Countertop · Onyx Wall Slab</p>
+<h3>Brick Masonry</h3>
+<p>Red Running Bond Brick ★ · Whitewashed Loft Brick · Weathered Victorian Brick · Flemish Bond Masonry ★ · Cinderblock CMU · Limestone Ashlar · Stacked Ledger Stone · Glazed Green Brick · Industrial Firebrick · Cobblestone Plaza</p>
+<h3>Metals Glass Trim</h3>
+<p>Brushed Stainless Steel · Anodized Champagne Aluminum · Weathered Corten Steel · Patinated Bronze · Diamond Treadplate ★ · Perforated Acoustic Metal · Brushed Brass · Corrugated Zinc Cladding ★ · Fluted Architectural Glass · Matte Black Powder Coat</p>
+<h2>Support</h2>
+<p>support@tiercel.com.au</p>
+</main></body></html>

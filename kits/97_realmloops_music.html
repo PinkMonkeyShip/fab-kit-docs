@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealmLoopsMusic guide</title>
+<style>body{margin:3em auto;padding:0 5%;max-width:44em;font:18px/1.6 system-ui;background:#101d2b;color:#f8f6ec;overflow-wrap:anywhere}
+h1,h2{color:#62e7cf;line-height:1.2}h2{margin-top:1.8em}</style></head>
+<body><main>
+<h1>RealmLoopsMusic</h1>
+<p>Each of the six themes pairs five four-bar stereo mixes with four synchronized parts for the first mix. The 30 mixes and 24 stems use 48 kHz, 24-bit PCM WAV. All loops use four beats per bar.</p>
+<h2>Choose a theme</h2>
+<p>Open Unity/Assets/Tiercel/RealmLoopsMusic/Content/audio. Look up the key, tempo, duration and frame count in music_manifest.json.</p>
+<p>01 Cozy Village covers 90 to 104 BPM. 02 RPG Town covers 96 to 112 BPM. 03 Dungeon Delve covers 84 to 96 BPM.</p>
+<p>04 Boss Battle covers 128 to 144 BPM. 05 SciFi Orbit covers 100 to 118 BPM. 06 Menu Ambient covers 76 to 88 BPM.</p>
+<p>Play the mix alone or layer the four stems with the same track name. Start bass, pad, melody and perc together at frame zero and loop the full files. Keep quiet parts running at zero volume to preserve timing. At equal gain the four parts reproduce the mix.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy the Tiercel folder from Unity/Assets into your Assets folder. Open Tools/Tiercel/RealmLoopsMusic/Track Browser to search and audition tracks. For precise looping, use PCM compression, preserve sample rate and preload the audio data.</p>
+<p>Add RealmLoopsStemCrossfader to an empty object in a scene with an Audio Listener. Assign the four matching stems to Bass, Pad, Melody and Perc. Enter Play mode. Move Intensity from zero to one to bring in the melody and percussion. FadeSeconds controls the ramp speed. A UI slider can call SetIntensity.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run the project. Open a file ending in _stem_bass.wav. Keep all four parts in the same folder. Move the slider to change the arrangement while the parts stay synchronized. Press Stop to end playback.</p>
+<h2>Support</h2>
+<p>Contact support@tiercel.com.au with the track name, engine version and steps to reproduce an issue.</p>
+</main></body></html>

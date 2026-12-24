@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SkyVault24</title><style>body{max-width:72ch;margin:4vw auto;padding:1rem;font:18px/1.6 system-ui;color:#18304b}</style></head><body><h1>SkyVault24</h1>
+<p>Light outdoor scenes with panoramic skies and matching color grades. Includes 24 procedural 1024x512 equirectangular skies in 32-bit float OpenEXR and Radiance RGBE, each with a 33x33x33 Adobe CUBE grade. Six families span dawn, daylight, sunset, fog, storms and celestial nights.</p>
+<h2>Choose a sky</h2>
+<p>Open Unity/Assets/Tiercel/SkyVault24/Content. Within each family, hdri contains both panoramas and luts contains the matching grade. Use one lighting format per scene. EXR preserves linear 32-bit floating point RGB channels. HDR uses a shared RGBE exponent. These procedural skies have a simplified ground hemisphere for bounce light.</p>
+<p>The sky_manifest.json paths start here. Sun angles are in degrees, measured from the center meridian toward the right and up from the horizon. Negative elevations put the sun below the horizon. Peak luminance uses relative linear Rec. 709 weights. Exposure EV is baked in. Start at zero additional exposure and adjust for your scene.</p>
+<h2>Unity 6</h2>
+<p>Copy Assets/Tiercel/SkyVault24 from Unity into your project under Assets/Tiercel. Let the scripts compile, then reimport Content/hdri to apply the linear 2D importer. In the Built-in pipeline or URP, add SkyVault24SkyboxController to one active object, assign a panorama and the Skybox/Panoramic shader, then enter Play mode. Use a skybox camera background. Set rotation in degrees and tune Exposure EV in stops. For HDRP use the native HDRI Sky volume with a cubemap imported separately.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio. Use the arrow keys to look around. Open panorama loads any included HDR or EXR into a PanoramaSkyMaterial. For your own scene, create a WorldEnvironment with a Sky background and assign the panorama to its sky material.</p>
+<h2>Blender and color grading</h2>
+<p>In the World shader, connect an Environment Texture in equirectangular mode to Background. Load a linear panorama and start at strength one. For the final image, load the matching CUBE as a 3D LUT in Adobe Photoshop Color Lookup or Premiere Lumetri Creative. These 33-point grades expect display RGB from zero to one after tone mapping. Adjust layer opacity or look intensity to taste.</p>
+<h2>Dawn Sunrise</h2>
+<p>Alpine First Light · Coastal Peach Sunrise · Misty Valley Dawn · Golden Ridge Horizon</p>
+<h2>Clear Daylight</h2>
+<p>Mediterranean High Noon · Crisp Spring Azure · Desert Zenith Sun · Tropical Trade Clouds</p>
+<h2>Golden Sunset</h2>
+<p>Amber Canyon Dusk · Crimson Ocean Sunset · Lavender Twilight Glow · Prairie Sunset Haze</p>
+<h2>Overcast Fog</h2>
+<p>Nordic Soft Overcast · Highland Rolling Fog · Studio Neutral Cloudy · Rain-Washed Horizon</p>
+<h2>Storm Dramatic</h2>
+<p>Supercell Thunderhead · Electric Squall Break · Volcanic Ash Dusk · Tempest Sea Horizon</p>
+<h2>Night Celestial</h2>
+<p>Full Moon Clear Night · Starfield Milky Way · Arctic Aurora Borealis · Deep Indigo Crescent</p>
+<p>Support and setup help at support@tiercel.com.au</p>
+</body></html>

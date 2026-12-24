@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeroForge3D</title><style>body{max-width:46rem;margin:auto;padding:2rem;font:18px/1.55 system-ui;color:#222c35;background:#faf9f4}h2{color:#185b55}</style></head><body>
+<h1>HeroForge3D</h1>
+<p>The Amber Road cast contains 18 low-poly fantasy characters in a T-pose and 12 standalone accessories. Each character has a separate skinned mesh and armature. The rigid joints preserve the faceted look when you bend an elbow or knee. Supply your own animations, facial controls and gameplay logic.</p>
+<h2>Choose your files</h2>
+<p>Extract Blender Library for the editable collection assets, FBX Meshes for Unity or Unreal, GLB PBR for portable textured models and CrossEngine Helpers for the Unity source, Godot project and documentation. Keep the textures folder beside the FBX files. Additional/characters_manifest.json lists dimensions in metres, bone positions, colour values and recommended sockets. The Blender rest coordinates use Z up and face negative Y.</p>
+<h2>Cast</h2>
+<p>Hero Knight, Hero Ranger, Hero Mage, Hero Rogue, Hero Paladin, Hero Cleric, Monster Skeleton, Monster Goblin, Monster OrcBrute, Monster ShadowImp, Monster StoneGolem, Monster LichLord, Villager Blacksmith, Villager Herbalist, Villager Innkeeper, Villager Guard, Villager Scholar, Villager Merchant.</p>
+<h2>Attaching equipment</h2>
+<p>BroadSword (Hand.R), ArcaneStaff (Hand.R), TwinDagger (Hand.R), Warhammer (Hand.R), Lantern (Hand.R), KiteShield (Hand.L), WoodenBow (Hand.L), Backpack (Back), Quiver (Back), PotionBelt (Hips), KnightHelm (Head), WizardHat (Head).</p>
+<p>Place a handheld item at its grip, then parent it to the palm. Back uses Chest. Wearables include a local offset from the bone head. Use the character width for the two horizontal scale factors and height for the vertical factor. Rotate and adjust the offset to suit the imported bone axes. Check clearances in a bent pose. For a replacement hat, remove the existing headdress faces in Edit Mode first.</p>
+<h2>Blender</h2>
+<p>Open HeroForge3D_Library.blend in Blender 5.2.2 or register its containing folder in Preferences, File Paths, Asset Libraries. Keep blender_assets.cats.txt alongside it. Drag a character collection into a scene and make the instance real for pose editing. Select the armature in Pose Mode and rotate a limb. Each vertex follows one bone at full weight. Accessories have their own collection entries.</p>
+<h2>Unity 6</h2>
+<p>Copy Unity/Assets/Tiercel into Assets and import an FBX. Choose Humanoid in Rig, create an avatar from this model and open Configure. Assign Hips, Spine, Chest, UpperChest, Neck and Head along the centre. Map Shoulder, UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot and Toe on each side. L is the character&#x27;s left. Toe maps to Toes. Check the T-pose before applying. Use this map for Mixamo animation retargeting. Source bone names differ from prefixed animation rigs.</p>
+<p>Add HeroForge3DGearAttacher to the actor. Select a Target and Gear Prefab and enter Play Mode. Use Local Offset, Local Euler or Override Bone to fit the grip. Tools, Tiercel, HeroForge3D, Locate Assets selects the installed folder. HeroForge3DLibrary can hold an optional array for lookup by name.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run the scene. Use the left and right arrows to cycle the turntable. The demo rebuilds flat-colour geometry on Skeleton3D bone attachments from models.json. For full materials and skinning, copy the chosen GLB into your project and instantiate it. Add BoneAttachment3D under Skeleton3D to carry an item.</p>
+<h2>Unreal Engine 5</h2>
+<p>Import one character FBX as a skeletal mesh, then create an IK Rig with spine, arm and leg chains. Use an IK Retargeter and match the T-pose before transferring clips. Import equipment as static meshes and add sockets on the listed bones. Compare proportions before sharing a skeleton across body types.</p>
+<h2>Surface maps and support</h2>
+<p>The textures folder has 512 by 512 PNG sets. Albedo uses sRGB. Read other maps as data. Use normal_gl for Blender and Godot or normal_dx for Unreal. ORM stores occlusion in red, roughness in green and metallic in blue. Separate channels and height are included. In Unity invert roughness for smoothness. If a surface appears white, relink its albedo by material name or use the GLB.</p>
+<p>For help email support@tiercel.com.au with your engine version, model name and import settings.</p>
+</body></html>

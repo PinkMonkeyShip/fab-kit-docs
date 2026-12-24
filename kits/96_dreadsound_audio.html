@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreadSoundAudio guide</title>
+<style>body{margin:3em auto;padding:0 5%;max-width:44em;font:18px/1.6 system-ui;background:#101d2b;color:#f8f6ec;overflow-wrap:anywhere}
+h1,h2{color:#62e7cf;line-height:1.2}h2{margin-top:1.8em}</style></head>
+<body><main>
+<h1>DreadSoundAudio</h1>
+<p>Build a haunted interior from 180 one-shots and 40 seamless loops. All 220 files are stereo 48 kHz, 24-bit PCM WAVs. Start with a quiet loop, leave some headroom and trigger short sounds when the player crosses a doorway.</p>
+<h2>Find a sound</h2>
+<p>Open Unity/Assets/Tiercel/DreadSoundAudio/Content/audio. The audio_manifest.json file lists relative paths, loop flags, durations and frame counts. The WAVs also work directly in a sampler or audio editor.</p>
+<p>01 Stingers and hits contains 40 brass alarms, iron impacts, bow shrieks and shocks.</p>
+<p>02 Sub drops and risers contains 35 drops, pressure rises, reverse swells and heartbeats.</p>
+<p>03 Wood and doors contains 35 hinge creaks, floorboards, latches and rocking chairs.</p>
+<p>04 Metal contains 35 chain drags, scalpel scrapes, pipe strikes, locker slams and vent rattles.</p>
+<p>05 Signals contains 35 knocks, radio bursts, tape warbles, light flickers, footsteps and whispers.</p>
+<p>06 Room tones contains 40 looping rooms, corridor winds, generator hums and abyssal drones. Loop these files over their full length.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy the Tiercel folder from Unity/Assets into your Assets folder. Use Tools/Tiercel/DreadSoundAudio/Preview to search, audition and stop clips. Enable Loop preview for room tones.</p>
+<p>Add DreadSoundAtmosphereRig to an empty object in a scene with an Audio Listener. Assign RoomTone and Scare. Enter Play mode and adjust Ambience. Connect a button or trigger to TriggerScare to play a hit without interrupting the bed. Use SetRoom to replace the bed.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run the project. Choose a room loop from folder 06 and set the bed level with the slider. Choose a one-shot from folders 01 to 05. Trigger one-shot repeats the selected sound over the loop. Stop both silences the scene.</p>
+<h2>Support</h2>
+<p>Contact support@tiercel.com.au with the filename, engine version and steps to reproduce an issue.</p>
+</main></body></html>

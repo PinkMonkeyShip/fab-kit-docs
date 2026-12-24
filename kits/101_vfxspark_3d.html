@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>VFXSpark3D</title><style>body{max-width:72ch;margin:4vw auto;padding:1rem;font:18px/1.55 system-ui;color:#282046}</style></head><body><h1>VFXSpark3D</h1>
+<p>Combine stylized meshes to shape magical effects and spell silhouettes. Shape fire, ice, lightning, arcane and combat spells with 50 UV-mapped meshes. Includes a Blender asset library, FBX and GLB exports, nine 4x4 animated atlases, seamless dissolve noise, a Unity shader and a Godot showcase.</p>
+<h2>Files and scale</h2>
+<p>Extract each archive separately. The Blender library and catalog belong together. FBX and GLB contain one static mesh per file in meter units. The helpers archive contains Unity source, Godot, textures and Additional/vfx_manifest.json. Match each numbered file to its recommended texture there. Each effect uses two material slots for body and highlights. UV islands reuse the full square for scrolling. These surfaces are intended for two-sided effects. Animation comes from the supplied examples or your own system.</p>
+<h2>Blender 5.2.2 LTS</h2>
+<p>Open VFXSpark3D_Library.blend to see the five collections. Add the extracted folder under Preferences, File Paths, Asset Libraries and choose it in the Asset Browser. Drag an object into the scene and position it at the emitter. Use Cycles and AgX to preview emission. Tune Emission Strength on the Principled BSDF. The gallery uses additional studio lights. GLB carries emission colors. For FBX, assign engine materials after import.</p>
+<h2>Unity 6.0 LTS</h2>
+<p>Copy Unity/Assets/Tiercel into Assets. Copy Godot/Textures and your chosen FBX into the project. Set dissolve_noise to linear with Repeat wrapping. For atlases enable input alpha and disable mip maps and compression to avoid frame bleed. In the Built-in Render Pipeline make a material with Tiercel/VFXSpark3D/Additive. Assign it to both renderer slots or tint a second instance for the highlights. Select the scene instance and choose Tools, Tiercel, VFXSpark3D, Animate Selected. Press Play.</p>
+<h2>Shader parameters</h2>
+<p>Assign a 4x4 Atlas to _MainTex and the noise map to _Noise. _Tint controls HDR color and opacity, _Intensity sets emission, and _DstBlend selects additive or alpha blending. _Dissolve moves from visible at zero to hidden at one. _Feather sets the transition width. _Scroll offsets local UV and _Frame selects frames 0 through 15. The controller updates these last offsets and dissolve per renderer. Set Scroll in tiles per second, Dissolve Swing for fade depth, Scale Pulse for size variation, Cycles Per Second for their rate and Frames Per Second for playback. Try 16 for a one second loop.</p>
+<h2>Godot 4.7.2</h2>
+<p>Import Godot/project.godot and run Studio. The arrow keys cycle six sample meshes with matching animated cards. Open GLB loads any extracted spell. To create an effect in another project, import a GLB and add a Sprite3D with the matching atlas, four horizontal frames, four vertical frames and additive blending. Advance the frame from zero through fifteen.</p>
+<h2>Texture index</h2>
+<p>Every PNG is 512x512. The nine color atlases have sixteen 128x128 RGBA frames ordered left to right from the top row. The grayscale dissolve mask tiles on both axes.</p>
+<p>fire_flipbook.png · ice_crystals.png · lightning_bolts.png · portal_swirl.png · slash_trails.png · heal_runes.png · shockwave_rings.png · smoke_wisps.png · spark_bursts.png · dissolve_noise.png</p>
+<h2>Fire</h2>
+<p>01 • Ember Pillar • fire_flipbook.png</p>
+<p>02 • Inferno Pillar • fire_flipbook.png</p>
+<p>03 • Serpent Flame • fire_flipbook.png</p>
+<p>04 • Cinder Tornado • smoke_wisps.png</p>
+<p>05 • Solar Tornado • smoke_wisps.png</p>
+<p>06 • Magma Meteor • fire_flipbook.png</p>
+<p>07 • Comet Shower • fire_flipbook.png</p>
+<p>08 • Flare Crown • fire_flipbook.png</p>
+<p>09 • Bonfire Vortex • fire_flipbook.png</p>
+<p>10 • Phoenix Spiral • fire_flipbook.png</p>
+<h2>Ice</h2>
+<p>11 • Glacier Shard • ice_crystals.png</p>
+<p>12 • Crystal Fan • ice_crystals.png</p>
+<p>13 • Spire Cluster • ice_crystals.png</p>
+<p>14 • Ice Spike Rampart • ice_crystals.png</p>
+<p>15 • Frost Nova • shockwave_rings.png</p>
+<p>16 • Hail Burst • ice_crystals.png</p>
+<p>17 • Rime Spear • ice_crystals.png</p>
+<p>18 • Snowflake Seal • ice_crystals.png</p>
+<p>19 • Frozen Crown • ice_crystals.png</p>
+<p>20 • Icicle Cascade • ice_crystals.png</p>
+<h2>Lightning</h2>
+<p>21 • Forked Bolt • lightning_bolts.png</p>
+<p>22 • Chain Bolt • lightning_bolts.png</p>
+<p>23 • Sky Strike • lightning_bolts.png</p>
+<p>24 • Tesla Arc • lightning_bolts.png</p>
+<p>25 • Storm Arch • lightning_bolts.png</p>
+<p>26 • Twin Currents • lightning_bolts.png</p>
+<p>27 • Ion Orb • lightning_bolts.png</p>
+<p>28 • Plasma Cage • lightning_bolts.png</p>
+<p>29 • Ball Lightning • lightning_bolts.png</p>
+<p>30 • Static Halo • lightning_bolts.png</p>
+<h2>Arcane</h2>
+<p>31 • Astral Portal • portal_swirl.png</p>
+<p>32 • Gate of Echoes • portal_swirl.png</p>
+<p>33 • Spiral Portal • portal_swirl.png</p>
+<p>34 • Aegis Dome • portal_swirl.png</p>
+<p>35 • Ward Dome • portal_swirl.png</p>
+<p>36 • Rune Ring • portal_swirl.png</p>
+<p>37 • Summoning Seal • portal_swirl.png</p>
+<p>38 • Gyroscope • portal_swirl.png</p>
+<p>39 • Orbit Sigil • portal_swirl.png</p>
+<p>40 • Star Compass • portal_swirl.png</p>
+<h2>Combat</h2>
+<p>41 • Sword Slash • slash_trails.png</p>
+<p>42 • Cross Slash • slash_trails.png</p>
+<p>43 • Crescent Flurry • slash_trails.png</p>
+<p>44 • Blade Cyclone • slash_trails.png</p>
+<p>45 • Impact Starburst • spark_bursts.png</p>
+<p>46 • Piercing Flash • spark_bursts.png</p>
+<p>47 • Shockwave • shockwave_rings.png</p>
+<p>48 • Heal Beam • heal_runes.png</p>
+<p>49 • Restoration Helix • heal_runes.png</p>
+<p>50 • Sanctuary Rays • heal_runes.png</p>
+<p>Support and setup help at support@tiercel.com.au</p>
+</body></html>
