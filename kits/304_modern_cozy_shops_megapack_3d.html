@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cozy Shops &amp; Town Streets Mega-Pack — 330 Modular 3D Assets, 5 Kits, 4K PBR</title><style>body{max-width:70ch;margin:auto;padding:5vw;background:#101c26;
+color:#f8f4ea;font:18px/1.55 system-ui}a{color:#92ebd9}h1,h3{color:#ffdb88}</style>
+<h1>Cozy Shops &amp; Town Streets Mega-Pack — 330 Modular 3D Assets, 5 Kits, 4K PBR</h1><h2>Kit guides and inventories</h2><ol><li><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/237_artisan_pizzeria_3d.html">SliceSpot 3D — Wood-Fired Artisan Pizzeria, Gelato Bar &amp; Street Patio Kit</a></li><li><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/247_cozy_florist_3d.html">BloomShop 3D — Cozy Plant Nursery, Glass Florist Greenhouse &amp; Flower Cart Kit</a></li><li><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/255_antique_clockshop_3d.html">ChronoCraft 3D — Cozy Antique Watchmaker, Curio &amp; Pendulum Clock Shop Kit</a></li><li><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/263_cozy_tailor_boutique_3d.html">StitchAtelier 3D — Parisian Fashion Boutique, Tailor Studio &amp; Runway Kit</a></li><li><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/268_vintage_barbershop_3d.html">TrimClassic 3D — Classic Vintage Barbershop, Shave Parlor &amp; Streetfront Kit</a></li></ol>
+<p>Offline, open the docs folder inside each kit in Engine Helpers. For Unity, copy the contents
+of the corresponding FBX folder to the location listed in that kit’s README.</p>
+<p>Open a neighbourhood shopping street. Take a lunch break at the pizzeria, pick up flowers and explore a clock shop, a tailor’s boutique and a vintage barbershop.</p>
+<p>Five complete kits give you 330 individual models. Each kit includes an assembled demo you can open to study scale, spacing and sight lines. Pull a few pieces into a new level or start from one of the layouts and change the route through it.</p>
+<h3>Inside the collection</h3><ul><li>SliceSpot 3D · 66 models</li><li>BloomShop 3D · 66 models</li><li>ChronoCraft 3D · 66 models</li><li>StitchAtelier 3D · 66 models</li><li>TrimClassic 3D · 66 models</li></ul>
+<p>Already own one of these kits? Its contents also appear here. The count covers unique models only. Demo scenes, collision shapes and lower detail versions are separate from that total.</p>
+<h3>Choose a download</h3>
+<ul><li><strong>Blender Library</strong> includes five asset libraries with packed textures, catalogues and model previews. Add a kit folder to Asset Libraries in Blender 5.2, then drag models into your scene. Open its separate DemoScene file to see the arrangement.</li>
+<li><strong>FBX LODs</strong> includes 990 individual binary mesh files. Start with LOD0 for close views, switch to LOD1 at middle distance and use LOD2 for the skyline. The three levels share a pivot. Choose transition distances for your camera and target hardware.</li>
+<li><strong>GLB PBR</strong> includes each model at LOD0 and five assembled scenes. Embedded 1024 × 1024 textures make it easy to try a piece without setting up materials.</li>
+<li><strong>Engine Helpers</strong> includes import scripts, project files and placement data. Each inventory lists triangle counts.</li></ul>
+<h3>Materials, lighting and collision</h3>
+<p>Each kit uses a separate set of nine 4096 × 4096 PBR maps. Keep each texture folder with its models. UV0 reuses colour and material swatches. The second FBX UV channel has separate lightmap islands for baked lighting. Use the supplied UCX_ hulls on LOD0 as starting points and refine collision around openings.</p>
+<p>Use sRGB for BaseColor and Emissive. Read ORM as linear data with occlusion in red, roughness in green and metallic in blue. Use Normal_GL in Blender and Normal_DX in Unreal. A separate mask map supports Unity materials.</p>
+<h3>Build your first scene</h3>
+<p>Extract the downloads into the same parent directory. Start with one kit and work in metres. See its guide for grid spacing before combining pieces from different kits.</p>
+<ul><li>Unity 6 — Import the Unity scripts before adding the FBX files. Select the kit in Tools &gt; Tiercel and build its materials and demo.</li>
+<li>Godot 4 — Open a project.godot file and run demo_scene.tscn. Use the grid helper to align new pieces.</li>
+<li>Unreal Engine 5 — Enable the Python Editor Script and Editor Scripting Utilities plugins. Open an empty level and run ImportToUE5.py.</li></ul>
+<p>Sky & horizon plane for display only (not bundled). Gallery labels and studio lights are for presentation only.</p>
+<p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/304_modern_cozy_shops_megapack_3d.html">Setup guide and individual inventories</a> · support@tiercel.com.au</p></html>
