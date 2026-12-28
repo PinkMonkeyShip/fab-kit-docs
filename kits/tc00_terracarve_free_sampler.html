@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraCarve Free Sampler · Tiercel Studio</title>
+<style>body{font:17px/1.65 system-ui;background:#0c1621;color:#e3ecf1;max-width:780px;margin:auto;padding:6vw}
+h1,h2{line-height:1.15}h2{margin-top:2em;border-top:1px solid #405361;padding-top:1em}
+a,b,small{color:#8de3ce}small{letter-spacing:.14em}code{overflow-wrap:anywhere}li{margin:.5em 0}</style>
+<small>TIERCEL STUDIO / TERRACARVE</small><h1>Free Sampler</h1><p>Compare a glacial ridge, a volcanic rim, a desert mesa and an island coast before choosing a setting for your scene.</p>
+<p>4 at 4033 × 4033. Extract all four archives into a common directory. The terrain folders share a name with their maps.
+
+Use the PNG or R16 to preserve the full 16-bit range.</p>
+<h2>Unreal Engine 5</h2><p>Choose Landscape → Import from File. Select Height16.png or Height16.r16 and match the side length. Use 63 quads, two sections per axis and 16 or 32 components per axis for 2017 or 4033. For 8129 use 127 quads, two sections per axis and 32 components per axis.</p>
+<p>For automated weights, enable Python Editor Script and install NumPy and Pillow in the editor Python environment. Select one blank, unpartitioned landscape matching the height field. Disable edit layers and assign non-weight-blended Layer Info assets named Slope, Flow, Sediment and Curvature. Save a backup. In the Output Log run <code>py "path/ImportLandscapeToUE5.py" "path/Name_Height16.r16"</code>. Keep the matching Splat_RGBA PNG beside it. This replaces height and layer data.</p>
+<h2>Unity 6</h2><p>Copy Editor/TerraCarveUnityImporter.cs into Assets/Editor. Choose Tools → TerraCarve → Import R16. Select a raw height file. A new TerrainData asset and terrain object appear. The importer resamples to a supported grid up to 4097 per side. Split larger originals before import if you need every sample.</p>
+<h2>Godot 4</h2><p>Attach import_godot_terrain.gd to a MeshInstance3D. Set Height File to a project R16, choose subdivisions and click Rebuild. Include R16 files in your export filter for runtime loading. Add a collision shape separately.</p>
+<h2>Blender 5.2</h2><p>Open the packed scene. Select a terrain and adjust its Displace modifier strength. Keep UV coordinates and Non-Color height data. For closer views, subdivide before displacement. Exported meshes use a fixed surface at each detail level.</p>
+<h2>Linear data channels</h2><p>Read RGBA in order. Splat contains slope, flow, sediment and curvature. BiomeMask contains crest, wet bed, cliff and scree. Preserve alpha. Normal_GL uses positive green and Normal_DX negative green. AO darkens cavities. Stamp the 16-bit brushes with low strength and rotate between strokes.</p>
+<p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/tc00_terracarve_free_sampler.html">Online guide</a> · <a href="mailto:support@tiercel.com.au">Support</a></p></html>
