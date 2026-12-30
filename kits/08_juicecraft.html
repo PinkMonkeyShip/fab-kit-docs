@@ -3,80 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Unreal Engine 5.8 documentation for JuiceCraft (27 composable feedback modules, 24 presets, actor-local hitstop) and JuiceCraft Lite (core tween & spring camera shake starter).">
-  <title>JuiceCraft & JuiceCraft Lite — Game Feel Stacks & Spring Tweens | Tiercel Studio documentation</title>
-  <link rel="stylesheet" href="../styles.css">
+  <title>JuiceCraft | Tiercel Studio buyer guide</title>
   <style>
-    pre { background: #162e3f; color: #f4f8fa; padding: 1rem; border-radius: .35rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
-    .callout { border-left: .25rem solid #145868; background: #e8f2f5; padding: 1rem 1.15rem; margin-block: 1rem; }
-    .callout strong { color: #162e3f; }
-    .badge { display: inline-block; background: #162e3f; color: #fff; padding: .15rem .55rem; border-radius: .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; margin-right: .4rem; }
-    .badge-accent { background: #ad4e22; }
+    body { margin: auto; padding: 3rem 6vw; max-width: 52rem; font: 1.08rem/1.65 system-ui; color: #183341; background: #f8faf9 }
+    h1,h2 { line-height: 1.2; color: #0b3845 } h1 { font-size: 3rem; margin: .65rem 0 }
+    h2 { margin-top: 2rem } a { color: #006965 } li { margin: .6rem 0 } code { overflow-wrap: anywhere }
+    kbd { color: white; background: #075b5e; padding: .2em .55em; border-radius: .25rem; margin-right: .4rem }
+    ul { padding: 0; list-style: none } aside { border-left: .25rem solid #15978c; padding: 1rem; background: #e6f4ef }
+    summary { cursor: pointer; margin: 1em 0; font-weight: bold }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; overflow-wrap: anywhere }
+    th, td { padding: .45rem; border-bottom: 1px solid #b9d3d5; vertical-align: top }
+    tbody th { background: #e6f4ef }
   </style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a> &middot; Unreal Engine 5.8 Official Docs</div></header>
-  <main class="shell" id="main">
-    <header class="kit-heading">
-      <p><span class="badge">UNREAL ENGINE 5.8</span><span class="badge badge-accent">WIN64 CODE PLUGIN</span></p>
-      <h1>JuiceCraft &amp; JuiceCraft Lite</h1>
-      <p>Composable game-feel feedback stacks, actor-local hitstop, and zero-alloc spring tweening for Unreal Engine 5.8.</p>
-      <nav aria-label="On this page">
-        <a href="#overview">Overview</a>
-        <a href="#quickstart">Quickstart (Full &amp; Lite)</a>
-        <a href="#inventory">Exact Asset, Mesh &amp; C++ Specs</a>
-        <a href="#compatibility">Compatibility &amp; Specs</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-    </header>
-    <div class="kit-content">
-      
-      <section id="overview">
-        <h2>Overview</h2>
-        <p><strong>JuiceCraft</strong> brings modular, data-driven game feel to <strong>Unreal Engine 5.8</strong>: stack 27 composable feedback modules (camera shakes, FOV punches, hitstop, rotation kicks, knockback offsets, decals, MetaSound triggers) into reusable presets with live in-editor viewport preview and distance-relevant multiplayer <code>NetMulticast</code> playback.</p>
-        <p><strong>JuiceCraft Lite</strong> gives you the free core tween subsystem (<code>UJCLTweenSubsystem</code>), spring camera shake component (<code>UJCLSpringCameraShakeComponent</code>), 4 starter presets, and 7 demo meshes.</p>
-      </section>
-
-      <section id="quickstart">
-        <h2>UE 5.8 Step-by-Step Quickstart</h2>
-        <ol>
-          <li><strong>Enable Plugins:</strong> Enable <strong>JuiceCraft</strong> (with built-in <strong>Niagara</strong> &amp; <strong>Metasound</strong>) or standalone <strong>JuiceCraftLite</strong> in Unreal Engine 5.8 and restart Editor.</li>
-          <li><strong>Open Playground Map:</strong> Launch <code>L_JC_Playground</code> (Full) or <code>L_JCL_Playground</code> (Lite) and press Play to trigger combat hits, landings, and UI scale punches live.</li>
-          <li><strong>Trigger Feedback:</strong> In JuiceCraft Full, preview any <code>UJuiceFeedbackPreset</code> in Editor or play it on actors in Blueprint/C++. In Lite, attach <code>UJCLSpringCameraShakeComponent</code> to your Player Character and call <code>Punch()</code>.</li>
-        </ol>
-      </section>
-
-      <section id="inventory">
-        <h2>Exact Asset, Mesh, LOD &amp; Collision Inventory (UE 5.8)</h2>
-        <table>
-          <thead><tr><th scope="col">Edition</th><th scope="col">C++ Modules &amp; Classes</th><th scope="col">Demo Meshes &amp; Materials</th></tr></thead>
-          <tbody>
-            <tr><td><strong>JuiceCraft (Full)</strong></td><td>57 C++ classes across <code>JuiceCraft</code>, <code>JuiceCraftCore</code>, and <code>JuiceCraftEditor</code> (27 feedback modules, prewarmed tween pool, optional FoleyForge/CelCraft reflection bridges)</td><td>7 demo Static Meshes (<strong>3 LODs</strong> + <strong>Simple Collision verified on 7/7 meshes</strong>), 6 Master Materials, 9 Material Instances, 2 Maps (72 assets)</td></tr>
-            <tr><td><strong>JuiceCraft Lite (Free)</strong></td><td>7 C++ classes (<code>AJCLPlaygroundActor</code>, <code>UJCLSpringCameraShakeComponent</code>, <code>UJCLTweenSubsystem</code>, <code>UJCLPresetDataAsset</code>)</td><td>7 demo Static Meshes (<strong>3 LODs</strong> + <strong>Simple Collision verified on 7/7 meshes</strong>), 6 Master Materials, 9 Material Instances, 2 Maps (47 assets)</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="compatibility">
-        <h2>Compatibility &amp; Technical Specifications</h2>
-        <table>
-          <tbody>
-            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.8 (<code>EngineVersion: "5.8.0"</code>)</td></tr>
-            <tr><th scope="row">Target Platform</th><td>Win64 Desktop (<code>PlatformAllowList: ["Win64"]</code>)</td></tr>
-            <tr><th scope="row">External Dependencies</th><td>None (Optional UE Niagara/MetaSound in Full; Lite has zero plugin dependencies)</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="faq">
-        <h2>FAQ</h2>
-        <details><summary>Do the 7 demo meshes include LODs and collision?</summary><p>Yes — both JuiceCraft and JuiceCraft Lite ship all 7 demo meshes with 3 LODs and verified simple collision primitives.</p></details>
-      </section>
-    
-      <footer class="review"><p>If you have used JuiceCraft, an honest Fab review helps other Unreal Engine 5.8 creators evaluate it. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
-    </div>
-  </main>
-</body>
-</html>
+<body><main>
+  <header>TIERCEL STUDIO &nbsp; / &nbsp; UE 5.8 &nbsp; / &nbsp; Win64 &nbsp; / &nbsp; v1.2
+    <h1>JuiceCraft</h1><p>Compare a plain hit with a timed pause and camera kick. Run the same movement on two platforms to see how a spring changes the landing.</p>
+    <nav><a href="#quickstart">Install</a> · <a href="#showcase">Play</a> · <a href="#controls">Controls</a> · <a href="#guide">Integration</a></nav>
+  </header>
+  <h2 id="quickstart">Install the code plugin</h2>
+  <p>Use one installation of the plugin. For a source install, close the editor, put the JuiceCraft folder under your project’s Plugins folder and rebuild the Development Editor target for Win64. In <strong>Edit &rarr; Plugins</strong>, enable <strong>100x Game Feel, Feedback Stacks &amp; Zero-Alloc Procedural Tween/Spring Engine | JuiceCraft</strong> and <strong>Niagara</strong>, <strong>MetaSound</strong>, <strong>Editor Scripting Utilities</strong>. Restart the editor.</p>
+  <p>This product supports MetaSounds for Unreal Engine 5.0+ (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine">Unreal Engine MetaSounds documentation</a>).</p>
+  <h2 id="showcase">Playable Demo Map</h2>
+  <p>The gym pairs four dry stations with a switchable feedback lane. Try three combat presets, a spring platform, an eased door and a shake pad. The plugin includes a pooled tween subsystem and 24 editable feedback presets.</p>
+  <ol>
+    <li>In the Content Browser settings, enable Show Plugin Content. For an engine installation, enable Show Engine Content too.</li>
+    <li>Open <code>/JuiceCraft/Demo/Map_JuiceCraft_Showcase</code> from JuiceCraft Content → Demo.</li>
+    <li>Choose Play in Selected Viewport with one local player. Click the viewport and use the top number row.</li>
+  </ol>
+  <h2 id="controls">Showcase Controls</h2>
+  <ul>
+          <li><kbd>1</kbd> Toggle feedback on the right. The left lane stays dry.</li>
+          <li><kbd>2</kbd> Strike the moving target. Watch the right target pause when feedback is on.</li>
+          <li><kbd>3</kbd> Raise or lower both platforms. The right platform uses a second-order spring.</li>
+          <li><kbd>4</kbd> Open or close both doors. The right door eases past its destination and settles.</li>
+          <li><kbd>5</kbd> Advance the combat preset and trigger the camera shake pad when feedback is on.</li>
+  </ul>
+  <aside>Press 3, wait two seconds, then press 1 and 3. Compare the platform movement. Turn feedback back on before cycling presets with 5.</aside>
+  <p>Stop and press Play to reset. If the HUD is missing, check that you opened the showcase map in Play mode and that your project has a local player controller. Open <code>LS_JuiceCraft_Trailer</code> in this map to inspect the 60-second camera path.</p>
+  <h2 id="guide">Use the plugin in your project</h2>
+  <p>Choose a DA_JC asset in Presets, assign it to UJuiceFeedbackPlayer and call PlayFeedback with the target actor and hit origin. Use UJuiceTweenSubsystem for motion and cancel competing tweens before starting a new one on the same property. Test camera effects on a local player. Audio modules accept compatible MetaSound sources.</p>
+  <details><summary>Component setup and property reference</summary>
+    <ol>
+    <li>Add a Juice Feedback Player to the actor that receives a hit. Duplicate a combat preset into your project and assign the copy to <code>Preset</code>.</li>
+    <li>Open the preset and inspect its modules. Add only extra effects to <code>InlineModules</code>. The player appends these to the preset, so adding the same effect twice can double it.</li>
+    <li>On the hit event, make a <code>FJuiceFeedbackContext</code>. Set <code>TargetActor</code> to the struck actor, <code>Origin</code> to the impact point and <code>Magnitude</code> to 1 for the first test.</li>
+    <li>Call <code>PlayFeedback</code> on the player with that context. In Play mode, trigger one hit and compare the pause and camera movement with the preset cleared. Call <code>StopFeedback</code> to interrupt playback.</li>
+    <li>For multiplayer, use <code>PlayFeedbackReplicated</code> on a replicated actor owned by the calling client. Test with two nearby players. Both the preset and player distance limits apply.</li>
+    </ol>
+    <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+    <table>
+      <thead><tr><th scope="col">Property</th><th scope="col">Default before configuration</th></tr></thead>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup"><code>UJuiceFeedbackPlayer</code></th></tr>
+        <tr><td><code>Preset</code></td><td>None</td></tr>
+        <tr><td><code>InlineModules</code></td><td>Empty</td></tr>
+        <tr><td><code>MaxRelevancyDistanceCm</code></td><td>5000 cm</td></tr>
+        <tr><td><code>bSkipInstigatorOnMulticast</code></td><td>false</td></tr>
+        <tr><td><code>MinServerRpcIntervalSeconds</code></td><td>0.03 s</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup"><code>UJuiceFeedbackPreset</code></th></tr>
+        <tr><td><code>MaxRelevancyDistanceCm</code></td><td>5000 cm</td></tr>
+        <tr><td><code>Modules</code></td><td>Empty</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup"><code>UJuiceFeedbackModule</code></th></tr>
+        <tr><td><code>bEnabled</code></td><td>true</td></tr>
+        <tr><td><code>DelaySeconds</code></td><td>0 s</td></tr>
+        <tr><td><code>DurationSeconds</code></td><td>0.25 s</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup"><code>FJuiceFeedbackContext</code></th></tr>
+        <tr><td><code>Magnitude</code></td><td>1</td></tr>
+        <tr><td><code>Origin</code></td><td>Zero vector</td></tr>
+        <tr><td><code>Normal</code></td><td>Up vector</td></tr>
+      </tbody>
+    </table>
+  </details>
+  <p>The showcase uses Engine BasicShapes. The map and its controls are part of the full edition. The Lite edition has its own tween subsystem and spring camera shake component.</p>
+  <footer><a href="mailto:support@tiercel.com.au">Contact Tiercel Studio support</a></footer>
+</main></body></html>

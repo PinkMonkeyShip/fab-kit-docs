@@ -3,97 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Unreal Engine 5.8 documentation for FoleyForge and FoleyForge Lite: calibrated 16x4 surface/moisture MetaSound audio, raytraced acoustic probes, AI hearing bridge, and 13 demo meshes with LOD0 & collision.">
-  <title>FoleyForge & FoleyForge Lite — Procedural MetaSound Foley & Acoustics | Tiercel Studio documentation</title>
-  <link rel="stylesheet" href="../styles.css">
+  <title>FoleyForge | Tiercel Studio buyer guide</title>
   <style>
-    pre { background: #162e3f; color: #f4f8fa; padding: 1rem; border-radius: .35rem; overflow-x: auto; font-size: .88rem; line-height: 1.45; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
-    .callout { border-left: .25rem solid #145868; background: #e8f2f5; padding: 1rem 1.15rem; margin-block: 1rem; }
-    .callout strong { color: #162e3f; }
-    .badge { display: inline-block; background: #162e3f; color: #fff; padding: .15rem .55rem; border-radius: .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .03em; margin-right: .4rem; }
-    .badge-accent { background: #ad4e22; }
+    body { margin: auto; padding: 3rem 6vw; max-width: 52rem; font: 1.08rem/1.65 system-ui; color: #183341; background: #f8faf9 }
+    h1,h2 { line-height: 1.2; color: #0b3845 } h1 { font-size: 3rem; margin: .65rem 0 }
+    h2 { margin-top: 2rem } a { color: #006965 } li { margin: .6rem 0 } code { overflow-wrap: anywhere }
+    kbd { color: white; background: #075b5e; padding: .2em .55em; border-radius: .25rem; margin-right: .4rem }
+    ul { padding: 0; list-style: none } aside { border-left: .25rem solid #15978c; padding: 1rem; background: #e6f4ef }
+    summary { cursor: pointer; margin: 1em 0; font-weight: bold }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; overflow-wrap: anywhere }
+    th, td { padding: .45rem; border-bottom: 1px solid #b9d3d5; vertical-align: top }
+    tbody th { background: #e6f4ef }
   </style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a> &middot; Unreal Engine 5.8 Official Docs</div></header>
-  <main class="shell" id="main">
-    <header class="kit-heading">
-      <p><span class="badge">UNREAL ENGINE 5.8</span><span class="badge badge-accent">WIN64 CODE PLUGIN</span></p>
-      <h1>FoleyForge &amp; FoleyForge Lite</h1>
-      <p>Procedural MetaSound footsteps, velocity-calibrated physics foley, and raytraced room acoustics for Unreal Engine 5.8.</p>
-      <nav aria-label="On this page">
-        <a href="#overview">Overview</a>
-        <a href="#quickstart">UE 5.8 Quickstart</a>
-        <a href="#lite">FoleyForge Lite Setup (Free)</a>
-        <a href="#inventory">Exact Asset, Mesh &amp; Audio Specs</a>
-        <a href="#compatibility">Compatibility &amp; Specs</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-    </header>
-    <div class="kit-content">
-      
-      <section id="overview">
-        <h2>Overview</h2>
-        <p><strong>FoleyForge</strong> is a procedural audio, physics foley, and acoustic raytracing plugin for <strong>Unreal Engine 5.8</strong> powered by native Unreal Engine <strong>MetaSounds</strong> and <code>USoundWave</code> assets. It eliminates flat, repetitive one-shot sound cues by dynamically routing every footstep, discrete impact, and continuous scrape across a <strong>16&times;4 Surface &times; Moisture matrix</strong> (64 calibrated acoustic presets) and attenuating both playback and <code>UAISense_Hearing</code> radius through live enclosure occlusion raycasts.</p>
-      </section>
-
-      <section id="quickstart">
-        <h2>FoleyForge Full — UE 5.8 Quickstart</h2>
-        <ol>
-          <li><strong>Enable Plugins:</strong> Open <strong>Edit &rarr; Plugins</strong> in Unreal Engine 5.8, ensure <strong>FoleyForge</strong> and Epic's built-in <strong>Metasound</strong> plugin are enabled, and restart Editor.</li>
-          <li><strong>Launch Playground:</strong> Open <code>/FoleyForge/Content/Maps/L_FF_60SecondPlayground</code> (also included: acoustic test level <code>L_FF_AcousticRoom</code>) and press Play to walk across different surface tiles, drop crates, and slide props across resonant metal and stone chambers.</li>
-          <li><strong>Route Footsteps &amp; Moisture:</strong> Attach <code>UFoleyForgeSurfaceRouter</code> to characters to resolve hit Physical Materials plus dynamic wetness/snow multipliers (zero-dependency reflection bridge auto-reads StormCraft or UDS/UDW weather state when present).</li>
-          <li><strong>Add Physics Foley:</strong> Add <code>UFoleyForgePhysicsAudioComponent</code> to rigid bodies for velocity/mass-scaled impact transients and continuous tangential scrape synthesis via <code>MS_FF_Impact</code> and <code>MS_FF_ScrapeRoll</code>.</li>
-          <li><strong>Enable Room Acoustics:</strong> Place or attach <code>UFoleyForgeAcousticProbe</code> to trace enclosure volume, estimate RT60, apply direct-path wall low-pass filtering, and feed calibrated dB drop-offs to AI perception.</li>
-        </ol>
-      </section>
-
-      <aside class="lite" id="lite">
-        <h2>FoleyForge Lite — 4-Surface MetaSound Footstep Starter (Free)</h2>
-        <p><strong>Included Package Contents:</strong> <code>FoleyForgeLite</code> includes <strong>3 C++ classes</strong> (<code>UFoleyForgeLiteFootstepComponent</code>, <code>UFoleyForgeLiteSurfaceDataAsset</code>, <code>FFoleyForgeLiteModule</code>) and <strong>10 native Unreal assets</strong>: 1 MetaSound Source (<code>MS_FFL_Footstep</code>), 4 Unreal <code>USoundWave</code> assets (Concrete, Grass, MetalSolid, WoodHardwood), 4 Physical Materials (<code>PM_FFL_*</code>), and 1 DataAsset (<code>DA_FFL_Surfaces</code>). Static Meshes included: <code>0</code>.</p>
-        <ol>
-          <li>Enable <strong>FoleyForge Lite</strong> and <strong>Metasound</strong> in UE 5.8.</li>
-          <li>Assign the 4 Physical Materials (<code>PM_FFL_Concrete</code>, <code>PM_FFL_Grass</code>, <code>PM_FFL_MetalSolid</code>, <code>PM_FFL_WoodHardwood</code>) to your floor materials/actors.</li>
-          <li>Add <code>UFoleyForgeLiteFootstepComponent</code> to your Character and point its Surface DataAsset property to <code>DA_FFL_Surfaces</code>.</li>
-          <li>Call <code>TriggerFootstep()</code> from an AnimNotify or movement timer.</li>
-        </ol>
-      </aside>
-
-      <section id="inventory">
-        <h2>Exact Asset, Mesh, LOD &amp; Collision Inventory (UE 5.8)</h2>
-        <p>All audio assets in FoleyForge are packaged cleanly inside Unreal Engine as native <code>USoundWave</code> and <code>MetaSound</code> <code>.uasset</code> files (no loose external files).</p>
-        <table>
-          <thead><tr><th scope="col">Edition</th><th scope="col">C++ Files</th><th scope="col">Audio &amp; Materials</th><th scope="col">Static Meshes / LODs / Collision</th></tr></thead>
-          <tbody>
-            <tr><td><strong>FoleyForge (Full)</strong></td><td>11 C++ classes</td><td>3 MetaSounds (<code>MS_FF_Footstep</code>, <code>MS_FF_Impact</code>, <code>MS_FF_ScrapeRoll</code>), 22 <code>USoundWave</code> assets, 4 Masters + 12 Material Instances</td><td><strong>13 acoustic test-room Static Meshes</strong>, <strong>1 LOD (LOD0)</strong> per mesh (small test props &amp; modular acoustic test chamber blocks), <strong>Simple Collision verified on 13/13 meshes</strong></td></tr>
-            <tr><td><strong>FoleyForge Lite</strong></td><td>3 C++ classes</td><td>1 MetaSound (<code>MS_FFL_Footstep</code>), 4 <code>USoundWave</code> assets, 4 Physical Materials</td><td>0 Static Meshes (Pure Code + MetaSound starter)</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="compatibility">
-        <h2>Compatibility &amp; Technical Specifications</h2>
-        <table>
-          <tbody>
-            <tr><th scope="row">Supported Engine</th><td>Unreal Engine 5.8 (<code>EngineVersion: "5.8.0"</code>)</td></tr>
-            <tr><th scope="row">Required Engine Plugin</th><td><code>Metasound</code> (built into UE 5.8)</td></tr>
-            <tr><th scope="row">Target Platform</th><td>Win64 (<code>PlatformAllowList: ["Win64"]</code>)</td></tr>
-            <tr><th scope="row">Static Mesh LOD &amp; Collision Policy</th><td>All 13 test-chamber Static Meshes in Full ship with <strong>1 LOD (LOD0)</strong> and authored simple collision primitives</td></tr>
-            <tr><th scope="row">External / Third-Party Deps</th><td>None (Optional reflection bridge if StormCraft or UDS/UDW is loaded)</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="faq">
-        <h2>FAQ</h2>
-        <details><summary>Do I need external WAV files or audio middleware (Wwise/FMOD)?</summary><p>No. Everything runs natively inside Unreal Engine 5.8 using Unreal MetaSounds and imported <code>USoundWave</code> <code>.uasset</code> files.</p></details>
-        <details><summary>Can I swap in my own SoundWaves for footsteps and impacts?</summary><p>Yes — edit the Surface DataAsset entries (<code>UFoleyForgeSurfaceDataAsset</code> in Full or <code>DA_FFL_Surfaces</code> in Lite) to reference your own <code>USoundBase</code> assets while retaining all surface routing and acoustic occlusion logic.</p></details>
-      </section>
-    
-      <footer class="review"><p>If you have used FoleyForge, an honest Fab review helps other Unreal Engine 5.8 creators evaluate it. Support: <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></p></footer>
-    </div>
-  </main>
-</body>
-</html>
+<body><main>
+  <header>TIERCEL STUDIO &nbsp; / &nbsp; UE 5.8 &nbsp; / &nbsp; Win64 &nbsp; / &nbsp; v1.2
+    <h1>FoleyForge</h1><p>Hear the same step on concrete, hollow timber and metal grating. Close the acoustic barrier and compare the level reported to AI hearing.</p>
+    <nav><a href="#quickstart">Install</a> · <a href="#showcase">Play</a> · <a href="#controls">Controls</a> · <a href="#guide">Integration</a></nav>
+  </header>
+  <h2 id="quickstart">Install the code plugin</h2>
+  <p>Use one installation of the plugin. For a source install, close the editor, put the FoleyForge folder under your project’s Plugins folder and rebuild the Development Editor target for Win64. In <strong>Edit &rarr; Plugins</strong>, enable <strong>Procedural Surface Foley, Scrape Physics, Acoustic Occlusion &amp; Stealth Toolkit | FoleyForge</strong> and <strong>MetaSound</strong>, <strong>Editor Scripting Utilities</strong>. Restart the editor.</p>
+  <p>This product supports MetaSounds for Unreal Engine 5.0+ (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine">Unreal Engine MetaSounds documentation</a>).</p>
+  <h2 id="showcase">Playable Demo Map</h2>
+  <p>The courtyard routes 16 physical surfaces through a four-state moisture matrix. Drop the ball to hear how tangential and angular velocity drive the scrape and roll layers.</p>
+  <ol>
+    <li>In the Content Browser settings, enable Show Plugin Content. For an engine installation, enable Show Engine Content too.</li>
+    <li>Open <code>/FoleyForge/Demo/Map_FoleyForge_Showcase</code> from FoleyForge Content → Demo.</li>
+    <li>Choose Play in Selected Viewport with one local player. Click the viewport and use the top number row.</li>
+  </ol>
+  <h2 id="controls">Showcase Controls</h2>
+  <ul>
+          <li><kbd>1</kbd> Advance one tile and play its step. The marker follows the sound source.</li>
+          <li><kbd>2</kbd> Switch between dry and wet and replay the tile.</li>
+          <li><kbd>3</kbd> Drop the ball into the channel and start the scrape and roll test.</li>
+          <li><kbd>4</kbd> Raise or lower the baffle between the tile and the listening point.</li>
+          <li><kbd>5</kbd> Replay the current step without changing the surface.</li>
+  </ul>
+  <aside>Start on concrete. Press 2 twice, then 4 and 5. Compare the loss and AI level on the HUD. These values model hearing in the game world and do not measure speaker output.</aside>
+  <p>Stop and press Play to reset. If the HUD is missing, check that you opened the showcase map in Play mode and that your project has a local player controller. Open <code>LS_FoleyForge_Trailer</code> in this map to inspect the 60-second camera path.</p>
+  <h2 id="guide">Use the plugin in your project</h2>
+  <p>Open DA_FF_SurfaceMatrix in Presets to inspect the 64 rows. Assign your physical materials to the mappings. Add UFoleyForgeSurfaceRouter to your actor and assign the matrix. Connect the probe, primitive and audio component to UFoleyForgePhysicsAudioComponent. Use MS_FF_ScrapeRoll for continuous motion. The plugin includes 22 native sound waves, MS_FF_Footstep, MS_FF_Impact and MS_FF_ScrapeRoll.</p>
+  <details><summary>Component setup and property reference</summary>
+    <ol>
+    <li>Duplicate <code>DA_FF_SurfaceMatrix</code> in your project. In Mappings, pair each floor’s physical material with a surface ID. Apply the same physical material to the floor collision.</li>
+    <li>Add a Foley Forge Surface Router to a physics actor and set <code>Matrix</code> to your copy. Attach a Foley Forge Acoustic Probe near the contact point.</li>
+    <li>Add an Audio Component with <code>MS_FF_ScrapeRoll</code> for continuous motion. Enable Simulate Physics and Simulation Generates Hit Events on the moving mesh.</li>
+    <li>Add a Foley Forge Physics Audio Component. Before play, assign the mesh to <code>Target</code> and connect <code>Audio</code>, <code>Router</code> and <code>Probe</code> to their components.</li>
+    <li>Roll the actor across two mapped floors in Play mode. Check that hits update the surface and that rolling decays when the mesh stops. If the surface stays concrete, inspect the hit’s physical material and its mapping.</li>
+    </ol>
+    <h3>Exposed C++ UPROPERTY Settings Reference</h3>
+    <table>
+      <thead><tr><th scope="col">Property</th><th scope="col">Default before configuration</th></tr></thead>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup"><code>UFoleyForgeSurfaceRouter</code></th></tr>
+        <tr><td><code>Matrix</code></td><td>None</td></tr>
+        <tr><td><code>bPollWeather</code></td><td>true</td></tr>
+        <tr><td><code>WeatherPollIntervalSec</code></td><td>0.25 s</td></tr>
+        <tr><td><code>BlendSpeed</code></td><td>2</td></tr>
+        <tr><td><code>MoistureState</code></td><td>Dry</td></tr>
+        <tr><td><code>MoistureBlend</code></td><td>0</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup"><code>UFoleyForgePhysicsAudioComponent</code></th></tr>
+        <tr><td><code>Target, Audio, Router, Probe</code></td><td>None</td></tr>
+        <tr><td><code>MinImpactIntervalSec</code></td><td>0.05 s</td></tr>
+        <tr><td><code>RollRadiusCm</code></td><td>25 cm</td></tr>
+        <tr><td><code>MaxHearingRangeCm</code></td><td>3000 cm</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="2" scope="rowgroup"><code>UFoleyForgeAcousticProbe</code></th></tr>
+        <tr><td><code>MaxRaysPerFrame</code></td><td>8</td></tr>
+        <tr><td><code>TotalProbeRays</code></td><td>48</td></tr>
+        <tr><td><code>MaxDistanceCm</code></td><td>2000 cm</td></tr>
+        <tr><td><code>bDrawDebugAcousticRays</code></td><td>false</td></tr>
+      </tbody>
+    </table>
+  </details>
+  <p>The showcase uses Engine BasicShapes. The map and its controls are part of the full edition. The Lite edition uses a separate four-surface starter component.</p>
+  <footer><a href="mailto:support@tiercel.com.au">Contact Tiercel Studio support</a></footer>
+</main></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SubwayForge | Arco station field guide</title>
+<style>
+body{margin:0;background:#122325;color:#e6e5dc;font:17px/1.6 system-ui}main{max-width:820px;margin:auto;padding:4vw}
+header{border-top:11px solid #edab35;padding:1.2rem 0}h1{font-size:clamp(2rem,7vw,5rem);line-height:1;margin:.35em 0}h2,code,a,b{color:#ffd58c}h2{margin-top:2rem;border-top:1px solid #456367;padding-top:1rem}small{letter-spacing:.15em}code{overflow-wrap:anywhere}li{margin:.7rem 0}footer{margin:3rem 0;color:#adc4bc}
+</style>
+<main><header><small>ARCO &nbsp; / &nbsp; LINE 7 &nbsp; · &nbsp; TIERCEL STUDIO</small><h1>SubwayForge</h1>
+<p>108 pieces for a derelict metro station. Start at the train’s central door, cross the yellow strip and walk through the open half of the glazed workshop entrance. Follow the rails toward the street to reach the ticket booth.</p></header>
+<h2>Build a platform</h2>
+<p>Use metres. Place a 4 m ballast section at −0.22 m with the track along X. Centre ties at ground level. Set rail centres at ±0.76 m and their bases at 0.14 m. The bogie wheel contact plane is 0.30 m. Fit the floor at 1.02 m and the car body at 1.20 m.</p>
+<p>Place platform centres 3.5 m from the track at ground level. Repeat every 4 m. Use 2 m door and window bays, 4 m wall sections and a 4.4 m vault spring line. The breach replaces one vault section. Wall fixtures and suspended props need surface alignment. Leave an open path at the sliding doors.</p>
+<h2>Choose a format</h2><ol>
+<li><b>Unreal Engine 5.8</b> Enable Procedural Content Generation Framework (PCG) in the receiving project and restart. Migrate the SubwayForge folder, preserving <code>/Game/SubwayForge/</code>. Open <code>Maps/Map_SubwayForge_Showcase</code> or <code>Maps/Map_SubwayForge_Overview</code>. Use DX12, Lumen and mesh distance fields. Open <code>Cinematics/LS_Walkthrough</code> with the showcase loaded. Select an Overgrowth volume and regenerate after editing <code>PCG_SubwayOvergrowth</code>. Keep volume origins at floor height.</li>
+<li><b>Unity 6</b> Import the custom package into a URP project. Open <code>Assets/SubwayForge/Showcase.unity</code>. In Built-in projects use the SubwayForge command under Tools to apply Standard materials in the open scene. Both material folders are supplied. The prefabs use the high-detail meshes and static mesh colliders.</li>
+<li><b>Blender 5.2</b> Extract the folder, register it in Preferences under File Paths / Asset Libraries and open the Asset Browser. The separate demo file includes a camera and lighting. Packed images also have external copies.</li>
+<li><b>FBX</b> Import LOD0 first and assign the matching LOD1 and LOD2 files as distance variants. Preserve metre scale, normals, full-precision UVs and texture repeat. Use concave static collision for the open car and doorways.</li>
+<li><b>GLB</b> Use an individual model or the assembled <code>SM_SubwayForge_DemoScene.glb</code>. Embedded maps are 1024 px. The optional Godot 4 project includes the demo and a 2 m snap helper.</li></ol>
+<h2>Surface maps</h2>
+<p>Use BaseColor as sRGB. Treat normal and ORM images as linear data. ORM packs ambient occlusion in red, roughness in green and metallic in blue. Select Normal_DX in Unreal and Normal_GL in Blender. Unity mask textures use red metallic, green occlusion and alpha smoothness. UV0 repeats at 2 m and UV1 is a packed lightmap.</p>
+<p>The <code>license_manifest.json</code> lists the CC0-1.0 source textures, original URLs, hashes and colour grades. The texture source licence applies to the source images. The models and assembled scenes are supplied under the purchased Fab licence.</p>
+<footer>Tiercel Studio · <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a></footer></main></html>

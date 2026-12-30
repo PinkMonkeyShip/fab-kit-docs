@@ -3,55 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Modular GAS action combat, lock-on targeter, substep socket hitboxes, parry/riposte windows and server-authoritative hit confirmation.">
-  <title>Modular GAS Action Combat, Lock-On &amp; Replicated Hitbox Framework | VanguardCombat | Tiercel Studio documentation</title>
-  <link rel="stylesheet" href="../styles.css">
+  <title>VanguardCombat | Tiercel Studio buyer guide</title>
+  <style>
+    body { margin: auto; padding: 3rem 6vw; max-width: 52rem; font: 1.08rem/1.65 system-ui; color: #183341; background: #f8faf9 }
+    table { width:100%; table-layout:fixed } td { border-bottom:1px solid #b9d3d5; padding:.45rem }
+    summary { cursor:pointer; margin:1em 0; font-weight:bold }
+    h1,h2 { line-height: 1.2; color: #0b3845 } h1 { font-size: 3rem; margin: .65rem 0 }
+    h2 { margin-top: 2rem } a { color: #006965 } li { margin: .6rem 0 } code { overflow-wrap: anywhere }
+    kbd { color: white; background: #075b5e; padding: .2em .55em; border-radius: .25rem; margin-right: .4rem }
+    ul { padding: 0; list-style: none } aside { border-left: .25rem solid #15978c; padding: 1rem; background: #e6f4ef }
+  </style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="shell"><a href="../index.html">Tiercel Studio documentation</a></div></header>
-  <main class="shell" id="main">
-    <header class="kit-heading">
-      <h1>VanguardCombat</h1>
-      <p>Modular GAS Action Combat, Lock-On &amp; Replicated Hitbox Framework | VanguardCombat</p>
-      <nav aria-label="On this page">
-        <a href="#quickstart">Quickstart</a>
-        <a href="#guide">Step-by-step guide</a>
-        <a href="#contents">Contents and pricing</a>
-        <a href="#details">Technical details</a>
-        <a href="#compatibility">Compatibility</a>
-        <a href="#lite">Free Lite</a>
-        <a href="#changelog">Changelog</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-    </header>
-    <div class="kit-content">
-      <section id="quickstart">
-        <h2>Quickstart</h2>
-        <ol>
-          <li>Install VanguardCombat for a compatible Unreal Engine version.</li>
-          <li>Enable VanguardCombat, GameplayAbilities in <strong>Edit → Plugins</strong> and restart the editor when prompted.</li>
-          <li>Attach UVCCombatStateComponent, UVCHitboxTraceComponent and UVCLockOnTargetComponent to your character, enable GameplayAbilities and assign a combo DataAsset.</li>
-        </ol>
-        <template id="mesh-preview-slot">
-          <figure class="preview">
-            <model-viewer camera-controls touch-action="pan-y" alt="VanguardCombat 3D asset preview"></model-viewer>
-            <figcaption>VanguardCombat 3D preview</figcaption>
-          </figure>
-        </template>
-      </section>
-      <section id="guide">
-        <h2>Step-by-step setup &amp; usage guide</h2>
-        <p><strong>Exact Edit &rarr; Plugins display names:</strong> Look for Unreal Engine built-in plugin names in parentheses when enabling modules: <code>GeometryScripting</code> = <strong>Geometry Script</strong> (Beta), <code>GeometryProcessing</code> = <strong>Geometry Processing</strong>, <code>PCG</code> = <strong>Procedural Content Generation Framework (PCG)</strong> (core plugin only; external/interop sub-plugins not required), <code>CommonUI</code> = <strong>Common UI</strong>, <code>GameplayAbilities</code> = <strong>Gameplay Abilities</strong>, <code>EditorScriptingUtilities</code> = <strong>Editor Scripting Utilities</strong>, <code>OnlineSubsystem</code> = <strong>Online Subsystem</strong>.</p>
-        <h3>Install an edition</h3>
-        <p>Copy the edition's plugin directory (<code>VanguardCombat</code> or <code>VanguardCombatLite</code>) into your project's <code>Plugins/</code> folder, enable it in Unreal Editor, and rebuild when prompted. The C++20 source targets Unreal Engine 5.6–5.8 on Win64, with canonical descriptors set to <code>5.8.0</code>.</p>
-        <h3>VanguardCombat (Paid)</h3>
-        <h4>Required engine plugins</h4>
-        <p>Paid <code>VanguardCombat</code> depends on the built-in Unreal Engine plugin declared in <code>VanguardCombat.uplugin</code> (the <code>GameplayTags</code> and <code>GameplayTasks</code> engine modules ship with the engine and are linked through <code>VanguardCombat.Build.cs</code>):</p>
-        <ul>
-        <li><code>GameplayAbilities</code></li>
-        </ul>
-        <p>Ensure it is enabled in your project and that your character or player state owns an initialized <code>UAbilitySystemComponent</code> with <code>UVCAttributeSet_Combat</code> registered.</p>
+<body><main>
+  <header>TIERCEL STUDIO &nbsp; / &nbsp; UE 5.8 &nbsp; / &nbsp; Win64 &nbsp; / &nbsp; v1.2
+    <h1>VanguardCombat</h1><p>Break a training dummy’s poise, watch the riposte window open and land a follow-up before it closes.</p>
+    <nav><a href="#quickstart">Install</a> · <a href="#showcase">Play</a> · <a href="#controls">Controls</a> · <a href="#guide">Integration</a></nav>
+  </header>
+  <h2 id="quickstart">Install the code plugin</h2>
+  <p>Use one installation of the plugin. For a source install, close the editor, put the VanguardCombat folder under your project’s Plugins folder and rebuild the Development Editor target for Win64. In <strong>Edit &rarr; Plugins</strong>, enable <strong>VanguardCombat | Modular GAS Action Combat</strong> and <strong>Gameplay Abilities</strong>. Restart the editor.</p>
+  <h2 id="showcase">Playable Demo Map</h2>
+  <p>The arena has three independent Gameplay Ability System targets. Test lock-on selection, substep hitbox sweeps, timed parries and confirmed damage. The HUD tracks health, poise and defensive state.</p>
+  <ol>
+    <li>In the Content Browser settings, enable Show Plugin Content. For an engine installation, enable Show Engine Content too.</li>
+    <li>Open <code>/VanguardCombat/Demo/Map_VanguardCombat_Showcase</code> from VanguardCombat Content → Demo.</li>
+    <li>Choose Play in Selected Viewport with one local player. Click the viewport and use the top number row.</li>
+  </ol>
+  <h2 id="controls">Showcase Controls</h2>
+  <ul>
+          <li><kbd>1</kbd> Lock onto the next dummy. Follow the marker above its head.</li>
+          <li><kbd>2</kbd> Strike the selected dummy. A successful strike reduces health and poise.</li>
+          <li><kbd>3</kbd> Open the dummy’s two-second parry window. Strike during it to see a deflection.</li>
+          <li><kbd>4</kbd> Execute a riposte while the target is vulnerable.</li>
+          <li><kbd>5</kbd> Toggle between one sweep step and adaptive substeps. Strike again to see the trace.</li>
+  </ul>
+  <aside>Press 2 twice, then press 4 within three seconds of the second hit. Switch targets with 1. Compare the remaining health on each dummy. A defeated dummy resets on its next normal strike.</aside>
+  <p>Stop and press Play to reset. If the HUD is missing, check that you opened the showcase map in Play mode and that your project has a local player controller. Open <code>LS_VanguardCombat_Trailer</code> in this map to inspect the 60-second camera path.</p>
+  <h2 id="guide">Use the plugin in your project</h2>
+  <p>Register UVCAttributeSet_Combat with your ability system component, then bind UVCCombatStateComponent to the set. Add UVCHitboxTraceComponent and set the weapon socket names. Pair BeginHitWindow with EndHitWindow. Supply candidate actors to UVCLockOnTargetComponent. Your project supplies character assets, input bindings and animation montages.</p>
+  <p>The showcase uses Engine BasicShapes. The map and its controls are part of the full edition. The Lite edition provides standalone target selection and hitbox tracing.</p>
+  <details><summary>Component setup and property reference</summary>
         <h4>Attach components and configure movesets</h4>
         <ol>
         <li>Add <code>UVCCombatStateComponent</code>, <code>UVCHitboxTraceComponent</code>, and <code>UVCLockOnTargetComponent</code> to your combatant Actor or Character.</li>
@@ -60,24 +50,6 @@
         <li>For defensive mechanics, call <code>OpenDefensiveWindow</code> with <code>EVCDefensiveWindow::DodgeIFrame</code>, <code>GuardActive</code>, or <code>ParryWindow</code>. Incoming hits checked through <code>SubmitHitConfirm</code> / <code>ValidateAndConfirmHit</code> evaluate lag-rewound target pose history against <code>MaxLagRewindSeconds</code> and <code>LagRewindToleranceCm</code>, handle i-frames/parry/guard-break, and replicate <code>FVCReplicatedHitEvent</code> entries via <code>FVCReplicatedHitArray</code> (<code>FFastArraySerializer</code>).</li>
         <li>Use <code>SpawnBallisticProjectile</code> / <code>StepProjectiles</code> for swept projectile ballistics and <code>RequestAggroToken</code> / <code>ReleaseAggroToken</code> for priority-capped AI engagement slots.</li>
         </ol>
-        <h4>Slate Hitbox Visualizer &amp; Automation Tests</h4>
-        <p>Open <strong>Vanguard Combat Hitbox Visualizer</strong> (<code>VanguardCombatHitboxVisualizer</code> Nomad tab) from the Editor tab manager to inspect live <code>UVCHitboxTraceComponent</code> buffered substeps, hit detection counts, and lag-rewind tolerances.</p>
-        <p>Run the five native automation tests in Session Frontend or headless automation under the <code>Tiercel.VanguardCombat</code> group:</p>
-        <ul>
-        <li><code>Tiercel.VanguardCombat.SubstepHitboxAndDeduplication</code></li>
-        <li><code>Tiercel.VanguardCombat.ReplicatedHitConfirmAndLagRewind</code></li>
-        <li><code>Tiercel.VanguardCombat.ParryRiposteIFramesAndPoise</code></li>
-        <li><code>Tiercel.VanguardCombat.LockOnSwitchingProjectilesAndAggroTokens</code></li>
-        <li><code>Tiercel.VanguardCombat.GASMeleeComboAndAttributes</code></li>
-        </ul>
-        <h3>VanguardCombatLite (Free)</h3>
-        <p><code>VanguardCombatLite</code> has <strong>zero enabled plugin dependencies</strong> (no <code>GameplayAbilities</code>, <code>GameplayTags</code>, or <code>GameplayTasks</code> required) and targets solo/local workflows:</p>
-        <ol>
-        <li>Attach <code>UVCLockOnLiteComponent</code> and <code>UVCHitboxLiteComponent</code> to your Character or Pawn.</li>
-        <li>Create or reference a <code>UVCComboLiteDataAsset</code> (populated by default with three sample <code>SKM_Manny</code> steps) and read step parameters via <code>UVanguardCombatLiteLibrary::GetMannyComboStep</code>.</li>
-        <li>Call <code>AcquireBestTarget</code> / <code>ClearTarget</code> on <code>UVCLockOnLiteComponent</code>, and drive swings with <code>BeginLiteSweep</code>, <code>StepLiteSweep</code> (or <code>StepLiteSweepExplicit</code>), and <code>EndLiteSweep</code>, binding Blueprint responses to <code>OnLiteHitDetected</code>.</li>
-        </ol>
-        <p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/16_vanguardcombat.html">Documentation</a> · <a href="mailto:support@tiercel.com.au">Support</a></p>
         <h3>Exposed C++ UPROPERTY Settings Reference</h3>
         <table><thead><tr><th scope="col">Class / Struct</th><th scope="col">Declaration &amp; Default</th></tr></thead>
         <tbody>
@@ -122,67 +94,6 @@
           <tr><td><code>UVCLockOnTargetComponent</code></td><td><code>float MaxLockOnRange = 2200.0f</code></td></tr>
           <tr><td><code>UVCLockOnTargetComponent</code></td><td><code>float SearchConeHalfAngleDegrees = 55.0f</code></td></tr>
         </tbody></table>
-      </section>
-      <section id="contents">
-        <h2>Contents and pricing</h2>
-        <ul>
-          <li>Decoupled GAS C++ ActorComponents drop onto any Character or Pawn without forcing class hierarchy rewrites</li>
-          <li>Substep socket capsule hitbox tracing with FastArray server-authoritative hit confirmation and lag rewind</li>
-          <li>Parry, riposte, dodge i-frame, poise break and multi-target lock-on switching windows driven by GameplayTags</li>
-          <li>Editor hitbox-sweep visualizer NomadTab and automated combat replication verification suite</li>
-        </ul>
-        <table>
-          <thead><tr><th scope="col">Edition</th><th scope="col">Personal (USD)</th><th scope="col">Professional (USD)</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">VanguardCombat</th><td>$89.99</td><td>$249.99</td></tr>
-            <tr><th scope="row">VanguardCombatLite</th><td colspan="2">Free</td></tr>
-          </tbody>
-        </table>
-      </section>
-      <section id="details">
-        <h2>Technical details</h2>
-        <table>
-          <tbody>
-            <tr><th scope="row">Fab category</th><td>Gameplay Features</td></tr>
-            <tr><th scope="row">Plugin prefix</th><td><code>VanguardCombat</code></td></tr>
-            <tr><th scope="row">Asset prefix</th><td><code>VC</code></td></tr>
-            <tr><th scope="row">Engine plugin dependencies</th><td>GameplayAbilities</td></tr>
-            <tr><th scope="row">Multiplayer replication</th><td>Yes</td></tr>
-          </tbody>
-        </table>
-      </section>
-      <section id="compatibility">
-        <h2>Capsule and compatibility</h2>
-        <p>Design targets from the kit registry.</p>
-        <table>
-          <thead><tr><th scope="col">Target</th><th scope="col">Specification</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Unreal Engine 5.6</th><td>Target</td></tr>
-            <tr><th scope="row">Unreal Engine 5.7</th><td>Target</td></tr>
-            <tr><th scope="row">Unreal Engine 5.8</th><td>Target</td></tr>
-            <tr><th scope="row">Capsule radius</th><td>42.0 cm</td></tr>
-            <tr><th scope="row">Capsule half-height</th><td>96.0 cm</td></tr>
-            <tr><th scope="row">Maximum step height</th><td>45.0 cm</td></tr>
-            <tr><th scope="row">Walkable floor angle</th><td>44.77°</td></tr>
-          </tbody>
-        </table>
-      </section>
-      <aside class="lite" id="lite">
-        <h2>Free Lite edition</h2>
-        <p><strong>VanguardCombat Lite: Solo Lock-On Targeter &amp; Substep Hitbox Component</strong></p>
-        <p>Attach UVCLockOnLiteComponent and UVCHitboxLiteComponent to a single-player pawn and trigger a basic combo DataAsset.</p>
-      </aside>
-      <section id="changelog">
-        <h2>Changelog</h2>
-        <p>Release notes will appear here when a version is published.</p>
-      </section>
-      <section id="faq">
-        <h2>FAQ</h2>
-        <details><summary>Can several Tiercel Studio kits share one project?</summary><p>Each kit uses its own plugin and asset prefixes. Use the edition of each kit that matches the host project's engine version.</p></details>
-        <details><summary>Which engine plugin is required?</summary><p>Enable GameplayAbilities for VanguardCombat (Paid). GameplayTags and GameplayTasks are built-in Engine modules. VanguardCombatLite has zero engine plugin dependencies.</p></details>
-      </section>
-      <footer class="review"><p>If you have used VanguardCombat, an honest Fab review can help other creators decide whether it fits their project.</p></footer>
-    </div>
-  </main>
-</body>
-</html>
+  </details>
+  <footer><a href="mailto:support@tiercel.com.au">Contact Tiercel Studio support</a></footer>
+</main></body></html>

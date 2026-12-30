@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VFXForge | Field guide</title>
+<style>
+body{background:#0b111b;color:#e9f1fc;font:16px/1.6 system-ui;margin:auto;padding:4vw;max-width:1150px}
+h1{font-size:clamp(38px,7vw,88px);letter-spacing:-.055em;margin:0}
+h2{font-size:30px;margin-top:52px;border-top:1px solid #38506b;padding-top:18px}
+p,li{max-width:78ch}strong,a,small{color:#82f5d9}a{margin-right:1.5em}div{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:.66em;text-align:left;border-bottom:1px solid #293b52}
+th{color:#a0b9da}td:first-child{white-space:nowrap;color:#82f5d9}tr:hover{background:#142638}
+@media print{body,td:first-child,strong,th,small,a{background:white;color:black}div{overflow:visible}table{font-size:9px}tr{break-inside:avoid}}
+</style>
+<small>FIELD GUIDE &nbsp; / &nbsp; 108 EFFECTS &nbsp; / &nbsp; 06 COLLECTIONS</small><h1>VFXForge</h1>
+<p>Start with Quick Draw for a melee strike, Hearth Fire for a persistent source or Objective Ping for a world-space marker. The final two digits in each asset name match the tables below.</p>
+<nav><a href="#Combat">Combat</a><a href="#Elemental">Elemental</a><a href="#Arcane">Arcane</a><a href="#Env">Environment</a><a href="#SciFi">SciFi</a><a href="#UI">GameplayUI</a></nav><h2>Unreal Engine 5.8</h2>
+<ol><li>Enable the built-in Niagara plugin and restart the editor. This content pack needs no project code.</li>
+<li>Open VFXForge/Maps/Map_VFXForge_Showcase. Use Play to explore or open LS_VFXForge_Trailer in Sequencer. Showcase floor &amp; lighting for display only.</li>
+<li>Migrate your selection from VFXForge/Systems to your project's Content folder with dependencies. Use Spawn System at Location for a burst or Spawn System Attached on a weapon socket. The showcase repeats effects. For a single strike set Emitter State to Self and Loop Behavior to Once in your copy.</li>
+<li>Duplicate the corresponding MI_VFXF instance before changing the look. Assign it on the sprite or mesh renderer. To change timing, edit Spawn Rate or Spawn Burst Instantaneous and particle lifetime together.</li></ol>
+<h2>Unity 6</h2><ol><li>Import the complete unitypackage into a Built-in or URP project with Particle System enabled. Keep the VFXForge folder together. The same unlit particle shader serves both pipelines.</li>
+<li>Drag a prefab from Assets/VFXForge/Prefabs into a scene and enter Play. VFXForgeSpawner configures a standard Particle System at runtime. Leave Play On Enable checked for pooling or call Play() from your own component.</li>
+<li>Zero rate uses Burst. Enable Repeat for repeated bursts. Disable the object to clear live particles. The host controls object lifetime. To check references after import, select Tools → VFXForge → Validate imported effects.</li></ol>
+<h2>Look and timing</h2><div><table><tr><th>Control</th><th>Starting range</th><th>Use</th></tr>
+<tr><td>Tint / Radiance</td><td>0–5 linear</td><td>Lower the brightest channel before adding bloom. Smoke uses alpha blending.</td></tr>
+<tr><td>PanU, PanV / Scroll</td><td>−0.5 to 0.5</td><td>Noise repeats per second. Reverse one axis for opposing flow.</td></tr>
+<tr><td>Dissolve</td><td>0–1</td><td>Increase the threshold to erode the surface.</td></tr>
+<tr><td>FresnelPower</td><td>1–6</td><td>Higher powers narrow the rim on Unreal shield surfaces.</td></tr>
+<tr><td>Tiles</td><td>8 or 1</td><td>8 for sheets, 1 for static masks. Sheets use 64 row-major frames, top left first, across one lifetime.</td></tr>
+<tr><td>Scale / Speed</td><td>m / m per second</td><td>Unreal sprite size and velocity use centimetres. Mesh scale is a multiplier.</td></tr>
+<tr><td>Rate / Burst</td><td>per second / per event</td><td>For an approximate steady count multiply rate by lifetime. Reduce overdraw by shrinking large overlapping particles.</td></tr></table></div>
+<p>Textures use linear sampling. The twelve 2048 square sheets have 256 square cells with clear borders. The twelve tiling fields and eight masks are 1024 square. Sample mask alpha. Decode each 512 × 64 RGBM ramp as RGB multiplied by alpha and 8. Disable sRGB and sample at V = 0.5. For mesh flow, U follows length or angle and V spans width or height.</p>
+<p>Unreal master materials in table order by index, starting at 1. The Unity shader uses the corresponding surface mode and shares the source textures. The two engines have different lighting and particle simulation.</p><ol><li>M_VFXF_AdditiveFlipbook</li><li>M_VFXF_AlphaSmoke</li><li>M_VFXF_SlashDissolve</li><li>M_VFXF_FresnelShield</li><li>M_VFXF_RefractionWave</li><li>M_VFXF_BeamScroll</li><li>M_VFXF_PortalVortex</li><li>M_VFXF_RuneDecal</li><li>M_VFXF_SparkEmissive</li><li>M_VFXF_RibbonTrail</li><li>M_VFXF_HologramScan</li><li>M_VFXF_CausticSplash</li></ol><h2 id="Combat">Combat</h2><div><table><thead><tr><th>Asset</th><th>Effect</th><th>Master</th><th>Source</th><th>Seconds</th><th>Emission</th><th>Scale</th><th>Speed</th></tr></thead><tbody><tr><td>NS_VFXF_Combat_01</td><td>Quick Draw</td><td>3</td><td>Slash90</td><td>0.27</td><td>1 burst</td><td>1.0</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_02</td><td>Crescent Cut</td><td>3</td><td>Slash180</td><td>0.38</td><td>1 burst</td><td>1.15</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_03</td><td>Execution Sweep</td><td>3</td><td>Slash270</td><td>0.56</td><td>1 burst</td><td>1.4</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_04</td><td>Crossguard Parry</td><td>9</td><td>Impact</td><td>0.42</td><td>3 burst</td><td>1.1</td><td>0.45</td></tr>
+<tr><td>NS_VFXF_Combat_05</td><td>Anvil Slam</td><td>5</td><td>Shockwave</td><td>0.74</td><td>1 burst</td><td>1.65</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_06</td><td>Clean Hit</td><td>9</td><td>Star</td><td>0.21</td><td>2 burst</td><td>0.65</td><td>0.18</td></tr>
+<tr><td>NS_VFXF_Combat_07</td><td>Ghost Dash</td><td>10</td><td>Ribbon</td><td>0.45</td><td>9/s</td><td>0.82</td><td>1.5</td></tr>
+<tr><td>NS_VFXF_Combat_08</td><td>Riposte</td><td>1</td><td>Explosion</td><td>0.48</td><td>1 burst</td><td>1.45</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_09</td><td>Focus Windup</td><td>8</td><td>Rune</td><td>1.1</td><td>1/s</td><td>0.94</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_10</td><td>Guard Break</td><td>9</td><td>Spikes</td><td>0.3</td><td>1 burst</td><td>1.03</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_11</td><td>Heavy Contact</td><td>1</td><td>Impact</td><td>0.66</td><td>2 burst</td><td>1.75</td><td>0.34</td></tr>
+<tr><td>NS_VFXF_Combat_12</td><td>Piercing Lunge</td><td>6</td><td>Taper</td><td>0.35</td><td>1 burst</td><td>0.77</td><td>2.5</td></tr>
+<tr><td>NS_VFXF_Combat_13</td><td>Ground Fracture</td><td>3</td><td>Petals</td><td>0.86</td><td>1 burst</td><td>1.25</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_14</td><td>Battle Roar</td><td>5</td><td>Pulse</td><td>0.68</td><td>2 burst</td><td>2.3</td><td>0.15</td></tr>
+<tr><td>NS_VFXF_Combat_15</td><td>Blade Dance</td><td>10</td><td>DoubleHelix</td><td>0.87</td><td>1 burst</td><td>0.87</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Combat_16</td><td>Stagger Stars</td><td>9</td><td>Star</td><td>0.6</td><td>9 burst</td><td>0.18</td><td>1.12</td></tr>
+<tr><td>NS_VFXF_Combat_17</td><td>Knockback Dust</td><td>2</td><td>SmokePlume</td><td>1.2</td><td>6 burst</td><td>0.88</td><td>0.84</td></tr>
+<tr><td>NS_VFXF_Combat_18</td><td>Final Counter</td><td>1</td><td>Pulse</td><td>0.52</td><td>1 burst</td><td>2.5</td><td>0.0</td></tr>
+</tbody></table></div><h2 id="Elemental">Elemental</h2><div><table><thead><tr><th>Asset</th><th>Effect</th><th>Master</th><th>Source</th><th>Seconds</th><th>Emission</th><th>Scale</th><th>Speed</th></tr></thead><tbody><tr><td>NS_VFXF_Elemental_01</td><td>Cinder Orb</td><td>1</td><td>Fireball</td><td>0.96</td><td>4/s</td><td>0.86</td><td>2.4</td></tr>
+<tr><td>NS_VFXF_Elemental_02</td><td>Dragon Breath</td><td>1</td><td>Fireball</td><td>0.64</td><td>18/s</td><td>0.77</td><td>3.6</td></tr>
+<tr><td>NS_VFXF_Elemental_03</td><td>Hoarfrost Nova</td><td>5</td><td>Pulse</td><td>0.83</td><td>1 burst</td><td>2.7</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Elemental_04</td><td>Glacier Teeth</td><td>4</td><td>Crystals</td><td>1.35</td><td>1 burst</td><td>1.15</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Elemental_05</td><td>Icicle Break</td><td>1</td><td>IceShatter</td><td>0.81</td><td>2 burst</td><td>1.9</td><td>0.38</td></tr>
+<tr><td>NS_VFXF_Elemental_06</td><td>Chain Lightning</td><td>1</td><td>Lightning</td><td>0.34</td><td>2 burst</td><td>2.42</td><td>0.16</td></tr>
+<tr><td>NS_VFXF_Elemental_07</td><td>Storm Lance</td><td>6</td><td>Beam</td><td>0.43</td><td>1 burst</td><td>1.45</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Elemental_08</td><td>Corrosive Pool</td><td>12</td><td>Foam</td><td>1.68</td><td>2/s</td><td>1.5</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Elemental_09</td><td>Venom Cloud</td><td>2</td><td>Poison</td><td>2.74</td><td>3/s</td><td>1.72</td><td>0.32</td></tr>
+<tr><td>NS_VFXF_Elemental_10</td><td>Gale Coil</td><td>10</td><td>Tornado</td><td>1.43</td><td>1/s</td><td>1.07</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Elemental_11</td><td>Tidal Crown</td><td>12</td><td>Splash</td><td>1.15</td><td>2 burst</td><td>1.99</td><td>0.08</td></tr>
+<tr><td>NS_VFXF_Elemental_12</td><td>Lava Vent</td><td>1</td><td>Embers</td><td>1.42</td><td>4/s</td><td>1.31</td><td>0.62</td></tr>
+<tr><td>NS_VFXF_Elemental_13</td><td>Thunderclap</td><td>9</td><td>Impact</td><td>0.37</td><td>2 burst</td><td>2.14</td><td>0.32</td></tr>
+<tr><td>NS_VFXF_Elemental_14</td><td>Solar Flare</td><td>9</td><td>Star</td><td>0.67</td><td>1 burst</td><td>2.3</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Elemental_15</td><td>Permafrost</td><td>4</td><td>Hemisphere</td><td>2.12</td><td>1 burst</td><td>0.95</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Elemental_16</td><td>Fire Cyclone</td><td>7</td><td>Funnel</td><td>1.55</td><td>1/s</td><td>1.26</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Elemental_17</td><td>Dust Devil</td><td>2</td><td>SmokePlume</td><td>1.78</td><td>5/s</td><td>0.96</td><td>0.94</td></tr>
+<tr><td>NS_VFXF_Elemental_18</td><td>Zephyr Blades</td><td>3</td><td>Spiral</td><td>0.82</td><td>2 burst</td><td>0.68</td><td>0.61</td></tr>
+</tbody></table></div><h2 id="Arcane">Arcane</h2><div><table><thead><tr><th>Asset</th><th>Effect</th><th>Master</th><th>Source</th><th>Seconds</th><th>Emission</th><th>Scale</th><th>Speed</th></tr></thead><tbody><tr><td>NS_VFXF_Arcane_01</td><td>Invocation Seal</td><td>8</td><td>Rune</td><td>3.0</td><td>1/s</td><td>1.92</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_02</td><td>Celestial Gate</td><td>7</td><td>Portal</td><td>2.7</td><td>1/s</td><td>2.18</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_03</td><td>Aegis Lattice</td><td>4</td><td>Sphere</td><td>2.0</td><td>1/s</td><td>1.04</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_04</td><td>Sanctum Dome</td><td>4</td><td>Hemisphere</td><td>3.0</td><td>1/s</td><td>1.35</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_05</td><td>Blink Arrival</td><td>1</td><td>Pulse</td><td>0.48</td><td>1 burst</td><td>2.37</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_06</td><td>Seeker Bolt</td><td>1</td><td>Fireball</td><td>0.73</td><td>6/s</td><td>0.54</td><td>2.45</td></tr>
+<tr><td>NS_VFXF_Arcane_07</td><td>Floating Sigils</td><td>8</td><td>Rune</td><td>2.58</td><td>3/s</td><td>0.44</td><td>0.65</td></tr>
+<tr><td>NS_VFXF_Arcane_08</td><td>Chronostasis</td><td>5</td><td>Icosphere</td><td>2.6</td><td>1 burst</td><td>1.38</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_09</td><td>Void Threshold</td><td>7</td><td>Portal</td><td>2.95</td><td>1/s</td><td>1.23</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_10</td><td>Mana Spring</td><td>10</td><td>DoubleHelix</td><td>2.25</td><td>1/s</td><td>0.78</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_11</td><td>Spirit Lanterns</td><td>9</td><td>Glow</td><td>2.23</td><td>8/s</td><td>0.28</td><td>0.68</td></tr>
+<tr><td>NS_VFXF_Arcane_12</td><td>Fey Dust</td><td>9</td><td>Star</td><td>1.59</td><td>14/s</td><td>0.13</td><td>0.65</td></tr>
+<tr><td>NS_VFXF_Arcane_13</td><td>Sun Disc</td><td>8</td><td>Rune</td><td>1.9</td><td>1/s</td><td>1.8</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_14</td><td>Shadow Fold</td><td>7</td><td>Portal</td><td>0.86</td><td>1 burst</td><td>1.83</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_15</td><td>Binding Coil</td><td>10</td><td>Spiral</td><td>1.76</td><td>1/s</td><td>0.71</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_16</td><td>Banishment</td><td>1</td><td>Explosion</td><td>0.76</td><td>1 burst</td><td>1.88</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_17</td><td>Oracle Crown</td><td>11</td><td>Crown</td><td>2.4</td><td>1/s</td><td>0.78</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Arcane_18</td><td>Witchfire</td><td>1</td><td>Fireball</td><td>1.61</td><td>3/s</td><td>1.16</td><td>0.25</td></tr>
+</tbody></table></div><h2 id="Env">Environment</h2><div><table><thead><tr><th>Asset</th><th>Effect</th><th>Master</th><th>Source</th><th>Seconds</th><th>Emission</th><th>Scale</th><th>Speed</th></tr></thead><tbody><tr><td>NS_VFXF_Env_01</td><td>Hearth Fire</td><td>1</td><td>Fireball</td><td>1.06</td><td>6/s</td><td>0.94</td><td>0.56</td></tr>
+<tr><td>NS_VFXF_Env_02</td><td>Chimney Smoke</td><td>2</td><td>SmokePlume</td><td>3.4</td><td>3/s</td><td>1.26</td><td>0.73</td></tr>
+<tr><td>NS_VFXF_Env_03</td><td>Attic Motes</td><td>2</td><td>Disc</td><td>3.8</td><td>13/s</td><td>0.072</td><td>0.25</td></tr>
+<tr><td>NS_VFXF_Env_04</td><td>Forest Spores</td><td>9</td><td>Glow</td><td>3.2</td><td>12/s</td><td>0.16</td><td>0.32</td></tr>
+<tr><td>NS_VFXF_Env_05</td><td>Torch Embers</td><td>1</td><td>Embers</td><td>1.57</td><td>3/s</td><td>0.78</td><td>0.54</td></tr>
+<tr><td>NS_VFXF_Env_06</td><td>Falls Mist</td><td>2</td><td>Foam</td><td>2.2</td><td>4/s</td><td>1.5</td><td>0.31</td></tr>
+<tr><td>NS_VFXF_Env_07</td><td>Steam Vent</td><td>2</td><td>SmokePlume</td><td>1.65</td><td>6/s</td><td>0.86</td><td>1.12</td></tr>
+<tr><td>NS_VFXF_Env_08</td><td>Rain Patter</td><td>12</td><td>Splash</td><td>0.54</td><td>8/s</td><td>0.31</td><td>0.43</td></tr>
+<tr><td>NS_VFXF_Env_09</td><td>Autumn Leaves</td><td>3</td><td>Slash</td><td>3.0</td><td>6/s</td><td>0.29</td><td>0.64</td></tr>
+<tr><td>NS_VFXF_Env_10</td><td>Drifting Ash</td><td>2</td><td>Disc</td><td>3.3</td><td>12/s</td><td>0.095</td><td>0.56</td></tr>
+<tr><td>NS_VFXF_Env_11</td><td>Cascade Froth</td><td>12</td><td>Foam</td><td>1.83</td><td>3/s</td><td>1.63</td><td>0.22</td></tr>
+<tr><td>NS_VFXF_Env_12</td><td>Marsh Gas</td><td>2</td><td>Poison</td><td>3.57</td><td>2/s</td><td>1.3</td><td>0.16</td></tr>
+<tr><td>NS_VFXF_Env_13</td><td>Sunlit Pollen</td><td>9</td><td>Disc</td><td>3.66</td><td>10/s</td><td>0.053</td><td>0.24</td></tr>
+<tr><td>NS_VFXF_Env_14</td><td>Cold Draft</td><td>2</td><td>SmokePlume</td><td>2.84</td><td>2/s</td><td>1.03</td><td>0.41</td></tr>
+<tr><td>NS_VFXF_Env_15</td><td>Firefly Drift</td><td>9</td><td>Glow</td><td>2.55</td><td>9/s</td><td>0.14</td><td>0.35</td></tr>
+<tr><td>NS_VFXF_Env_16</td><td>Sand Gust</td><td>2</td><td>SmokePlume</td><td>1.76</td><td>4/s</td><td>1.18</td><td>0.9</td></tr>
+<tr><td>NS_VFXF_Env_17</td><td>Rockpool Ripples</td><td>12</td><td>Shockwave</td><td>1.61</td><td>2/s</td><td>1.55</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_Env_18</td><td>Falling Snow</td><td>2</td><td>Star</td><td>3.75</td><td>18/s</td><td>0.105</td><td>0.48</td></tr>
+</tbody></table></div><h2 id="SciFi">SciFi</h2><div><table><thead><tr><th>Asset</th><th>Effect</th><th>Master</th><th>Source</th><th>Seconds</th><th>Emission</th><th>Scale</th><th>Speed</th></tr></thead><tbody><tr><td>NS_VFXF_SciFi_01</td><td>Ion Cutter</td><td>6</td><td>Beam</td><td>0.52</td><td>4/s</td><td>1.32</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_02</td><td>EMP Front</td><td>5</td><td>Shockwave</td><td>0.86</td><td>1 burst</td><td>1.83</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_03</td><td>Projector Cone</td><td>11</td><td>Taper</td><td>1.14</td><td>1/s</td><td>0.96</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_04</td><td>Vector Thrust</td><td>6</td><td>Taper</td><td>0.48</td><td>6/s</td><td>0.83</td><td>0.55</td></tr>
+<tr><td>NS_VFXF_SciFi_05</td><td>Railgun Flash</td><td>9</td><td>Star</td><td>0.13</td><td>2 burst</td><td>1.09</td><td>0.44</td></tr>
+<tr><td>NS_VFXF_SciFi_06</td><td>Barrier Contact</td><td>5</td><td>Pulse</td><td>0.63</td><td>1 burst</td><td>1.62</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_07</td><td>Packet Loss</td><td>11</td><td>Hex</td><td>0.34</td><td>11 burst</td><td>0.44</td><td>1.27</td></tr>
+<tr><td>NS_VFXF_SciFi_08</td><td>Fold Jump</td><td>7</td><td>Portal</td><td>0.95</td><td>1 burst</td><td>2.8</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_09</td><td>Arc Welder</td><td>1</td><td>Impact</td><td>0.51</td><td>7/s</td><td>0.66</td><td>0.52</td></tr>
+<tr><td>NS_VFXF_SciFi_10</td><td>Reactor Cage</td><td>4</td><td>Icosphere</td><td>2.4</td><td>1/s</td><td>0.84</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_11</td><td>Pulse Mine</td><td>11</td><td>Shockwave</td><td>0.85</td><td>2/s</td><td>1.22</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_12</td><td>Beacon Sweep</td><td>11</td><td>Funnel</td><td>2.15</td><td>1/s</td><td>1.07</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_13</td><td>Plasma Lance</td><td>6</td><td>Beam</td><td>0.32</td><td>1 burst</td><td>1.72</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_14</td><td>Engine Wake</td><td>10</td><td>Ribbon</td><td>0.73</td><td>7/s</td><td>0.65</td><td>1.28</td></tr>
+<tr><td>NS_VFXF_SciFi_15</td><td>Overload</td><td>1</td><td>Lightning</td><td>0.65</td><td>3 burst</td><td>1.47</td><td>0.91</td></tr>
+<tr><td>NS_VFXF_SciFi_16</td><td>Gravity Lens</td><td>5</td><td>Sphere</td><td>1.65</td><td>1/s</td><td>1.21</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_17</td><td>Fusion Bloom</td><td>1</td><td>Explosion</td><td>0.72</td><td>1 burst</td><td>2.45</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_SciFi_18</td><td>Orbital Target</td><td>8</td><td>Rune</td><td>1.3</td><td>1/s</td><td>1.53</td><td>0.0</td></tr>
+</tbody></table></div><h2 id="UI">GameplayUI</h2><div><table><thead><tr><th>Asset</th><th>Effect</th><th>Master</th><th>Source</th><th>Seconds</th><th>Emission</th><th>Scale</th><th>Speed</th></tr></thead><tbody><tr><td>NS_VFXF_UI_01</td><td>Common Loot</td><td>6</td><td>Beam</td><td>1.31</td><td>1/s</td><td>0.62</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_02</td><td>Rare Loot</td><td>6</td><td>Beam</td><td>1.48</td><td>1/s</td><td>0.76</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_03</td><td>Epic Loot</td><td>6</td><td>Beam</td><td>1.62</td><td>1/s</td><td>0.89</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_04</td><td>Legendary Loot</td><td>6</td><td>Beam</td><td>1.86</td><td>1/s</td><td>1.05</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_05</td><td>Level Ascent</td><td>10</td><td>DoubleHelix</td><td>1.38</td><td>1 burst</td><td>1.23</td><td>0.43</td></tr>
+<tr><td>NS_VFXF_UI_06</td><td>Healing Well</td><td>8</td><td>Rune</td><td>2.52</td><td>1/s</td><td>1.68</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_07</td><td>Fortify</td><td>4</td><td>Halo</td><td>1.35</td><td>2/s</td><td>0.94</td><td>0.69</td></tr>
+<tr><td>NS_VFXF_UI_08</td><td>Weaken</td><td>4</td><td>Halo</td><td>1.53</td><td>2/s</td><td>0.87</td><td>0.6</td></tr>
+<tr><td>NS_VFXF_UI_09</td><td>Checkpoint</td><td>5</td><td>Shockwave</td><td>1.26</td><td>1/s</td><td>1.17</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_10</td><td>Objective Ping</td><td>9</td><td>Star</td><td>1.24</td><td>1/s</td><td>0.94</td><td>0.32</td></tr>
+<tr><td>NS_VFXF_UI_11</td><td>Coin Shower</td><td>9</td><td>Disc</td><td>1.02</td><td>24 burst</td><td>0.16</td><td>1.88</td></tr>
+<tr><td>NS_VFXF_UI_12</td><td>Quest Accepted</td><td>1</td><td>Pulse</td><td>0.84</td><td>1 burst</td><td>1.68</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_13</td><td>Revive</td><td>10</td><td>Spiral</td><td>1.86</td><td>1 burst</td><td>0.85</td><td>0.33</td></tr>
+<tr><td>NS_VFXF_UI_14</td><td>Warning Radius</td><td>8</td><td>Shockwave</td><td>0.91</td><td>2/s</td><td>2.24</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_15</td><td>Mana Restore</td><td>9</td><td>Glow</td><td>1.41</td><td>17 burst</td><td>0.24</td><td>1.2</td></tr>
+<tr><td>NS_VFXF_UI_16</td><td>Critical Reward</td><td>9</td><td>Impact</td><td>0.79</td><td>2 burst</td><td>1.76</td><td>0.18</td></tr>
+<tr><td>NS_VFXF_UI_17</td><td>Capture Zone</td><td>11</td><td>Crown</td><td>2.8</td><td>1/s</td><td>1.43</td><td>0.0</td></tr>
+<tr><td>NS_VFXF_UI_18</td><td>Victory Seal</td><td>8</td><td>Rune</td><td>2.22</td><td>1 burst</td><td>2.36</td><td>0.0</td></tr>
+</tbody></table></div><p>VFXForge · Tiercel Studio</p></html>

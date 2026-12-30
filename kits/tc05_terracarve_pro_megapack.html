@@ -1,17 +1,24 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TerraCarve Pro 8K Mega-Pack · Tiercel Studio</title>
-<style>body{font:17px/1.65 system-ui;background:#0c1621;color:#e3ecf1;max-width:780px;margin:auto;padding:6vw}
-h1,h2{line-height:1.15}h2{margin-top:2em;border-top:1px solid #405361;padding-top:1em}
-a,b,small{color:#8de3ce}small{letter-spacing:.14em}code{overflow-wrap:anywhere}li{margin:.5em 0}</style>
-<small>TIERCEL STUDIO / TERRACARVE</small><h1>Pro 8K Mega-Pack</h1><p>Combine Alpine Fjords, Volcanic Rifts, Desert Mesas and Islands Deltas. These are the same terrains and brushes as the four individual collections.</p>
-<p>8 at 8129 × 8129, 20 at 4033 × 4033, 72 at 2017 × 2017. Extract all four archives into a common directory. The terrain folders share a name with their maps.
-Each archive contains one landscape family. Combine all four to access the full set.
-Use the PNG or R16 to preserve the full 16-bit range.</p>
-<h2>Unreal Engine 5</h2><p>Choose Landscape → Import from File. Select Height16.png or Height16.r16 and match the side length. Use 63 quads, two sections per axis and 16 or 32 components per axis for 2017 or 4033. For 8129 use 127 quads, two sections per axis and 32 components per axis.</p>
-<p>For automated weights, enable Python Editor Script and install NumPy and Pillow in the editor Python environment. Select one blank, unpartitioned landscape matching the height field. Disable edit layers and assign non-weight-blended Layer Info assets named Slope, Flow, Sediment and Curvature. Save a backup. In the Output Log run <code>py "path/ImportLandscapeToUE5.py" "path/Name_Height16.r16"</code>. Keep the matching Splat_RGBA PNG beside it. This replaces height and layer data.</p>
-<h2>Unity 6</h2><p>Copy Editor/TerraCarveUnityImporter.cs into Assets/Editor. Choose Tools → TerraCarve → Import R16. Select a raw height file. A new TerrainData asset and terrain object appear. The importer resamples to a supported grid up to 4097 per side. Split larger originals before import if you need every sample.</p>
-<h2>Godot 4</h2><p>Attach import_godot_terrain.gd to a MeshInstance3D. Set Height File to a project R16, choose subdivisions and click Rebuild. Include R16 files in your export filter for runtime loading. Add a collision shape separately.</p>
-<h2>Blender 5.2</h2><p>Open the packed scene. Select a terrain and adjust its Displace modifier strength. Keep UV coordinates and Non-Color height data. For closer views, subdivide before displacement. Exported meshes use a fixed surface at each detail level.</p>
-<h2>Linear data channels</h2><p>Read RGBA in order. Splat contains slope, flow, sediment and curvature. BiomeMask contains crest, wet bed, cliff and scree. Preserve alpha. Normal_GL uses positive green and Normal_DX negative green. AO darkens cavities. Stamp the 16-bit brushes with low strength and rotate between strokes.</p>
-<p><a href="https://pinkmonkeyship.github.io/fab-kit-docs/kits/tc05_terracarve_pro_megapack.html">Online guide</a> · <a href="mailto:support@tiercel.com.au">Support</a></p></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraCarve Pro 8K Mega-Pack | 8K Terrain, Masks &amp; Brushes | Buyer guide</title>
+<style>
+body{background:#0c2028;color:#f6f2e8;font:18px/1.6 system-ui;margin:auto;max-width:48rem;padding:5vw}
+h1,h2{line-height:1.17;text-wrap:balance} h1{font:600 clamp(2rem,6vw,3.6rem)/1.06 Georgia}
+h2{color:#f7cd8e}header,section{border-bottom:1px solid #41616a;padding:1rem 0}
+code,a,small{color:#90dfcf;overflow-wrap:anywhere}small{letter-spacing:.14em}footer{padding:2rem 0}
+</style></head><body>
+<header><small>TIERCEL STUDIO / BUYER GUIDE</small><h1>TerraCarve Pro 8K Mega-Pack | 8K Terrain, Masks &amp; Brushes</h1><p>Trace a path from a glacial ridge to a sheltered bay. Shape volcanic rims, desert washes and island shores with matching height fields and surface masks.</p></header>
+<main><section><h2>Choose a download</h2><p>The full collection contains 100 terrains, with 8 at 8129 × 8129, 20 at 4033 × 4033 and 72 at 2017 × 2017. The native editions focus on 20 hero terrains at 8K and 4K and include all 120 sculpting brushes. The four original downloads also include 20 displaced models in Blender, FBX and GLB, each with three detail levels.</p>
+<p>Use either native edition on its own. Choose Blender, FBX or GLB for other workflows.</p></section>
+<section><h2>Unreal Engine 5.8</h2><p>Open the Alpine, Volcanic, Desert and Island Landscape maps under Lumen lighting. The eight-layer landscape material uses slope, flow, sediment, curvature, crest, wetness, exposed rock and scree masks to blend tiled surfaces.</p>
+<ol><li>Extract <code>TerraCarvePro8K_UE58.zip</code> and open <code>TerraCarvePro8K.uproject</code>.</li>
+<li>Browse to <code>Content/TerraCarvePro8K/Maps</code>. Open a showcase and press Play to explore with the default pawn.</li>
+<li>Open Cinematics in the Content Browser and play the 60-second sequence with the first map below open.</li></ol>
+<ul><li><code>Map_TC_Alpine</code></li><li><code>Map_TC_Volcanic</code></li><li><code>Map_TC_Desert</code></li><li><code>Map_TC_Island</code></li><li><code>Map_TC_Overview</code></li></ul><p>To move assets into your own project, select them in the Content Browser and choose Asset Actions → Migrate. Select the destination Content folder.</p></section>
+<section><h2>Unity 6</h2><p>Open the alpine mesh preview or build an editable Unity Terrain from a hero R16 file. The terrain tool resamples each field to 4097 × 4097 and blends eight terrain layers.</p>
+<ol><li>In a fresh project, choose Assets → Import Package → Custom Package and select <code>TerraCarvePro8K_Unity.unitypackage</code>.</li>
+<li>Import all files and let scripts compile. Open <code>Tools → Tiercel → TerraCarvePro8K</code>.</li>
+<li>Choose Prepare and open demo for the mesh preview. For editable ground, choose Build editable terrain demo, then select a Height16.r16 file from Terrains. The editor creates a separate scene with terrain layers and a camera. Choose Import R16 into current scene for elevation alone.</li></ol><p>The supplied scene is in <code>Assets/TerraCarvePro8K/Scenes/Demo.unity</code>.</p></section>
+<section><h2>Working with the surfaces</h2><p>Read both masks as linear data. Splat RGBA stores slope, flow, sediment and curvature. Biome Mask RGBA stores crest, wetness, exposed rock and scree. For the full resolution range, extract all four original archives together. Each contains a different terrain family. Choose 16-bit PNG or unsigned little-endian R16 for elevation.</p></section></main>
+<footer>For help, email <a href="mailto:support@tiercel.com.au">support@tiercel.com.au</a> with the product name and engine version.</footer>
+</body></html>
